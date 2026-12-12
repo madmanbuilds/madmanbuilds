@@ -3,8 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safe Screenshot Redactor — Madman Builds</title>
-  <meta name="description" content="Permanently black out or pixelate private info in screenshots and strip hidden metadata 100% locally in your browser. Zero uploads, zero signups." />
+  <title>Free Screenshot Redactor — Black Out Text &amp; Strip Metadata Online | Madman Builds</title>
+  <meta name="description" content="Permanently black out, pixelate, or blur sensitive info in screenshots and auto-strip hidden EXIF/GPS metadata. Runs 100% locally in your browser — zero uploads, zero signups." />
+  <link rel="canonical" href="https://madmanbuilds.com/redact/" />
+
+  <!-- Open Graph & X Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Madman Builds" />
+  <meta property="og:title" content="Safe Screenshot Redactor — Black Out Text &amp; Strip Metadata" />
+  <meta property="og:description" content="Permanently destroy private pixels (beats the iPhone highlighter) and strip hidden EXIF/GPS metadata 100% locally in your browser." />
+  <meta property="og:url" content="https://madmanbuilds.com/redact/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@madmanbuilds" />
+  <meta name="twitter:title" content="Safe Screenshot Redactor — Free &amp; 100% Local" />
+  <meta name="twitter:description" content="Black out or pixelate private info in screenshots and auto-strip EXIF metadata. Zero uploads, zero signups." />
+
+  <!-- Google Structured Data (App + FAQ) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Safe Screenshot Redactor",
+        "url": "https://madmanbuilds.com/redact/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+        "description": "Free browser-based screenshot redactor that permanently blacks out, pixelates, or blurs private information and strips hidden EXIF and GPS metadata locally.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why isn't the iPhone highlighter safe for hiding private info?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The iPhone markup highlighter is semi-transparent even at 100% opacity. Anyone can raise exposure, shadows, and brilliance in a photo editor to read emails, addresses, or phone numbers underneath. Solid blackout here overwrites every pixel to pure #000000 so nothing can be recovered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my screenshots uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything runs 100% locally inside your browser using HTML5 Canvas. Your images never leave your device, and the tool continues to work even if you disconnect from Wi-Fi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this strip hidden EXIF and GPS location metadata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Exporting or copying re-encodes your screenshot onto a brand-new PNG canvas, automatically stripping EXIF camera details, GPS coordinates, timestamps, and embedded app metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use Blackout, Pixelate, or Blur for sensitive text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use solid Blackout or Whiteout for passwords, emails, bank details, and addresses because it destroys 100% of the underlying pixel data. Use Pixelate or Blur for faces, backgrounds, or non-critical details."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Dark Tech Crimson Favicon (White M + Crimson Eyes) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23FF2E4C' stroke-width='2.5' stroke-opacity='0.8'/%3E%3Cg transform='translate(32,32.5) scale(0.072)'%3E%3Cpath d='M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z' fill='%23F4F4F8'/%3E%3Cpath d='M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z' fill='%23FF2E4C'/%3E%3Cpath d='M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z' fill='%23FF2E4C'/%3E%3C/g%3E%3C/svg%3E" />
@@ -448,6 +520,41 @@
       .dropzone { padding: 40px 18px; }
       .toolbar, .meta-bar { padding: 10px 12px; }
     }
+    /* FAQ */
+    .faq { margin: 0 0 38px; }
+    .faq h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .faq details {
+      background: rgba(19, 19, 27, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .faq details[open] { border-color: rgba(255, 46, 76, 0.4); }
+    .faq summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p {
+      margin-top: 9px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
   </style>
 </head>
 <body>
@@ -562,6 +669,28 @@
     </section>
 
     <footer>
+      <!-- FAQ -->
+    <section class="faq" aria-label="Frequently asked questions">
+      <h2>Quick Answers</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Why isn't the iPhone highlighter safe for hiding private info?</summary>
+          <p>The iPhone markup highlighter is semi-transparent even at 100% opacity. Anyone can crank exposure, shadows, and brilliance in a photo editor to read emails, addresses, or phone numbers underneath. Solid blackout here overwrites every pixel to pure #000000 so nothing can be recovered.</p>
+        </details>
+        <details>
+          <summary>Are my screenshots uploaded to a server?</summary>
+          <p>No. Everything runs 100% locally inside your browser using HTML5 Canvas. Your images never leave your device, and the tool continues to work even if you disconnect from Wi-Fi.</p>
+        </details>
+        <details>
+          <summary>Does this strip hidden EXIF and GPS location metadata?</summary>
+          <p>Yes. Exporting or copying re-encodes your screenshot onto a brand-new PNG canvas, automatically stripping EXIF camera details, GPS coordinates, timestamps, and embedded app metadata.</p>
+        </details>
+        <details>
+          <summary>Should I use Blackout, Pixelate, or Blur for sensitive text?</summary>
+          <p>Use solid Blackout or Whiteout for passwords, emails, bank details, and addresses because it destroys 100% of the underlying pixel data. Use Pixelate or Blur for faces, backgrounds, or non-critical details.</p>
+        </details>
+      </div>
+    </section>
       <div>Built by <a href="/" style="color:var(--text);font-weight:600;">@madmanbuilds</a> · Tool #01</div>
       <div class="footer-links">
         <a href="/">More Tools</a>
