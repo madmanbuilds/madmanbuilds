@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Screenshot Redactor — Madman Builds</title>
+  <meta name="description" content="Permanently black out or pixelate private info in screenshots and strip hidden metadata 100% locally in your browser. Zero uploads, zero signups." />
+
+  <!-- Dark Tech Crimson Favicon (White M + Crimson Eyes) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23FF2E4C' stroke-width='2.5' stroke-opacity='0.8'/%3E%3Cg transform='translate(32,32.5) scale(0.072)'%3E%3Cpath d='M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z' fill='%23F4F4F8'/%3E%3Cpath d='M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z' fill='%23FF2E4C'/%3E%3Cpath d='M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z' fill='%23FF2E4C'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #13131b;
+      --surface-2: #1b1b26;
+      --border: #252534;
+      --border-strong: #343448;
+      --text: #f4f4f8;
+      --muted: #9898aa;
+      --accent: #ff2e4c;
+      --accent-hover: #ff4762;
+      --accent-soft: rgba(255, 46, 76, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 50% -15%, rgba(255, 46, 76, 0.14), transparent 48%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      gap: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand svg {
+      width: 30px;
+      height: 28px;
+      display: block;
+    }
+
+    .brand .sub-accent { color: var(--accent); font-weight: 600; }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffb3bf;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .privacy-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Title Strip */
+    .intro {
+      padding: 10px 0 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .intro h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 6px;
+      max-width: 600px;
+    }
+
+    .shortcut-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+
+    kbd {
+      font-family: inherit;
+      font-size: 0.76rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 1px 5px;
+      color: var(--text);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      background: rgba(19, 19, 27, 0.82);
+      border: 2px dashed var(--border-strong);
+      border-radius: 20px;
+      padding: 58px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(255, 46, 76, 0.06);
+    }
+
+    .drop-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .dropzone h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .dropzone p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .drop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:hover { border-color: rgba(255, 46, 76, 0.6); color: #fff; }
+    .btn-secondary:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    /* Workspace */
+    .workspace { display: none; flex-direction: column; gap: 14px; }
+    .workspace.active { display: flex; }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+    }
+
+    .slider-wrap input[type="range"] {
+      width: 82px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .stage-wrap {
+      background: #07070a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      position: relative;
+      background-image:
+        linear-gradient(45deg, #101017 25%, transparent 25%),
+        linear-gradient(-45deg, #101017 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #101017 75%),
+        linear-gradient(-45deg, transparent 75%, #101017 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    canvas {
+      max-width: 100%;
+      max-height: 66vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+
+    .meta-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .meta-pill.alert {
+      background: var(--accent-soft);
+      border-color: rgba(255, 46, 76, 0.45);
+      color: #ffb3bf;
+    }
+
+    .export-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Info Strip */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 28px 0 36px;
+    }
+
+    .fact {
+      background: rgba(19, 19, 27, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .fact strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .fact span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #181824;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .facts { grid-template-columns: 1fr; }
+      .shortcut-hint { display: none; }
+      .dropzone { padding: 40px 18px; }
+      .toolbar, .meta-bar { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/" class="brand" title="Back to Madman Builds">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" aria-hidden="true">
+          <g transform="translate(300, 280)">
+            <path d="M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z" fill="#F4F4F8"/>
+            <path d="M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z" fill="#FF2E4C"/>
+            <path d="M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z" fill="#FF2E4C"/>
+          </g>
+        </svg>
+        <span>madman<span class="sub-accent">builds</span></span>
+      </a>
+
+      <div class="privacy-badge">
+        <span class="privacy-dot"></span>
+        100% Local · Never Uploads
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <h1>Safe Screenshot Redactor</h1>
+        <p>Permanently destroy private info with solid blackout or real pixelation and strip hidden EXIF/GPS metadata before you post.</p>
+      </div>
+      <div class="shortcut-hint">
+        Paste anywhere <kbd>Ctrl</kbd>+<kbd>V</kbd> &nbsp;·&nbsp; Undo <kbd>Ctrl</kbd>+<kbd>Z</kbd>
+      </div>
+    </section>
+
+    <!-- Upload / Paste Zone -->
+    <section class="dropzone" id="dropzone">
+      <div class="drop-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M7 10h10M7 14h6"/>
+        </svg>
+      </div>
+      <h2>Paste a screenshot or drop an image</h2>
+      <p>Works offline right in your browser. PNG, JPG, and WebP supported.</p>
+      <div class="drop-actions">
+        <button type="button" class="btn-primary" id="browseBtn">Choose Image</button>
+        <button type="button" class="btn-secondary" id="sampleBtn">Try a Sample Screenshot</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" hidden />
+    </section>
+
+    <!-- Editor Workspace -->
+    <section class="workspace" id="workspace">
+      <div class="toolbar">
+        <div class="tool-cluster">
+          <div class="segmented" id="modeGroup" role="group" aria-label="Redaction style">
+            <button type="button" class="seg-btn active" data-mode="black" title="100% irreversible solid black">Blackout</button>
+            <button type="button" class="seg-btn" data-mode="pixelate" title="Coarse permanent mosaic">Pixelate</button>
+            <button type="button" class="seg-btn" data-mode="blur" title="Heavy baked-in blur">Blur</button>
+            <button type="button" class="seg-btn" data-mode="white" title="Solid white cover">Whiteout</button>
+          </div>
+
+          <div class="segmented" id="shapeGroup" role="group" aria-label="Drawing tool">
+            <button type="button" class="seg-btn active" data-shape="rect">Box</button>
+            <button type="button" class="seg-btn" data-shape="brush">Brush</button>
+          </div>
+
+          <div class="slider-wrap" id="strengthWrap" style="display:none;">
+            <span id="sliderLabel">Block</span>
+            <input type="range" id="strengthSlider" min="1" max="10" value="5" />
+          </div>
+        </div>
+
+        <div class="tool-cluster">
+          <button type="button" class="btn-secondary" id="undoBtn" disabled>Undo</button>
+          <button type="button" class="btn-secondary" id="redoBtn" disabled>Redo</button>
+          <button type="button" class="btn-secondary" id="peekBtn" title="Hold to view original">Hold to Peek</button>
+          <button type="button" class="btn-secondary" id="clearBtn" disabled>Clear</button>
+          <button type="button" class="btn-secondary" id="newBtn">New Image</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <div class="meta-bar">
+        <div class="meta-status">
+          <span class="meta-pill alert" id="metaPill">Metadata will be stripped</span>
+          <span id="imgStats">—</span>
+        </div>
+
+        <div class="export-cluster">
+          <button type="button" class="btn-primary" id="copyBtn">Copy Clean Image</button>
+          <button type="button" class="btn-secondary" id="downloadBtn">Download PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why this exists -->
+    <section class="facts">
+      <div class="fact">
+        <strong>Beats the iPhone highlighter</strong>
+        <span>Phone markup tools are semi-transparent — anyone can crank exposure and read underneath. Blackout here overwrites every pixel to pure #000.</span>
+      </div>
+      <div class="fact">
+        <strong>Auto-strips hidden metadata</strong>
+        <span>Re-encoding to a fresh canvas automatically wipes EXIF camera data, GPS coordinates, timestamps, and embedded app chunks.</span>
+      </div>
+      <div class="fact">
+        <strong>Zero servers, zero storage</strong>
+        <span>Turn off your Wi-Fi and this page still works. Your screenshots never leave your device.</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <a href="/" style="color:var(--text);font-weight:600;">@madmanbuilds</a> · Tool #01</div>
+      <div class="footer-links">
+        <a href="/">More Tools</a>
+        <a href="https://x.com/madmanbuilds" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://instagram.com/madman.builds" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const dropzone = $("dropzone");
+    const workspace = $("workspace");
+    const fileInput = $("fileInput");
+    const canvas = $("canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    const state = {
+      img: null,
+      fileName: "screenshot",
+      mode: "black",     // black | pixelate | blur | white
+      shape: "rect",     // rect | brush
+      strength: 5,       // 1..10
+      ops: [],
+      redo: [],
+      drawing: false,
+      currentOp: null,
+      peeking: false,
+      metaFound: []
+    };
+
+    // Offscreen helper canvases (reused for speed)
+    const fxCanvas = document.createElement("canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    const maskCanvas = document.createElement("canvas");
+    const maskCtx = maskCanvas.getContext("2d");
+    const scratchCanvas = document.createElement("canvas");
+    const scratchCtx = scratchCanvas.getContext("2d");
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // Binary metadata inspection (JPEG EXIF/XMP/IPTC/Comment & PNG chunks)
+    function inspectMetadata(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const found = new Set();
+
+      // JPEG starts with FF D8
+      if (bytes.length > 4 && bytes[0] === 0xFF && bytes[1] === 0xD8) {
+        let i = 2;
+        while (i + 4 < bytes.length) {
+          if (bytes[i] !== 0xFF) break;
+          const marker = bytes[i + 1];
+          if (marker === 0xDA || marker === 0xD9) break; // SOS / EOI
+          const len = (bytes[i + 2] << 8) | bytes[i + 3];
+          if (len < 2 || i + 2 + len > bytes.length) break;
+
+          if (marker === 0xE1) {
+            const head = String.fromCharCode(...bytes.slice(i + 4, Math.min(i + 34, i + 2 + len)));
+            if (head.startsWith("Exif")) found.add("EXIF");
+            else if (head.includes("adobe.com/xap")) found.add("XMP");
+            else found.add("APP1");
+          } else if (marker === 0xED) {
+            found.add("IPTC");
+          } else if (marker === 0xFE) {
+            found.add("Comment");
+          }
+          i += 2 + len;
+        }
+      }
+      // PNG starts with 89 50 4E 47
+      else if (bytes.length > 16 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+        let i = 8;
+        while (i + 8 < bytes.length) {
+          const len = ((bytes[i] << 24) | (bytes[i + 1] << 16) | (bytes[i + 2] << 8) | bytes[i + 3]) >>> 0;
+          const type = String.fromCharCode(bytes[i + 4], bytes[i + 5], bytes[i + 6], bytes[i + 7]);
+          if (type === "eXIf") found.add("EXIF");
+          if (type === "tEXt" || type === "iTXt" || type === "zTXt") found.add("PNG Text");
+          if (type === "IEND") break;
+          i += 12 + len;
+        }
+      }
+      return Array.from(found);
+    }
+
+    function loadBlob(blob, name = "screenshot") {
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.metaFound = inspectMetadata(reader.result);
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          state.img = img;
+          state.fileName = name.replace(/\.[^.]+$/, "") || "screenshot";
+          state.ops = [];
+          state.redo = [];
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          dropzone.style.display = "none";
+          workspace.classList.add("active");
+          updateUI();
+          render();
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast("Could not load that image format.");
+        };
+        img.src = url;
+      };
+      reader.readAsArrayBuffer(blob);
+    }
+
+    // Generate a realistic sample receipt/email screenshot so visitors can try immediately
+    function loadSampleScreenshot() {
+      const s = document.createElement("canvas");
+      s.width = 1040;
+      s.height = 680;
+      const c = s.getContext("2d");
+
+      // Background
+      c.fillStyle = "#f7f8fb";
+      c.fillRect(0, 0, s.width, s.height);
+
+      // Window header
+      c.fillStyle = "#e8ebf2";
+      c.fillRect(0, 0, s.width, 52);
+      ["#ff5f56", "#ffbd2e", "#27c93f"].forEach((col, i) => {
+        c.fillStyle = col;
+        c.beginPath();
+        c.arc(28 + i * 24, 26, 7, 0, Math.PI * 2);
+        c.fill();
+      });
+      c.fillStyle = "#4b5263";
+      c.font = "600 16px Inter, system-ui, sans-serif";
+      c.fillText("Order Confirmation — #ORD-884192", 112, 32);
+
+      // Card
+      c.fillStyle = "#ffffff";
+      c.fillRect(60, 88, 920, 530);
+      c.strokeStyle = "#dde2ec";
+      c.lineWidth = 2;
+      c.strokeRect(60, 88, 920, 530);
+
+      // Content
+      c.fillStyle = "#11131a";
+      c.font = "700 30px Space Grotesk, system-ui, sans-serif";
+      c.fillText("Thanks for your order, Alex!", 106, 152);
+
+      c.fillStyle = "#525866";
+      c.font = "400 19px Inter, system-ui, sans-serif";
+      c.fillText("Try dragging a Blackout or Pixelate box over the private details below:", 106, 190);
+
+      const rows = [
+        ["Customer Email", "alex.mercer.private@gmail.com"],
+        ["Phone Number", "+1 (416) 555-0194"],
+        ["Shipping Address", "742 Evergreen Terrace, Apt 4B, Toronto ON"],
+        ["Payment Method", "Visa ending in 4829  ·  Auth #99104"],
+        ["Tracking ID", "1Z999AA10123456784"]
+      ];
+
+      rows.forEach(([label, val], idx) => {
+        const y = 256 + idx * 62;
+        c.fillStyle = "#7a8194";
+        c.font = "600 15px Inter, system-ui, sans-serif";
+        c.fillText(label.toUpperCase(), 106, y);
+
+        c.fillStyle = "#12151f";
+        c.font = "600 22px Inter, system-ui, sans-serif";
+        c.fillText(val, 320, y + 2);
+
+        c.strokeStyle = "#eef1f6";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(106, y + 20);
+        c.lineTo(934, y + 20);
+        c.stroke();
+      });
+
+      // Subtle footer note
+      c.fillStyle = "#9aa1b2";
+      c.font = "500 15px Inter, system-ui, sans-serif";
+      c.fillText("Sample screenshot generated locally by madmanbuilds.com/redact", 106, 588);
+
+      s.toBlob((blob) => {
+        state.metaFound = ["EXIF (simulated sample)"];
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          state.img = img;
+          state.fileName = "sample-receipt";
+          state.ops = [];
+          state.redo = [];
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          dropzone.style.display = "none";
+          workspace.classList.add("active");
+          updateUI();
+          render();
+          showToast("Sample loaded — drag over any text to redact");
+        };
+        img.src = url;
+      }, "image/png");
+    }
+
+    function updateSliderVisibility() {
+      const wrap = $("strengthWrap");
+      const label = $("sliderLabel");
+      if (state.shape === "brush") {
+        wrap.style.display = "inline-flex";
+        label.textContent = "Size";
+      } else if (state.mode === "pixelate") {
+        wrap.style.display = "inline-flex";
+        label.textContent = "Block";
+      } else if (state.mode === "blur") {
+        wrap.style.display = "inline-flex";
+        label.textContent = "Strength";
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
+    function updateUI() {
+      $("undoBtn").disabled = state.ops.length === 0;
+      $("redoBtn").disabled = state.redo.length === 0;
+      $("clearBtn").disabled = state.ops.length === 0;
+
+      if (state.img) {
+        const count = state.ops.length;
+        $("imgStats").textContent = `${state.img.naturalWidth} × ${state.img.naturalHeight}px · ${count} redaction${count === 1 ? "" : "s"}`;
+        const pill = $("metaPill");
+        if (state.metaFound.length > 0) {
+          pill.textContent = `${state.metaFound.join(" + ")} detected → stripped on export`;
+          pill.classList.add("alert");
+        } else {
+          pill.textContent = "Clean canvas export · 0 metadata bytes";
+          pill.classList.remove("alert");
+        }
+      }
+      updateSliderVisibility();
+    }
+
+    function getCanvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    // Apply pixelate or heavy cross-browser blur to a rectangle on ctx
+    function applyRegionEffect(targetCtx, rx, ry, rw, rh, mode, strength) {
+      // Clamp rectangle to canvas bounds
+      const x = Math.max(0, Math.floor(rx));
+      const y = Math.max(0, Math.floor(ry));
+      const x2 = Math.min(canvas.width, Math.ceil(rx + rw));
+      const y2 = Math.min(canvas.height, Math.ceil(ry + rh));
+      const w = x2 - x;
+      const h = y2 - y;
+      if (w < 2 || h < 2) return;
+
+      const baseScale = Math.max(canvas.width, canvas.height);
+
+      if (mode === "black") {
+        targetCtx.fillStyle = "#000000";
+        targetCtx.fillRect(x, y, w, h);
+        return;
+      }
+
+      if (mode === "white") {
+        targetCtx.fillStyle = "#ffffff";
+        targetCtx.fillRect(x, y, w, h);
+        return;
+      }
+
+      if (mode === "pixelate") {
+        // Scale block size proportionally to image resolution so 4K screenshots stay unreadable
+        const block = Math.max(6, Math.round(baseScale * (0.006 + strength * 0.0022)));
+        const sw = Math.max(1, Math.round(w / block));
+        const sh = Math.max(1, Math.round(h / block));
+
+        fxCanvas.width = sw;
+        fxCanvas.height = sh;
+        fxCtx.imageSmoothingEnabled = true;
+        fxCtx.clearRect(0, 0, sw, sh);
+        fxCtx.drawImage(state.img, x, y, w, h, 0, 0, sw, sh);
+
+        targetCtx.save();
+        targetCtx.imageSmoothingEnabled = false;
+        targetCtx.drawImage(fxCanvas, 0, 0, sw, sh, x, y, w, h);
+        targetCtx.restore();
+        return;
+      }
+
+      if (mode === "blur") {
+        // True destructive downscale + smooth redraw (works identically on Chrome, Firefox, and iOS Safari)
+        const factor = Math.max(8, Math.round(baseScale * (0.008 + strength * 0.0028)));
+        const sw = Math.max(2, Math.round(w / factor));
+        const sh = Math.max(2, Math.round(h / factor));
+
+        fxCanvas.width = sw;
+        fxCanvas.height = sh;
+        fxCtx.imageSmoothingEnabled = true;
+        fxCtx.clearRect(0, 0, sw, sh);
+        fxCtx.drawImage(state.img, x, y, w, h, 0, 0, sw, sh);
+
+        // Second smoothing pass inside scratchCanvas
+        scratchCanvas.width = w;
+        scratchCanvas.height = h;
+        scratchCtx.imageSmoothingEnabled = true;
+        scratchCtx.clearRect(0, 0, w, h);
+        if ("filter" in scratchCtx) {
+          scratchCtx.filter = `blur(${Math.max(4, Math.round(factor * 0.45))}px)`;
+        }
+        scratchCtx.drawImage(fxCanvas, 0, 0, sw, sh, 0, 0, w, h);
+        scratchCtx.filter = "none";
+
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.rect(x, y, w, h);
+        targetCtx.clip();
+        targetCtx.drawImage(scratchCanvas, x, y);
+        targetCtx.restore();
+      }
+    }
+
+    function applyBrushOp(targetCtx, op) {
+      if (!op.points || op.points.length === 0) return;
+      const baseScale = Math.max(canvas.width, canvas.height);
+      const radius = Math.max(10, Math.round(baseScale * (0.012 + op.strength * 0.0055)));
+
+      if (op.mode === "black" || op.mode === "white") {
+        targetCtx.save();
+        targetCtx.strokeStyle = op.mode === "black" ? "#000000" : "#ffffff";
+        targetCtx.fillStyle = targetCtx.strokeStyle;
+        targetCtx.lineWidth = radius * 2;
+        targetCtx.lineCap = "round";
+        targetCtx.lineJoin = "round";
+
+        if (op.points.length === 1) {
+          targetCtx.beginPath();
+          targetCtx.arc(op.points[0].x, op.points[0].y, radius, 0, Math.PI * 2);
+          targetCtx.fill();
+        } else {
+          targetCtx.beginPath();
+          targetCtx.moveTo(op.points[0].x, op.points[0].y);
+          for (let i = 1; i < op.points.length; i++) {
+            targetCtx.lineTo(op.points[i].x, op.points[i].y);
+          }
+          targetCtx.stroke();
+        }
+        targetCtx.restore();
+        return;
+      }
+
+      // Brush for pixelate / blur: compute bounding box, build stroke mask, composite effect
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of op.points) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+      const x = Math.max(0, Math.floor(minX - radius - 2));
+      const y = Math.max(0, Math.floor(minY - radius - 2));
+      const x2 = Math.min(canvas.width, Math.ceil(maxX + radius + 2));
+      const y2 = Math.min(canvas.height, Math.ceil(maxY + radius + 2));
+      const w = x2 - x;
+      const h = y2 - y;
+      if (w < 2 || h < 2) return;
+
+      // Render effect into maskCanvas, then mask with stroke
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      maskCtx.clearRect(0, 0, w, h);
+
+      // Draw stroke shape first
+      maskCtx.fillStyle = "#000";
+      maskCtx.strokeStyle = "#000";
+      maskCtx.lineWidth = radius * 2;
+      maskCtx.lineCap = "round";
+      maskCtx.lineJoin = "round";
+      if (op.points.length === 1) {
+        maskCtx.beginPath();
+        maskCtx.arc(op.points[0].x - x, op.points[0].y - y, radius, 0, Math.PI * 2);
+        maskCtx.fill();
+      } else {
+        maskCtx.beginPath();
+        maskCtx.moveTo(op.points[0].x - x, op.points[0].y - y);
+        for (let i = 1; i < op.points.length; i++) {
+          maskCtx.lineTo(op.points[i].x - x, op.points[i].y - y);
+        }
+        maskCtx.stroke();
+      }
+
+      // Build pixelated/blurred patch into scratchCanvas
+      const block = Math.max(8, Math.round(baseScale * (0.008 + op.strength * 0.0022)));
+      const sw = Math.max(2, Math.round(w / block));
+      const sh = Math.max(2, Math.round(h / block));
+      fxCanvas.width = sw;
+      fxCanvas.height = sh;
+      fxCtx.imageSmoothingEnabled = true;
+      fxCtx.clearRect(0, 0, sw, sh);
+      fxCtx.drawImage(state.img, x, y, w, h, 0, 0, sw, sh);
+
+      maskCtx.globalCompositeOperation = "source-in";
+      maskCtx.imageSmoothingEnabled = op.mode === "blur";
+      maskCtx.drawImage(fxCanvas, 0, 0, sw, sh, 0, 0, w, h);
+      maskCtx.globalCompositeOperation = "source-over";
+
+      targetCtx.drawImage(maskCanvas, x, y);
+    }
+
+    function render(includeActiveOutline = true) {
+      if (!state.img) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(state.img, 0, 0);
+
+      if (state.peeking) return;
+
+      const list = state.currentOp ? [...state.ops, state.currentOp] : state.ops;
+      for (const op of list) {
+        if (op.shape === "rect") {
+          const rx = Math.min(op.x1, op.x2);
+          const ry = Math.min(op.y1, op.y2);
+          const rw = Math.abs(op.x2 - op.x1);
+          const rh = Math.abs(op.y2 - op.y1);
+          applyRegionEffect(ctx, rx, ry, rw, rh, op.mode, op.strength);
+        } else {
+          applyBrushOp(ctx, op);
+        }
+      }
+
+      // Dashed crimson guide while actively dragging a rectangle
+      if (includeActiveOutline && state.currentOp && state.currentOp.shape === "rect") {
+        const op = state.currentOp;
+        const rx = Math.min(op.x1, op.x2);
+        const ry = Math.min(op.y1, op.y2);
+        const rw = Math.abs(op.x2 - op.x1);
+        const rh = Math.abs(op.y2 - op.y1);
+        ctx.save();
+        ctx.strokeStyle = "#ff2e4c";
+        ctx.lineWidth = Math.max(2, canvas.width / 420);
+        ctx.setLineDash([8, 6]);
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.restore();
+      }
+    }
+
+    // Pointer Drawing (works on Mouse + Touch)
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!state.img) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      const pt = getCanvasPoint(e);
+      state.drawing = true;
+
+      if (state.shape === "rect") {
+        state.currentOp = {
+          shape: "rect",
+          mode: state.mode,
+          strength: state.strength,
+          x1: pt.x, y1: pt.y,
+          x2: pt.x, y2: pt.y
+        };
+      } else {
+        state.currentOp = {
+          shape: "brush",
+          mode: state.mode,
+          strength: state.strength,
+          points: [pt]
+        };
+      }
+      render();
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.drawing || !state.currentOp) return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e);
+      if (state.currentOp.shape === "rect") {
+        state.currentOp.x2 = pt.x;
+        state.currentOp.y2 = pt.y;
+      } else {
+        const pts = state.currentOp.points;
+        const last = pts[pts.length - 1];
+        if (Math.hypot(pt.x - last.x, pt.y - last.y) > 2) {
+          pts.push(pt);
+        }
+      }
+      render();
+    });
+
+    function finishDrawing() {
+      if (!state.drawing || !state.currentOp) return;
+      const op = state.currentOp;
+      state.drawing = false;
+      state.currentOp = null;
+
+      // Ignore accidental micro-clicks on rect tool
+      if (op.shape === "rect") {
+        if (Math.abs(op.x2 - op.x1) < 4 || Math.abs(op.y2 - op.y1) < 4) {
+          render(false);
+          return;
+        }
+      }
+      state.ops.push(op);
+      state.redo = [];
+      updateUI();
+      render(false);
+    }
+
+    canvas.addEventListener("pointerup", finishDrawing);
+    canvas.addEventListener("pointercancel", finishDrawing);
+
+    // Toolbar controls
+    $("modeGroup").querySelectorAll("button").forEach((btn) => {
+      btn.onclick = () => {
+        $("modeGroup").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        updateSliderVisibility();
+      };
+    });
+
+    $("shapeGroup").querySelectorAll("button").forEach((btn) => {
+      btn.onclick = () => {
+        $("shapeGroup").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.shape = btn.dataset.shape;
+        updateSliderVisibility();
+      };
+    });
+
+    $("strengthSlider").oninput = (e) => {
+      state.strength = Number(e.target.value);
+    };
+
+    function undo() {
+      if (state.ops.length === 0) return;
+      state.redo.push(state.ops.pop());
+      updateUI();
+      render(false);
+    }
+
+    function redo() {
+      if (state.redo.length === 0) return;
+      state.ops.push(state.redo.pop());
+      updateUI();
+      render(false);
+    }
+
+    $("undoBtn").onclick = undo;
+    $("redoBtn").onclick = redo;
+
+    $("clearBtn").onclick = () => {
+      if (state.ops.length === 0) return;
+      state.redo = [];
+      state.ops = [];
+      updateUI();
+      render(false);
+      showToast("Cleared all redactions");
+    };
+
+    $("newBtn").onclick = () => {
+      fileInput.value = "";
+      fileInput.click();
+    };
+
+    // Hold to Peek Original
+    const peekBtn = $("peekBtn");
+    const startPeek = (e) => { e.preventDefault(); state.peeking = true; render(false); };
+    const stopPeek = () => { if (!state.peeking) return; state.peeking = false; render(false); };
+    peekBtn.addEventListener("pointerdown", startPeek);
+    peekBtn.addEventListener("pointerup", stopPeek);
+    peekBtn.addEventListener("pointerleave", stopPeek);
+    peekBtn.addEventListener("pointercancel", stopPeek);
+
+    // Export: Copy Clean Image (re-encoded PNG with zero metadata)
+    $("copyBtn").onclick = () => {
+      if (!state.img) return;
+      render(false);
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+            throw new Error("unsupported");
+          }
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToast("Clean image copied — metadata stripped");
+        } catch {
+          showToast("Clipboard blocked by browser — use Download PNG");
+        }
+      }, "image/png");
+    };
+
+    // Export: Download Clean PNG
+    $("downloadBtn").onclick = () => {
+      if (!state.img) return;
+      render(false);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${state.fileName}-redacted.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloaded clean PNG (0 metadata)");
+      }, "image/png");
+    };
+
+    // File input, Drag & Drop, Sample, Global Paste
+    $("browseBtn").onclick = (e) => { e.stopPropagation(); fileInput.click(); };
+    $("sampleBtn").onclick = (e) => { e.stopPropagation(); loadSampleScreenshot(); };
+    dropzone.onclick = () => fileInput.click();
+
+    fileInput.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (file) loadBlob(file, file.name);
+    };
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      window.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      window.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    window.addEventListener("drop", (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith("image/")) {
+        loadBlob(file, file.name);
+      }
+    });
+
+    window.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const blob = item.getAsFile();
+          if (blob) {
+            loadBlob(blob, "pasted-screenshot");
+            showToast("Screenshot pasted");
+            break;
+          }
+        }
+      }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        redo();
+      }
+    });
+  </script>
+</body>
+</html>
