@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Time Is That? — Free Time Zone Converter &amp; Universal Event Link | Madman Builds</title>
+  <meta name="description" content="Paste any messy time like 'Thursday 3pm PST' or '20:00 CET' to convert it instantly to your local time, compare cities with a 24-hour slider, or share one universal link that auto-converts for everyone." />
+  <link rel="canonical" href="https://madmanbuilds.com/when/" />
+
+  <!-- Open Graph & X Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Madman Builds" />
+  <meta property="og:title" content="What Time Is That? — Instant Time Zone Converter &amp; Universal Link" />
+  <meta property="og:description" content="Paste any messy time text to see it in your local timezone, or generate one link that auto-converts for everyone in the chat. Zero signups." />
+  <meta property="og:url" content="https://madmanbuilds.com/when/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@madmanbuilds" />
+  <meta name="twitter:title" content="What Time Is That? — Free Time Zone Converter" />
+  <meta name="twitter:description" content="Paste 'Thursday 3pm PST', scrub a 24h multi-city bar, or send one universal link that converts automatically for everyone." />
+
+  <!-- Google Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "What Time Is That? — Universal Time Converter",
+        "url": "https://madmanbuilds.com/when/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Free browser-based natural language time zone converter, 24-hour multi-city meeting scrubber, Discord timestamp generator, and universal shareable event link builder.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Universal Time Link work without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The exact UTC timestamp and optional event title are stored directly inside the URL parameters. When someone clicks your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is stored on a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What time formats can I paste into the box?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can type or paste natural phrases like 'Thursday 3pm PST', '20:00 CET', '9:30 AM IST', 'tomorrow 8pm London', 'Dec 20 5pm EST', or relative times like 'in 4 hours' and 'in 45 mins'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it automatically adjust for Daylight Saving Time (DST)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. City names and general zones like ET, PT, CT, UK, London, Toronto, and Tokyo automatically follow the real Daylight Saving rules for the selected date using your browser's IANA timezone database. Explicit abbreviations like PST or EDT use their exact standard or daylight offset."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use the Discord timestamp button?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click 'Copy Discord Tag' to copy a dynamic <t:timestamp:F> code. Paste it into any Discord message and Discord will automatically display the exact date and time in every server member's own local time zone."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0B0B0F;
+      --card: #13131B;
+      --card-2: #191924;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F4F4F8;
+      --muted: #9898AA;
+      --accent: #FF2E4C;
+      --accent-glow: #FF4D67;
+      --green: #22C55E;
+      --amber: #F59E0B;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 46, 76, 0.14), transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Top Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #14141D;
+      border: 1px solid rgba(255, 46, 76, 0.4);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(255, 46, 76, 0.18);
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .pill-toggle button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-link {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: 0.15s;
+    }
+    .nav-link:hover { color: var(--text); border-color: var(--border-strong); }
+
+    /* Hero */
+    .hero { margin-bottom: 22px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-glow);
+      background: rgba(255, 46, 76, 0.1);
+      border: 1px solid rgba(255, 46, 76, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 650px;
+    }
+
+    /* Shared Event Banner */
+    .shared-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(255, 46, 76, 0.16), rgba(255, 46, 76, 0.05));
+      border: 1px solid rgba(255, 46, 76, 0.45);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .shared-banner.visible { display: flex; }
+    .shared-banner-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .shared-banner-sub { font-size: 0.8rem; color: var(--muted); }
+
+    /* Cards */
+    .card {
+      background: rgba(19, 19, 27, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Input Box */
+    .input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .main-input {
+      width: 100%;
+      background: #0D0D13;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 13px;
+      color: var(--text);
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(1.05rem, 2.6vw, 1.32rem);
+      font-weight: 600;
+      padding: 15px 96px 15px 16px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .main-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 46, 76, 0.14);
+    }
+
+    .main-input::placeholder { color: #5B5B6E; font-weight: 500; }
+
+    .now-btn {
+      position: absolute;
+      right: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .now-btn:hover { border-color: var(--accent); color: var(--accent-glow); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .chips-label { font-size: 0.76rem; color: var(--muted); margin-right: 2px; }
+    .chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover { color: var(--text); border-color: rgba(255, 46, 76, 0.5); background: rgba(255, 46, 76, 0.08); }
+
+    .parse-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+    .parse-status.err { color: var(--accent-glow); }
+
+    /* Big Result Display */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .result-main {
+      background: linear-gradient(145deg, rgba(255, 46, 76, 0.09), rgba(19, 19, 27, 0.95) 60%);
+      border: 1px solid rgba(255, 46, 76, 0.3);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .result-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .local-zone-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .big-time {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+
+    .big-date {
+      font-size: 1rem;
+      color: #D2D2E0;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+    }
+
+    .countdown-val {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      color: var(--accent-glow);
+    }
+
+    .source-echo { color: var(--muted); font-size: 0.8rem; }
+
+    /* Share Panel */
+    .share-panel {
+      background: #0F0F16;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .share-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .share-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .label-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .label-input:focus { border-color: var(--accent); }
+    .label-input::placeholder { color: #5F5F73; }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 20px rgba(255, 46, 76, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-glow); transform: translateY(-1px); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-glow); }
+
+    /* Scrubber Section */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .add-city-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .city-select {
+      background: #0D0D13;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .city-select:focus { border-color: var(--accent); }
+
+    .scrubber-box {
+      background: #0E0E15;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .scrubber-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .scrubber-top strong { color: var(--text); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg,
+        #1e1e2e 0%, #1e1e2e 25%,
+        rgba(34, 197, 94, 0.45) 37%, rgba(34, 197, 94, 0.55) 70%,
+        rgba(245, 158, 11, 0.45) 82%, #1e1e2e 94%, #1e1e2e 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 0 14px rgba(255, 46, 76, 0.7);
+      cursor: grab;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 0 14px rgba(255, 46, 76, 0.7);
+      cursor: grab;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #6B6B80;
+      margin-top: 6px;
+    }
+
+    .city-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .city-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: #101018;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .city-row.is-local {
+      border-color: rgba(255, 46, 76, 0.35);
+      background: rgba(255, 46, 76, 0.05);
+    }
+
+    .city-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .city-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .day-diff {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #D2D2E0;
+    }
+
+    .city-time-wrap { text-align: right; }
+    .city-time {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .city-date { font-size: 0.74rem; color: var(--muted); }
+
+    .city-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-work { background: rgba(34, 197, 94, 0.14); color: #4ADE80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .status-eve { background: rgba(245, 158, 11, 0.14); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .status-sleep { background: rgba(255, 255, 255, 0.05); color: #8A8AA0; border: 1px solid rgba(255, 255, 255, 0.09); }
+
+    .rm-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #6B6B80;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .rm-btn:hover { color: var(--accent-glow); border-color: rgba(255, 46, 76, 0.3); }
+
+    /* FAQ */
+    .faq { margin: 26px 0 34px; }
+    .faq h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .faq details {
+      background: rgba(19, 19, 27, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .faq details[open] { border-color: rgba(255, 46, 76, 0.4); }
+    .faq summary {
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p {
+      margin-top: 9px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1B1B26;
+      border: 1px solid rgba(255, 46, 76, 0.5);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .result-grid { grid-template-columns: 1fr; }
+      .city-row { grid-template-columns: 1fr auto; }
+      .city-right { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M3 19V5h3.5l5.5 7.2L17.5 5H21v14h-3.4v-8.4L12 17.8 6.4 10.6V19H3z" fill="#F4F4F8"/>
+            <circle cx="9.2" cy="14.5" r="1.4" fill="#FF2E4C"/>
+            <circle cx="14.8" cy="14.5" r="1.4" fill="#FF2E4C"/>
+          </svg>
+        </span>
+        madman<span>builds</span>
+      </a>
+      <div class="nav-right">
+        <div class="pill-toggle" role="group" aria-label="Time format">
+          <button id="fmt12" class="active" type="button">12h</button>
+          <button id="fmt24" type="button">24h</button>
+        </div>
+        <a href="/" class="nav-link">All Tools</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge"><span class="badge-dot"></span> Tool #02 · Zero Dropdowns · 100% Local</div>
+      <h1>What Time Is That?</h1>
+      <p class="subtitle">Paste any messy time text to see it instantly in your local time zone, scrub a 24-hour bar across cities, or send one universal link that auto-converts for everyone.</p>
+    </section>
+
+    <div id="sharedBanner" class="shared-banner">
+      <div>
+        <div class="shared-banner-title" id="sharedTitle">Shared Event Time</div>
+        <div class="shared-banner-sub">Automatically converted to your browser's local time zone.</div>
+      </div>
+      <button id="bannerCalBtn" class="btn-secondary" type="button">+ Add to Calendar (.ics)</button>
+    </div>
+
+    <!-- Input + Result Card -->
+    <section class="card">
+      <div class="input-row">
+        <input id="timeInput" class="main-input" type="text" autocomplete="off" spellcheck="false"
+          placeholder="Try: Thursday 3pm PST, 20:00 CET, 9:30am IST, in 4 hours..." />
+        <button id="nowBtn" class="now-btn" type="button">Use Now</button>
+      </div>
+
+      <div class="chips">
+        <span class="chips-label">Try:</span>
+        <button class="chip" type="button" data-q="Thursday 3pm PST">Thursday 3pm PST</button>
+        <button class="chip" type="button" data-q="20:00 CET">20:00 CET</button>
+        <button class="chip" type="button" data-q="9:30 AM IST">9:30 AM IST</button>
+        <button class="chip" type="button" data-q="tomorrow 8pm London">tomorrow 8pm London</button>
+        <button class="chip" type="button" data-q="in 4 hours">in 4 hours</button>
+      </div>
+
+      <div id="parseStatus" class="parse-status"></div>
+
+      <div class="result-grid" style="margin-top:16px;">
+        <div class="result-main">
+          <div class="result-kicker">
+            <span>Your Local Time</span>
+            <span id="localZonePill" class="local-zone-pill">Detecting...</span>
+          </div>
+          <div>
+            <div id="bigTime" class="big-time">--:--</div>
+            <div id="bigDate" class="big-date">--</div>
+          </div>
+          <div class="countdown-row">
+            <span id="countdownVal" class="countdown-val">--</span>
+            <span id="sourceEcho" class="source-echo"></span>
+          </div>
+        </div>
+
+        <div class="share-panel">
+          <div>
+            <div class="share-title">Share Universal Link</div>
+            <div class="share-sub">Anyone who opens your link sees this moment in their own time zone.</div>
+          </div>
+          <input id="eventLabel" class="label-input" type="text" maxlength="80" placeholder="Optional label (e.g. Stream Live, Client Call)" />
+          <button id="copyLinkBtn" class="btn-primary" type="button">Copy Universal Link</button>
+          <div class="btn-row">
+            <button id="copyDiscordBtn" class="btn-secondary" type="button">Copy Discord Tag</button>
+            <button id="downloadIcsBtn" class="btn-secondary" type="button">Add to Calendar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24-Hour Multi-City Scrubber -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Compare Cities · 24h Scrub Slider</h2>
+        <div class="add-city-wrap">
+          <select id="cityPicker" class="city-select" aria-label="Add a city">
+            <option value="">+ Add a city...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="scrubber-box">
+        <div class="scrubber-top">
+          <span>Drag to find a time that works for everyone</span>
+          <strong id="sliderLabel">12:00 PM local</strong>
+        </div>
+        <input id="timeSlider" type="range" min="0" max="1425" step="15" value="720" aria-label="Scrub time of day" />
+        <div class="slider-ticks">
+          <span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11:45 PM</span>
+        </div>
+      </div>
+
+      <div id="cityList" class="city-list"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-label="Frequently asked questions">
+      <h2>Quick Answers</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How does the Universal Time Link work without an account?</summary>
+          <p>The exact UTC timestamp and optional event title are stored directly inside the URL parameters. When someone opens your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is ever stored on a server.</p>
+        </details>
+        <details>
+          <summary>What time formats can I type or paste?</summary>
+          <p>Paste natural phrases straight from emails, X, or Discord—like "Thursday 3pm PST", "20:00 CET", "9:30 AM IST", "tomorrow 8pm UK", "Dec 20 5pm EST", or relative times like "in 4 hours" and "in 45 mins".</p>
+        </details>
+        <details>
+          <summary>Does it handle Daylight Saving Time (DST) accurately?</summary>
+          <p>Yes. City names and general zones (ET, PT, CT, UK, London, Toronto, Tokyo, Sydney) automatically apply real Daylight Saving rules for the target date using your browser's IANA timezone database. Explicit standard/daylight codes like PST or EDT honor their exact offset.</p>
+        </details>
+        <details>
+          <summary>What does "Copy Discord Tag" do?</summary>
+          <p>It copies a dynamic Discord timestamp like <code>&lt;t:1765836000:F&gt;</code>. Paste it into any Discord chat and Discord renders the exact local date and time automatically for every member in the server.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <a href="/" style="color:var(--text);font-weight:600;">@madmanbuilds</a> · Tool #02</div>
+      <div class="footer-links">
+        <a href="/">More Tools</a>
+        <a href="/redact/">Screenshot Redactor</a>
+        <a href="https://x.com/madmanbuilds" target="_blank" rel="noopener">X</a>
+        <a href="https://instagram.com/madman.builds" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@madman.builds" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@madman.builds" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://ko-fi.com/madmanbuilds" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Keep this free · Ko-fi &hearts;</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      let use24h = localStorage.getItem('mb_when_24h') === '1';
+      let currentTarget = new Date(Math.ceil(Date.now() / 900000) * 900000); // next 15 min
+      let sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
+
+      // World cities catalog for dropdown + parser
+      const WORLD_CITIES = [
+        { name: 'New York', iana: 'America/New_York' },
+        { name: 'Toronto', iana: 'America/Toronto' },
+        { name: 'Chicago', iana: 'America/Chicago' },
+        { name: 'Denver', iana: 'America/Denver' },
+        { name: 'Los Angeles', iana: 'America/Los_Angeles' },
+        { name: 'Vancouver', iana: 'America/Vancouver' },
+        { name: 'Mexico City', iana: 'America/Mexico_City' },
+        { name: 'Sao Paulo', iana: 'America/Sao_Paulo' },
+        { name: 'London', iana: 'Europe/London' },
+        { name: 'Paris', iana: 'Europe/Paris' },
+        { name: 'Berlin', iana: 'Europe/Berlin' },
+        { name: 'Amsterdam', iana: 'Europe/Amsterdam' },
+        { name: 'Madrid', iana: 'Europe/Madrid' },
+        { name: 'Istanbul', iana: 'Europe/Istanbul' },
+        { name: 'Cairo', iana: 'Africa/Cairo' },
+        { name: 'Dubai', iana: 'Asia/Dubai' },
+        { name: 'Karachi', iana: 'Asia/Karachi' },
+        { name: 'Mumbai / Delhi', iana: 'Asia/Kolkata' },
+        { name: 'Bangkok', iana: 'Asia/Bangkok' },
+        { name: 'Singapore', iana: 'Asia/Singapore' },
+        { name: 'Hong Kong', iana: 'Asia/Hong_Kong' },
+        { name: 'Tokyo', iana: 'Asia/Tokyo' },
+        { name: 'Seoul', iana: 'Asia/Seoul' },
+        { name: 'Sydney', iana: 'Australia/Sydney' },
+        { name: 'Auckland', iana: 'Pacific/Auckland' },
+        { name: 'UTC', iana: 'UTC' }
+      ];
+
+      // Fixed-offset abbreviations (minutes east of UTC)
+      const FIXED_ZONES = {
+        utc: 0, gmt: 0, z: 0,
+        est: -300, edt: -240,
+        cst: -360, cdt: -300,
+        mst: -420, mdt: -360,
+        pst: -480, pdt: -420,
+        akst: -540, akdt: -480,
+        hst: -600, ast: -240, adt: -180, nst: -210,
+        bst: 60, wet: 0, west: 60,
+        cet: 60, cest: 120, eet: 120, eest: 180,
+        msk: 180, trt: 180, gst: 240,
+        pkt: 300, ist: 330, ict: 420,
+        sgt: 480, hkt: 480, pht: 480, awst: 480,
+        jst: 540, kst: 540,
+        aest: 600, aedt: 660, nzst: 720, nzdt: 780,
+        brt: -180, art: -180
+      };
+
+      // DST-aware zone & city keywords
+      const IANA_ALIASES = {
+        et: 'America/New_York', eastern: 'America/New_York', nyc: 'America/New_York', 'new york': 'America/New_York',
+        toronto: 'America/Toronto', miami: 'America/New_York', boston: 'America/New_York',
+        ct: 'America/Chicago', central: 'America/Chicago', chicago: 'America/Chicago', dallas: 'America/Chicago', austin: 'America/Chicago',
+        mt: 'America/Denver', mountain: 'America/Denver', denver: 'America/Denver',
+        pt: 'America/Los_Angeles', pacific: 'America/Los_Angeles', la: 'America/Los_Angeles', 'los angeles': 'America/Los_Angeles',
+        sf: 'America/Los_Angeles', seattle: 'America/Los_Angeles', vancouver: 'America/Vancouver',
+        uk: 'Europe/London', london: 'Europe/London',
+        paris: 'Europe/Paris', berlin: 'Europe/Berlin', amsterdam: 'Europe/Amsterdam', madrid: 'Europe/Madrid', rome: 'Europe/Rome',
+        dubai: 'Asia/Dubai', uae: 'Asia/Dubai',
+        karachi: 'Asia/Karachi', lahore: 'Asia/Karachi', islamabad: 'Asia/Karachi', pakistan: 'Asia/Karachi',
+        india: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', delhi: 'Asia/Kolkata', bangalore: 'Asia/Kolkata',
+        singapore: 'Asia/Singapore', hk: 'Asia/Hong_Kong', 'hong kong': 'Asia/Hong_Kong',
+        tokyo: 'Asia/Tokyo', japan: 'Asia/Tokyo', seoul: 'Asia/Seoul', korea: 'Asia/Seoul',
+        sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne', auckland: 'Pacific/Auckland', nz: 'Pacific/Auckland'
+      };
+
+      const MONTHS = {
+        jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
+        may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7,
+        sep: 8, sept: 8, september: 8, oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11
+      };
+
+      const WEEKDAYS = {
+        sun: 0, sunday: 0, mon: 1, monday: 1, tue: 2, tues: 2, tuesday: 2,
+        wed: 3, wednesday: 3, thu: 4, thur: 4, thurs: 4, thursday: 4,
+        fri: 5, friday: 5, sat: 6, saturday: 6
+      };
+
+      // Saved comparison cities
+      let savedCities = (() => {
+        try {
+          const raw = JSON.parse(localStorage.getItem('mb_when_cities'));
+          if (Array.isArray(raw) && raw.length) return raw;
+        } catch {}
+        const defaults = ['America/New_York', 'Europe/London', 'Asia/Dubai', 'Asia/Tokyo'];
+        return defaults.filter(z => z !== localTZ).slice(0, 3);
+      })();
+
+      const $ = id => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      // Compute exact offset (in ms) of an IANA zone at a given UTC timestamp
+      function getIanaOffsetMs(date, iana) {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: iana,
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(date);
+        const map = {};
+        for (const p of parts) map[p.type] = p.value;
+        const asUtc = Date.UTC(+map.year, +map.month - 1, +map.day, +map.hour % 24, +map.minute, +map.second);
+        return asUtc - date.getTime();
+      }
+
+      function zonedWallToUtc(y, m, d, H, M, zone) {
+        const baseUtc = Date.UTC(y, m, d, H, M, 0);
+        if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
+          return new Date(baseUtc - zone.offsetMin * 60000);
+        }
+        const iana = zone.iana || localTZ;
+        let guess = new Date(baseUtc);
+        let off1 = getIanaOffsetMs(guess, iana);
+        let refined = new Date(baseUtc - off1);
+        let off2 = getIanaOffsetMs(refined, iana);
+        return new Date(baseUtc - off2);
+      }
+
+      function getNowPartsInZone(zone) {
+        const now = new Date();
+        if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
+          const shifted = new Date(now.getTime() + zone.offsetMin * 60000);
+          return {
+            year: shifted.getUTCFullYear(),
+            month: shifted.getUTCMonth(),
+            day: shifted.getUTCDate(),
+            weekday: shifted.getUTCDay(),
+            hour: shifted.getUTCHours(),
+            minute: shifted.getUTCMinutes()
+          };
+        }
+        const iana = zone.iana || localTZ;
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: iana,
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(now);
+        const map = {};
+        for (const p of parts) map[p.type] = p.value;
+        const wd = WEEKDAYS[map.weekday.toLowerCase().slice(0, 3)] ?? 0;
+        return {
+          year: +map.year, month: +map.month - 1, day: +map.day,
+          weekday: wd, hour: +map.hour % 24, minute: +map.minute
+        };
+      }
+
+      function parseNaturalTime(input) {
+        const raw = input.trim();
+        if (!raw) return null;
+        let s = raw.toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+
+        // 1. Relative: "in 4 hours", "in 2h 30m", "in 45 mins", "in 3 days"
+        if (/^in\s+/.test(s)) {
+          let totalMin = 0;
+          let matched = false;
+          const re = /(\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\b/g;
+          let m;
+          while ((m = re.exec(s)) !== null) {
+            matched = true;
+            const val = parseFloat(m[1]);
+            const unit = m[2][0];
+            if (unit === 'd') totalMin += val * 1440;
+            else if (unit === 'h') totalMin += val * 60;
+            else if (unit === 'm') totalMin += val;
+          }
+          if (matched) {
+            return {
+              date: new Date(Date.now() + totalMin * 60000),
+              zone: { label: 'Relative', iana: localTZ, offsetMin: null },
+              note: `Interpreted as ${raw}`
+            };
+          }
+        }
+
+        // 2. Detect timezone (UTC+X / GMT-X first, then multi-word aliases, then single tokens)
+        let zone = { label: getShortTZ(new Date(), localTZ), iana: localTZ, offsetMin: null };
+        let zoneExplicit = false;
+
+        const utcOffMatch = s.match(/\b(?:utc|gmt)\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?\b/i);
+        if (utcOffMatch) {
+          const sign = utcOffMatch[1] === '+' ? 1 : -1;
+          const hrs = parseInt(utcOffMatch[2], 10);
+          const mins = utcOffMatch[3] ? parseInt(utcOffMatch[3], 10) : 0;
+          const off = sign * (hrs * 60 + mins);
+          const label = `UTC${utcOffMatch[1]}${hrs}${mins ? ':' + String(mins).padStart(2, '0') : ''}`;
+          zone = { label, iana: null, offsetMin: off };
+          zoneExplicit = true;
+          s = s.replace(utcOffMatch[0], ' ');
+        }
+
+        if (!zoneExplicit) {
+          for (const key of Object.keys(IANA_ALIASES).sort((a, b) => b.length - a.length)) {
+            const re = new RegExp(`\\b${key.replace(/ /g, '\\s+')}\\b`, 'i');
+            if (re.test(s)) {
+              zone = { label: key.toUpperCase(), iana: IANA_ALIASES[key], offsetMin: null };
+              zoneExplicit = true;
+              s = s.replace(re, ' ');
+              break;
+            }
+          }
+        }
+
+        if (!zoneExplicit) {
+          for (const key of Object.keys(FIXED_ZONES)) {
+            const re = new RegExp(`\\b${key}\\b`, 'i');
+            if (re.test(s)) {
+              zone = { label: key.toUpperCase(), iana: null, offsetMin: FIXED_ZONES[key] };
+              zoneExplicit = true;
+              s = s.replace(re, ' ');
+              break;
+            }
+          }
+        }
+
+        // 3. Extract time of day
+        let hour = null, minute = 0;
+
+        if (/\bnoon\b/.test(s)) {
+          hour = 12; minute = 0; s = s.replace(/\bnoon\b/, ' ');
+        } else if (/\bmidnight\b/.test(s)) {
+          hour = 0; minute = 0; s = s.replace(/\bmidnight\b/, ' ');
+        } else {
+          // 12h with am/pm (e.g. 3pm, 3:30 pm, 11.15am)
+          let m = s.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/i);
+          if (m) {
+            hour = parseInt(m[1], 10);
+            minute = m[2] ? parseInt(m[2], 10) : 0;
+            const ap = m[3].toLowerCase();
+            if (hour < 1 || hour > 12 || minute > 59) return null;
+            if (ap === 'pm' && hour !== 12) hour += 12;
+            if (ap === 'am' && hour === 12) hour = 0;
+            s = s.replace(m[0], ' ');
+          } else {
+            // 24h with colon (e.g. 20:00, 9:30)
+            m = s.match(/\b(\d{1,2}):(\d{2})\b/);
+            if (m) {
+              hour = parseInt(m[1], 10);
+              minute = parseInt(m[2], 10);
+              if (hour > 23 || minute > 59) return null;
+              s = s.replace(m[0], ' ');
+            } else {
+              // Bare hour only if a timezone was explicitly specified (e.g., "14 CET" or "8 PST")
+              m = s.match(/\b(\d{1,2})\b/);
+              if (m && zoneExplicit && !/\d{4}/.test(m[0])) {
+                hour = parseInt(m[1], 10);
+                if (hour > 23) return null;
+                s = s.replace(m[0], ' ');
+              }
+            }
+          }
+        }
+
+        if (hour === null) return null;
+
+        // 4. Extract date (ISO, Month Day, Day Month, today/tomorrow, weekday)
+        const base = getNowPartsInZone(zone);
+        let y = base.year, mo = base.month, d = base.day;
+        let dateExplicit = false;
+
+        // ISO YYYY-MM-DD
+        let dm = s.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+        if (dm) {
+          y = +dm[1]; mo = +dm[2] - 1; d = +dm[3]; dateExplicit = true;
+        }
+
+        // Month Day (Dec 20, December 20th 2026)
+        if (!dateExplicit) {
+          const mNames = Object.keys(MONTHS).join('|');
+          dm = s.match(new RegExp(`\\b(${mNames})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(\\d{4}))?\\b`, 'i'));
+          if (dm) {
+            mo = MONTHS[dm[1].toLowerCase()];
+            d = +dm[2];
+            if (dm[3]) y = +dm[3];
+            dateExplicit = true;
+          }
+        }
+
+        // Day Month (20 Dec)
+        if (!dateExplicit) {
+          const mNames = Object.keys(MONTHS).join('|');
+          dm = s.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mNames})(?:\\s+(\\d{4}))?\\b`, 'i'));
+          if (dm) {
+            d = +dm[1];
+            mo = MONTHS[dm[2].toLowerCase()];
+            if (dm[3]) y = +dm[3];
+            dateExplicit = true;
+          }
+        }
+
+        // today / tomorrow / yesterday
+        if (!dateExplicit) {
+          if (/\b(tomorrow|tmr|tmrw)\b/.test(s)) {
+            d += 1; dateExplicit = true;
+          } else if (/\byesterday\b/.test(s)) {
+            d -= 1; dateExplicit = true;
+          } else if (/\btoday\b/.test(s)) {
+            dateExplicit = true;
+          }
+        }
+
+        // Weekday (e.g. Thursday, next Friday)
+        if (!dateExplicit) {
+          const isNext = /\bnext\b/.test(s);
+          for (const wk of Object.keys(WEEKDAYS)) {
+            if (new RegExp(`\\b${wk}\\b`).test(s)) {
+              const targetWd = WEEKDAYS[wk];
+              let delta = (targetWd - base.weekday + 7) % 7;
+              if (delta === 0) {
+                const targetMin = hour * 60 + minute;
+                const nowMin = base.hour * 60 + base.minute;
+                if (isNext || targetMin <= nowMin) delta = 7;
+              } else if (isNext && delta < 7) {
+                // Keep natural behavior for upcoming weekday
+              }
+              d += delta;
+              dateExplicit = true;
+              break;
+            }
+          }
+        }
+
+        const dt = zonedWallToUtc(y, mo, d, hour, minute, zone);
+        if (isNaN(dt.getTime())) return null;
+
+        return {
+          date: dt,
+          zone,
+          note: zoneExplicit
+            ? `Parsed in ${zone.label} → converted to your local time`
+            : `No timezone typed — assumed your local time (${getShortTZ(dt, localTZ)})`
+        };
+      }
+
+      function getShortTZ(date, iana) {
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', { timeZone: iana, timeZoneName: 'short' }).formatToParts(date);
+          return parts.find(p => p.type === 'timeZoneName')?.value || iana;
+        } catch { return iana; }
+      }
+
+      function formatTime(date, iana) {
+        return new Intl.DateTimeFormat('en-US', {
+          timeZone: iana,
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: !use24h
+        }).format(date);
+      }
+
+      function formatDate(date, iana) {
+        return new Intl.DateTimeFormat('en-US', {
+          timeZone: iana,
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }).format(date);
+      }
+
+      function formatSourceEcho(date, zone) {
+        if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
+          const shifted = new Date(date.getTime() + zone.offsetMin * 60000);
+          let h = shifted.getUTCHours(), m = String(shifted.getUTCMinutes()).padStart(2, '0');
+          if (use24h) return `${String(h).padStart(2, '0')}:${m} ${zone.label}`;
+          const ap = h >= 12 ? 'PM' : 'AM';
+          const h12 = h % 12 || 12;
+          return `${h12}:${m} ${ap} ${zone.label}`;
+        }
+        return `${formatTime(date, zone.iana || localTZ)} ${zone.label}`;
+      }
+
+      function getHourInZone(date, iana) {
+        const h = parseInt(new Intl.DateTimeFormat('en-US', {
+          timeZone: iana, hour: '2-digit', hourCycle: 'h23'
+        }).format(date), 10);
+        return h % 24;
+      }
+
+      function getDayKey(date, iana) {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: iana, year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(date);
+      }
+
+      function getDayDiffLabel(date, iana) {
+        const localKey = getDayKey(date, localTZ);
+        const targetKey = getDayKey(date, iana);
+        if (localKey === targetKey) return '';
+        const diff = Math.round((new Date(targetKey + 'T00:00:00Z') - new Date(localKey + 'T00:00:00Z')) / 86400000);
+        if (diff > 0) return `+${diff}d`;
+        if (diff < 0) return `${diff}d`;
+        return '';
+      }
+
+      function statusForHour(h) {
+        if (h >= 9 && h < 18) return { text: 'Work hours', cls: 'status-work' };
+        if ((h >= 7 && h < 9) || (h >= 18 && h < 22)) return { text: 'Awake / Eve', cls: 'status-eve' };
+        return { text: 'Sleep hours', cls: 'status-sleep' };
+      }
+
+      function updateCountdown() {
+        const diffSec = Math.round((currentTarget.getTime() - Date.now()) / 1000);
+        const abs = Math.abs(diffSec);
+        const d = Math.floor(abs / 86400);
+        const h = Math.floor((abs % 86400) / 3600);
+        const m = Math.floor((abs % 3600) / 60);
+        const s = abs % 60;
+        const parts = [];
+        if (d) parts.push(`${d}d`);
+        if (h || d) parts.push(`${h}h`);
+        parts.push(`${m}m`);
+        if (!d) parts.push(`${s}s`);
+        if (abs < 5) $('countdownVal').textContent = 'Right now';
+        else if (diffSec > 0) $('countdownVal').textContent = `Starts in ${parts.join(' ')}`;
+        else $('countdownVal').textContent = `${parts.join(' ')} ago`;
+      }
+
+      function syncSliderFromTarget() {
+        const mins = currentTarget.getHours() * 60 + currentTarget.getMinutes();
+        const snapped = Math.min(1425, Math.round(mins / 15) * 15);
+        $('timeSlider').value = snapped;
+        $('sliderLabel').textContent = `${formatTime(currentTarget, localTZ)} local`;
+      }
+
+      function renderCities() {
+        const list = $('cityList');
+        list.innerHTML = '';
+
+        const all = [{ name: 'Your Local Time', iana: localTZ, isLocal: true }];
+        for (const iana of savedCities) {
+          const found = WORLD_CITIES.find(c => c.iana === iana);
+          all.push({ name: found ? found.name : iana.split('/').pop().replace(/_/g, ' '), iana, isLocal: false });
+        }
+
+        for (const item of all) {
+          const hr = getHourInZone(currentTarget, item.iana);
+          const st = statusForHour(hr);
+          const diff = item.isLocal ? '' : getDayDiffLabel(currentTarget, item.iana);
+          const shortTz = getShortTZ(currentTarget, item.iana);
+
+          const row = document.createElement('div');
+          row.className = 'city-row' + (item.isLocal ? ' is-local' : '');
+          row.innerHTML = `
+            <div>
+              <div class="city-name">
+                ${item.name}
+                ${diff ? `<span class="day-diff">${diff}</span>` : ''}
+              </div>
+              <div class="city-meta">${item.iana.replace(/_/g, ' ')} · ${shortTz}</div>
+            </div>
+            <div class="city-time-wrap">
+              <div class="city-time">${formatTime(currentTarget, item.iana)}</div>
+              <div class="city-date">${formatDate(currentTarget, item.iana)}</div>
+            </div>
+            <div class="city-right">
+              <span class="status-pill ${st.cls}">${st.text}</span>
+              ${item.isLocal ? '' : `<button class="rm-btn" type="button" title="Remove city" data-rm="${item.iana}">&times;</button>`}
+            </div>
+          `;
+          list.appendChild(row);
+        }
+
+        list.querySelectorAll('[data-rm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            savedCities = savedCities.filter(z => z !== btn.dataset.rm);
+            localStorage.setItem('mb_when_cities', JSON.stringify(savedCities));
+            renderCities();
+            populateCityPicker();
+          });
+        });
+      }
+
+      function populateCityPicker() {
+        const picker = $('cityPicker');
+        picker.innerHTML = '<option value="">+ Add a city...</option>';
+        for (const c of WORLD_CITIES) {
+          if (c.iana === localTZ || savedCities.includes(c.iana)) continue;
+          const opt = document.createElement('option');
+          opt.value = c.iana;
+          opt.textContent = c.name;
+          picker.appendChild(opt);
+        }
+      }
+
+      function renderAll(updateSlider = true) {
+        const shortLocal = getShortTZ(currentTarget, localTZ);
+        $('localZonePill').textContent = `${shortLocal} · ${localTZ.split('/').pop().replace(/_/g, ' ')}`;
+        $('bigTime').textContent = formatTime(currentTarget, localTZ);
+        $('bigDate').textContent = formatDate(currentTarget, localTZ);
+        $('sourceEcho').textContent = sourceZoneInfo.label !== 'Local'
+          ? `Source: ${formatSourceEcho(currentTarget, sourceZoneInfo)}`
+          : '';
+        if (updateSlider) syncSliderFromTarget();
+        else $('sliderLabel').textContent = `${formatTime(currentTarget, localTZ)} local`;
+        updateCountdown();
+        renderCities();
+      }
+
+      function buildUniversalUrl() {
+        const unix = Math.floor(currentTarget.getTime() / 1000);
+        const url = new URL('https://madmanbuilds.com/when/');
+        url.searchParams.set('t', String(unix));
+        const label = $('eventLabel').value.trim();
+        if (label) url.searchParams.set('label', label);
+        return url.toString();
+      }
+
+      function downloadIcs() {
+        const label = $('eventLabel').value.trim() || 'Shared Event (Madman Builds)';
+        const start = new Date(currentTarget.getTime());
+        const end = new Date(currentTarget.getTime() + 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Madman Builds//What Time Is That//EN',
+          'BEGIN:VEVENT',
+          `UID:${Date.now()}@madmanbuilds.com`,
+          `DTSTAMP:${fmt(new Date())}`,
+          `DTSTART:${fmt(start)}`,
+          `DTEND:${fmt(end)}`,
+          `SUMMARY:${label.replace(/[\r\n,;]/g, ' ')}`,
+          `DESCRIPTION:Created with ${buildUniversalUrl()}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${label.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30) || 'event'}.ics`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Calendar file (.ics) downloaded');
+      }
+
+      // Wire events
+      $('timeInput').addEventListener('input', e => {
+        const val = e.target.value;
+        const status = $('parseStatus');
+        if (!val.trim()) {
+          status.textContent = '';
+          status.className = 'parse-status';
+          return;
+        }
+        const parsed = parseNaturalTime(val);
+        if (parsed) {
+          currentTarget = parsed.date;
+          sourceZoneInfo = parsed.zone;
+          status.textContent = parsed.note;
+          status.className = 'parse-status';
+          renderAll(true);
+        } else {
+          status.textContent = 'Keep typing — e.g. "Thursday 3pm PST", "20:00 CET", or "in 4 hours"';
+          status.className = 'parse-status err';
+        }
+      });
+
+      document.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $('timeInput').value = btn.dataset.q;
+          $('timeInput').dispatchEvent(new Event('input'));
+        });
+      });
+
+      $('nowBtn').addEventListener('click', () => {
+        currentTarget = new Date();
+        sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
+        $('timeInput').value = '';
+        $('parseStatus').textContent = 'Set to right now.';
+        $('parseStatus').className = 'parse-status';
+        renderAll(true);
+      });
+
+      $('timeSlider').addEventListener('input', e => {
+        const mins = parseInt(e.target.value, 10);
+        const updated = new Date(currentTarget.getTime());
+        updated.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+        currentTarget = updated;
+        sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
+        renderAll(false);
+      });
+
+      $('cityPicker').addEventListener('change', e => {
+        if (!e.target.value) return;
+        savedCities.push(e.target.value);
+        localStorage.setItem('mb_when_cities', JSON.stringify(savedCities));
+        populateCityPicker();
+        renderCities();
+      });
+
+      $('fmt12').addEventListener('click', () => {
+        use24h = false;
+        localStorage.setItem('mb_when_24h', '0');
+        $('fmt12').classList.add('active');
+        $('fmt24').classList.remove('active');
+        renderAll(false);
+      });
+
+      $('fmt24').addEventListener('click', () => {
+        use24h = true;
+        localStorage.setItem('mb_when_24h', '1');
+        $('fmt24').classList.add('active');
+        $('fmt12').classList.remove('active');
+        renderAll(false);
+      });
+
+      $('copyLinkBtn').addEventListener('click', async () => {
+        const url = buildUniversalUrl();
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('Universal link copied — auto-converts for everyone!');
+        } catch {
+          prompt('Copy your Universal Link:', url);
+        }
+      });
+
+      $('copyDiscordBtn').addEventListener('click', async () => {
+        const unix = Math.floor(currentTarget.getTime() / 1000);
+        const tag = `<t:${unix}:F>`;
+        try {
+          await navigator.clipboard.writeText(tag);
+          showToast(`Copied ${tag} for Discord`);
+        } catch {
+          prompt('Copy Discord tag:', tag);
+        }
+      });
+
+      $('downloadIcsBtn').addEventListener('click', downloadIcs);
+      $('bannerCalBtn').addEventListener('click', downloadIcs);
+
+      // Initialize format toggle & URL query params (?t=UNIX&label=TITLE)
+      if (use24h) {
+        $('fmt24').classList.add('active');
+        $('fmt12').classList.remove('active');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const tParam = params.get('t');
+      const labelParam = params.get('label');
+      if (tParam && /^\d+$/.test(tParam)) {
+        const ms = tParam.length <= 10 ? parseInt(tParam, 10) * 1000 : parseInt(tParam, 10);
+        const d = new Date(ms);
+        if (!isNaN(d.getTime())) {
+          currentTarget = d;
+          sourceZoneInfo = { label: 'Shared Link', iana: 'UTC', offsetMin: 0 };
+          $('sharedBanner').classList.add('visible');
+          if (labelParam) {
+            $('sharedTitle').textContent = labelParam;
+            $('eventLabel').value = labelParam;
+            document.title = `${labelParam} — What Time Is That? | Madman Builds`;
+          }
+        }
+      } else {
+        $('timeInput').value = 'Thursday 3pm PST';
+        const initial = parseNaturalTime('Thursday 3pm PST');
+        if (initial) {
+          currentTarget = initial.date;
+          sourceZoneInfo = initial.zone;
+          $('parseStatus').textContent = initial.note;
+        }
+      }
+
+      populateCityPicker();
+      renderAll(true);
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
