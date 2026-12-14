@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Madman Builds — Free Browser Tools for Annoying Everyday Problems</title>
-  <meta name="description" content="Free, zero-signup web tools that run 100% locally in your browser. Permanently redact screenshots, convert messy time zones, and solve annoying tasks with no accounts or paywalls." />
+  <meta name="description" content="Free, zero-signup web tools that run 100% locally in your browser. Permanently redact screenshots, strip metadata, and solve annoying tasks with no accounts or paywalls." />
   <link rel="canonical" href="https://madmanbuilds.com/" />
 
   <!-- Open Graph & X Preview -->
@@ -29,380 +29,548 @@
   }
   </script>
 
+  <!-- Dark Tech Crimson Favicon (White M + Crimson Eyes) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23FF2E4C' stroke-width='2.5' stroke-opacity='0.8'/%3E%3Cg transform='translate(32,32.5) scale(0.072)'%3E%3Cpath d='M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z' fill='%23F4F4F8'/%3E%3Cpath d='M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z' fill='%23FF2E4C'/%3E%3Cpath d='M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z' fill='%23FF2E4C'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0B0B0F;
-      --card: #13131B;
-      --card-hover: #181823;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
-      --text: #F4F4F8;
-      --muted: #9898AA;
-      --accent: #FF2E4C;
-      --accent-glow: #FF4D67;
-      --green: #22C55E;
-      --radius: 16px;
+      --bg: #0b0b0f;
+      --surface: #13131b;
+      --surface-hover: #1b1b26;
+      --border: #252534;
+      --border-hover: rgba(255, 46, 76, 0.55);
+      --text: #f4f4f8;
+      --muted: #9898aa;
+      --accent: #ff2e4c;
+      --accent-soft: rgba(255, 46, 76, 0.14);
+      --accent-glow: #ff6b81;
+      --radius: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% -12%, rgba(255, 46, 76, 0.16), transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 46, 76, 0.16), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    .wrap {
-      max-width: 960px;
+    .container {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 22px 18px 48px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      padding: 0 24px;
     }
 
-    /* Header */
+    /* Navigation */
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 44px;
+      justify-content: space-between;
+      padding: 24px 0;
+      gap: 16px;
     }
 
-    .brand {
-      display: flex;
+    .logo {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
     }
 
-    .brand-mark {
+    .logo svg {
       width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: #14141D;
-      border: 1px solid rgba(255, 46, 76, 0.45);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 20px rgba(255, 46, 76, 0.2);
+      height: 30px;
+      display: block;
     }
 
-    .brand span { color: var(--accent); }
+    .logo .sub-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    .nav-actions {
+    .nav-links {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
     .nav-btn {
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--muted);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      transition: 0.15s;
+      background: rgba(19, 19, 27, 0.78);
+      transition: all 0.2s ease;
     }
-    .nav-btn:hover { color: var(--text); border-color: var(--border-strong); }
 
-    .nav-btn.primary {
-      background: rgba(255, 46, 76, 0.12);
-      border-color: rgba(255, 46, 76, 0.4);
-      color: var(--accent-glow);
-    }
-    .nav-btn.primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .nav-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
     }
 
     /* Hero */
     .hero {
+      padding: 52px 0 44px;
       max-width: 720px;
-      margin-bottom: 36px;
     }
 
-    .badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-glow);
-      background: rgba(255, 46, 76, 0.1);
-      border: 1px solid rgba(255, 46, 76, 0.28);
-      padding: 5px 12px;
+      gap: 9px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.38);
+      color: #ffb3bf;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .badge-dot {
-      width: 7px;
-      height: 7px;
+    .status-pill:hover {
+      border-color: var(--accent);
+      background: rgba(255, 46, 76, 0.22);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 0 0 rgba(255, 46, 76, 0.75);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 46, 76, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 46, 76, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 46, 76, 0); }
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
-      letter-spacing: -0.035em;
+      font-size: clamp(2.3rem, 5.5vw, 3.6rem);
       line-height: 1.08;
-      margin-bottom: 14px;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
     }
 
-    h1 span { color: var(--accent); }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-    .subtitle {
+    .hero p {
       color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 600px;
+      font-size: 1.08rem;
+      max-width: 580px;
+      margin-bottom: 28px;
     }
 
-    /* Promise Strip */
-    .pillars {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
+      gap: 12px;
     }
 
-    .pillar {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #D2D2E0;
-      background: rgba(19, 19, 27, 0.85);
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #d91c38);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -8px rgba(255, 46, 76, 0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    /* Tools Grid */
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    /* Section Header */
     .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-top: 12px;
+    }
+
+    .section-label h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-label span {
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 14px;
     }
 
-    .tools-grid {
+    /* Bento Grid */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
-    .tool-card {
-      background: rgba(19, 19, 27, 0.88);
+    .card {
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
-      backdrop-filter: blur(8px);
+      min-height: 210px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .tool-card:hover {
+    .card.interactive:hover {
       transform: translateY(-3px);
-      background: var(--card-hover);
-      border-color: rgba(255, 46, 76, 0.5);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 46, 76, 0.1);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
     }
 
-    .tool-card.upcoming {
-      border-style: dashed;
-      background: rgba(19, 19, 27, 0.45);
-    }
-    .tool-card.upcoming:hover {
-      border-color: var(--border-strong);
-      box-shadow: none;
+    .card.featured {
+      border-color: rgba(255, 46, 76, 0.42);
+      background: linear-gradient(160deg, rgba(255, 46, 76, 0.1), var(--surface) 62%);
     }
 
-    .tool-meta {
+    .card.featured:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px -16px rgba(255, 46, 76, 0.45);
+    }
+
+    .card-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .tool-num {
-      font-family: 'Space Grotesk', monospace;
-      font-size: 0.76rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
       letter-spacing: 0.06em;
     }
 
-    .tool-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #4ADE80;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      letter-spacing: 0.04em;
-    }
-
-    .tool-badge.new {
-      background: rgba(255, 46, 76, 0.14);
-      color: var(--accent-glow);
-      border-color: rgba(255, 46, 76, 0.38);
-    }
-
-    .tool-badge.soon {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
-    .tool-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .tool-card p {
-      font-size: 0.89rem;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .tool-cta {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent-glow);
+      letter-spacing: 0.02em;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 4px;
     }
 
-    .tool-card.upcoming .tool-cta { color: #D2D2E0; }
+    .badge-live {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .badge-building {
+      background: var(--accent-soft);
+      color: #ffb3bf;
+      border: 1px solid rgba(255, 46, 76, 0.38);
+    }
+
+    .badge-queued {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card.featured .card-footer,
+    .card.pitch .card-footer {
+      color: var(--accent-glow);
+    }
+
+    .card.pitch {
+      border-style: dashed;
+      background: rgba(19, 19, 27, 0.45);
+    }
+
+    /* Rules Strip */
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 64px;
+    }
+
+    .rule-box {
+      background: rgba(19, 19, 27, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .rule-box strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .rule-box span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
     /* Footer */
     footer {
-      margin-top: auto;
       border-top: 1px solid var(--border);
-      padding-top: 22px;
+      padding: 28px 0 44px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.84rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Mobile */
+    @media (max-width: 720px) {
+      .grid,
+      .rules {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      .hero {
+        padding: 36px 0 32px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
+
+    <!-- Header -->
     <header>
-      <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-            <path d="M3 19V5h3.5l5.5 7.2L17.5 5H21v14h-3.4v-8.4L12 17.8 6.4 10.6V19H3z" fill="#F4F4F8"/>
-            <circle cx="9.2" cy="14.5" r="1.4" fill="#FF2E4C"/>
-            <circle cx="14.8" cy="14.5" r="1.4" fill="#FF2E4C"/>
-          </svg>
-        </span>
-        madman<span>builds</span>
+      <a href="/" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" aria-hidden="true">
+          <g transform="translate(300, 280)">
+            <path d="M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z" fill="#F4F4F8"/>
+            <path d="M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z" fill="#FF2E4C"/>
+            <path d="M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z" fill="#FF2E4C"/>
+          </g>
+        </svg>
+        <span>madman<span class="sub-accent">builds</span></span>
       </a>
-      <div class="nav-actions">
-        <a href="https://x.com/madmanbuilds" target="_blank" rel="noopener" class="nav-btn">@madmanbuilds</a>
-        <a href="https://ko-fi.com/madmanbuilds" target="_blank" rel="noopener" class="nav-btn primary">Ko-fi &hearts;</a>
-      </div>
+      <nav class="nav-links">
+        <a class="nav-btn" href="https://x.com/madmanbuilds" target="_blank" rel="noopener">X / Twitter</a>
+        <a class="nav-btn" href="https://instagram.com/madman.builds" target="_blank" rel="noopener">Instagram</a>
+      </nav>
     </header>
 
+    <!-- Hero -->
     <main>
       <section class="hero">
-        <div class="badge"><span class="badge-dot"></span> 2 Tools Live · Built in Public</div>
-        <h1>Tiny web tools for <span>annoying</span> problems.</h1>
-        <p class="subtitle">Fast, single-purpose utilities that run 100% locally in your browser. Open the link, fix the thing in 5 seconds, and move on with your day.</p>
-        <div class="pillars">
-          <span class="pillar">Zero Signups</span>
-          <span class="pillar">Zero Uploads</span>
-          <span class="pillar">Zero Paywalls</span>
+        <a href="/redact" class="status-pill">
+          <span class="pulse-dot"></span>
+          Tool #01 is live — Safe Screenshot Redactor &rarr;
+        </a>
+        <h1>Tiny web tools for <span>annoying</span> everyday problems.</h1>
+        <p>
+          No accounts. No fake download buttons. No paywalls for basic stuff.
+          Just fast, single-purpose tools that run right in your browser.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/redact">
+            Try Safe Screenshot Redactor &rarr;
+          </a>
+          <a class="btn-secondary" href="https://x.com/madmanbuilds" target="_blank" rel="noopener">
+            Follow @madmanbuilds on X
+          </a>
         </div>
       </section>
 
-      <div class="section-label">Live Tools</div>
+      <!-- Tools Bento Grid -->
+      <div class="section-label">
+        <h2>The Toolbox</h2>
+        <span>1 live · 2 in the pipeline</span>
+      </div>
 
-      <section class="tools-grid" aria-label="Available tools">
-        <a href="/redact/" class="tool-card">
+      <section class="grid">
+        <!-- TOOL 01 (LIVE) -->
+        <a href="/redact" class="card featured interactive">
           <div>
-            <div class="tool-meta">
-              <span class="tool-num">TOOL #01</span>
-              <span class="tool-badge">LIVE</span>
+            <div class="card-top">
+              <span class="tool-num">TOOL 01</span>
+              <span class="badge badge-live">Live</span>
             </div>
-            <h2 style="margin-top:12px;">Safe Screenshot Redactor</h2>
-            <p>Permanently black out, pixelate, or blur sensitive info (beats the iPhone marker hack) and auto-strip hidden EXIF/GPS metadata locally.</p>
+            <h3>Safe Screenshot Redactor</h3>
+            <p>
+              Paste any screenshot, permanently black out or pixelate private info (no reversible iPhone highlighter), and strip hidden metadata locally.
+            </p>
           </div>
-          <span class="tool-cta">Open Tool &rarr;</span>
+          <div class="card-footer">Launch /redact &rarr;</div>
         </a>
 
-        <a href="/when/" class="tool-card">
+        <!-- TOOL 02 -->
+        <div class="card">
           <div>
-            <div class="tool-meta">
-              <span class="tool-num">TOOL #02</span>
-              <span class="tool-badge new">NEW</span>
+            <div class="card-top">
+              <span class="tool-num">TOOL 02</span>
+              <span class="badge badge-building">Building Next</span>
             </div>
-            <h2 style="margin-top:12px;">What Time Is That?</h2>
-            <p>Paste messy time text like "Thursday 3pm PST", scrub a 24-hour multi-city slider, or share one universal link that auto-converts for everyone.</p>
+            <h3>What Time Is That?</h3>
+            <p>
+              Type a time and get a zero-database link. Anyone who clicks it sees the exact time converted to their own timezone plus a live countdown.
+            </p>
           </div>
-          <span class="tool-cta">Open Tool &rarr;</span>
-        </a>
+          <div class="card-footer">Coming to /when</div>
+        </div>
 
-        <a href="https://x.com/madmanbuilds" target="_blank" rel="noopener" class="tool-card upcoming">
+        <!-- TOOL 03 -->
+        <div class="card">
           <div>
-            <div class="tool-meta">
-              <span class="tool-num">TOOL #03</span>
-              <span class="tool-badge soon">UP NEXT</span>
+            <div class="card-top">
+              <span class="tool-num">TOOL 03</span>
+              <span class="badge badge-queued">Queued</span>
             </div>
-            <h2 style="margin-top:12px;">What Should I Build Next?</h2>
-            <p>Got an annoying everyday task—especially something you hate sending to your phone just to finish? Pitch it on X or TikTok.</p>
+            <h3>Exact-Size PDF Compressor</h3>
+            <p>
+              Shrink any PDF right under a strict portal limit (like 1MB or 2MB) entirely in your browser — your files never touch a server.
+            </p>
           </div>
-          <span class="tool-cta">Request a Tool &rarr;</span>
+          <div class="card-footer">Coming to /pdf</div>
+        </div>
+
+        <!-- PITCH CARD -->
+        <a href="https://x.com/madmanbuilds" target="_blank" rel="noopener" class="card pitch interactive">
+          <div>
+            <div class="card-top">
+              <span class="tool-num">IDEA BOX</span>
+              <span class="badge badge-queued">Open</span>
+            </div>
+            <h3>Got an annoying problem?</h3>
+            <p>
+              Tired of simple sites forcing signups or charging $12/mo for one button? Reply or DM me on X — if it's useful, I'll build it.
+            </p>
+          </div>
+          <div class="card-footer">Pitch it to @madmanbuilds &rarr;</div>
         </a>
+      </section>
+
+      <!-- House Rules -->
+      <section class="rules">
+        <div class="rule-box">
+          <strong>100% Browser-First</strong>
+          <span>Your files and images stay on your own device whenever possible.</span>
+        </div>
+        <div class="rule-box">
+          <strong>Zero Signups</strong>
+          <span>Open the link, solve the problem in ten seconds, close the tab.</span>
+        </div>
+        <div class="rule-box">
+          <strong>Built in Public</strong>
+          <span>Small weekly ships documented openly across X and Instagram.</span>
+        </div>
       </section>
     </main>
 
+    <!-- Footer -->
     <footer>
       <div>&copy; 2026 Madman Builds</div>
       <div class="footer-links">
@@ -414,6 +582,7 @@
         <a href="https://ko-fi.com/madmanbuilds" target="_blank" rel="noopener" style="color:var(--accent-glow);font-weight:600;">Support on Ko-fi &hearts;</a>
       </div>
     </footer>
+
   </div>
 </body>
 </html>
