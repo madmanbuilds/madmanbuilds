@@ -78,85 +78,93 @@
   }
   </script>
 
+  <!-- Dark Tech Crimson Favicon (White M + Crimson Eyes) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23FF2E4C' stroke-width='2.5' stroke-opacity='0.8'/%3E%3Cg transform='translate(32,32.5) scale(0.072)'%3E%3Cpath d='M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z' fill='%23F4F4F8'/%3E%3Cpath d='M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z' fill='%23FF2E4C'/%3E%3Cpath d='M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z' fill='%23FF2E4C'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0B0B0F;
-      --card: #13131B;
-      --card-2: #191924;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #F4F4F8;
-      --muted: #9898AA;
-      --accent: #FF2E4C;
-      --accent-glow: #FF4D67;
-      --green: #22C55E;
-      --amber: #F59E0B;
-      --radius: 16px;
+      --bg: #0b0b0f;
+      --surface: #13131b;
+      --surface-hover: #1b1b26;
+      --border: #252534;
+      --border-hover: rgba(255, 46, 76, 0.55);
+      --text: #f4f4f8;
+      --muted: #9898aa;
+      --accent: #ff2e4c;
+      --accent-soft: rgba(255, 46, 76, 0.14);
+      --accent-glow: #ff6b81;
+      --radius: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% -10%, rgba(255, 46, 76, 0.14), transparent 52%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 46, 76, 0.16), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 18px 48px;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* Top Nav */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation — Exact OG Match */
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 26px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 24px 0;
+      gap: 16px;
     }
 
-    .brand {
-      display: flex;
+    .logo {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
     }
 
-    .brand-mark {
-      width: 30px;
+    .logo svg {
+      width: 32px;
       height: 30px;
-      border-radius: 8px;
-      background: #14141D;
-      border: 1px solid rgba(255, 46, 76, 0.4);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 18px rgba(255, 46, 76, 0.18);
+      display: block;
     }
 
-    .brand span { color: var(--accent); }
+    .logo .sub-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    .nav-right {
+    .nav-links {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -164,7 +172,7 @@
 
     .pill-toggle {
       display: inline-flex;
-      background: var(--card);
+      background: rgba(19, 19, 27, 0.78);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
@@ -174,12 +182,13 @@
       background: transparent;
       border: 0;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-family: inherit;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
 
     .pill-toggle button.active {
@@ -187,51 +196,62 @@
       color: #fff;
     }
 
-    .nav-link {
-      font-size: 0.84rem;
+    .nav-btn {
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--muted);
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      transition: 0.15s;
+      background: rgba(19, 19, 27, 0.78);
+      transition: all 0.2s ease;
     }
-    .nav-link:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .nav-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
 
     /* Hero */
-    .hero { margin-bottom: 22px; }
-    .badge {
+    .hero {
+      padding: 18px 0 24px;
+      max-width: 720px;
+    }
+
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent-glow);
-      background: rgba(255, 46, 76, 0.1);
-      border: 1px solid rgba(255, 46, 76, 0.28);
-      padding: 4px 11px;
+      gap: 9px;
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.38);
+      color: #ffb3bf;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
-    .badge-dot {
-      width: 6px;
-      height: 6px;
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-size: clamp(1.9rem, 4.4vw, 2.65rem);
       letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 8px;
+      line-height: 1.1;
+      margin-bottom: 10px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 650px;
+      font-size: 0.98rem;
+      max-width: 640px;
     }
 
     /* Shared Event Banner */
@@ -244,7 +264,7 @@
       background: linear-gradient(90deg, rgba(255, 46, 76, 0.16), rgba(255, 46, 76, 0.05));
       border: 1px solid rgba(255, 46, 76, 0.45);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       margin-bottom: 18px;
     }
     .shared-banner.visible { display: flex; }
@@ -253,16 +273,15 @@
       font-weight: 700;
       font-size: 1rem;
     }
-    .shared-banner-sub { font-size: 0.8rem; color: var(--muted); }
+    .shared-banner-sub { font-size: 0.82rem; color: var(--muted); }
 
     /* Cards */
     .card {
-      background: rgba(19, 19, 27, 0.88);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 18px;
-      backdrop-filter: blur(10px);
     }
 
     /* Input Box */
@@ -275,14 +294,14 @@
 
     .main-input {
       width: 100%;
-      background: #0D0D13;
-      border: 1.5px solid var(--border-strong);
+      background: #0d0d13;
+      border: 1.5px solid var(--border);
       border-radius: 13px;
       color: var(--text);
       font-family: 'Space Grotesk', 'Inter', sans-serif;
       font-size: clamp(1.05rem, 2.6vw, 1.32rem);
       font-weight: 600;
-      padding: 15px 96px 15px 16px;
+      padding: 15px 98px 15px 16px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -292,22 +311,23 @@
       box-shadow: 0 0 0 4px rgba(255, 46, 76, 0.14);
     }
 
-    .main-input::placeholder { color: #5B5B6E; font-weight: 500; }
+    .main-input::placeholder { color: #5b5b6e; font-weight: 500; }
 
     .now-btn {
       position: absolute;
       right: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border-strong);
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
       color: var(--text);
+      font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
       padding: 7px 12px;
       border-radius: 9px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
-    .now-btn:hover { border-color: var(--accent); color: var(--accent-glow); }
+    .now-btn:hover { border-color: var(--border-hover); color: var(--accent-glow); }
 
     .chips {
       display: flex;
@@ -316,25 +336,30 @@
       gap: 7px;
       margin-top: 12px;
     }
-    .chips-label { font-size: 0.76rem; color: var(--muted); margin-right: 2px; }
+    .chips-label { font-size: 0.78rem; color: var(--muted); margin-right: 2px; }
     .chip {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.77rem;
+      font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
-    .chip:hover { color: var(--text); border-color: rgba(255, 46, 76, 0.5); background: rgba(255, 46, 76, 0.08); }
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background: var(--accent-soft);
+    }
 
     .parse-status {
       margin-top: 10px;
       font-size: 0.82rem;
       color: var(--muted);
-      min-height: 20px;
+      min-height: 21px;
     }
     .parse-status.err { color: var(--accent-glow); }
 
@@ -344,11 +369,12 @@
       grid-template-columns: 1.35fr 1fr;
       gap: 18px;
       align-items: stretch;
+      margin-top: 14px;
     }
 
     .result-main {
-      background: linear-gradient(145deg, rgba(255, 46, 76, 0.09), rgba(19, 19, 27, 0.95) 60%);
-      border: 1px solid rgba(255, 46, 76, 0.3);
+      background: linear-gradient(160deg, rgba(255, 46, 76, 0.1), var(--surface) 62%);
+      border: 1px solid rgba(255, 46, 76, 0.42);
       border-radius: 14px;
       padding: 20px;
       display: flex;
@@ -376,7 +402,7 @@
       color: var(--text);
       text-transform: none;
       letter-spacing: 0;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.75rem;
     }
@@ -386,12 +412,12 @@
       font-size: clamp(2.4rem, 6vw, 3.35rem);
       font-weight: 700;
       letter-spacing: -0.04em;
-      line-height: 1.02;
+      line-height: 1.04;
     }
 
     .big-date {
       font-size: 1rem;
-      color: #D2D2E0;
+      color: #d2d2e0;
       font-weight: 500;
       margin-top: 4px;
     }
@@ -403,7 +429,7 @@
       gap: 10px;
       flex-wrap: wrap;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border);
       font-size: 0.86rem;
     }
 
@@ -417,7 +443,7 @@
 
     /* Share Panel */
     .share-panel {
-      background: #0F0F16;
+      background: #0f0f16;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
@@ -429,38 +455,42 @@
 
     .share-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
     }
-    .share-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .share-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; line-height: 1.45; }
 
     .label-input {
       width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
       color: var(--text);
+      font-family: inherit;
       font-size: 0.88rem;
       padding: 10px 12px;
       outline: none;
     }
     .label-input:focus { border-color: var(--accent); }
-    .label-input::placeholder { color: #5F5F73; }
+    .label-input::placeholder { color: #5f5f73; }
 
     .btn-primary {
       width: 100%;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #d91c38);
       color: #fff;
       border: 0;
-      border-radius: 11px;
-      padding: 11px 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
-      box-shadow: 0 6px 20px rgba(255, 46, 76, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .btn-primary:hover { background: var(--accent-glow); transform: translateY(-1px); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px -8px rgba(255, 46, 76, 0.6);
+    }
 
     .btn-row {
       display: grid;
@@ -469,17 +499,18 @@
     }
 
     .btn-secondary {
-      background: var(--card-2);
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: 0.15s;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-glow); }
+    .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-hover); }
 
     /* Scrubber Section */
     .section-head {
@@ -493,32 +524,27 @@
 
     .section-head h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
     }
 
-    .add-city-wrap {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
     .city-select {
-      background: #0D0D13;
+      background: #0d0d13;
       color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
       outline: none;
       cursor: pointer;
     }
     .city-select:focus { border-color: var(--accent); }
 
     .scrubber-box {
-      background: #0E0E15;
+      background: #0e0e15;
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 14px;
     }
@@ -527,7 +553,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 10px;
     }
@@ -571,8 +599,8 @@
     .slider-ticks {
       display: flex;
       justify-content: space-between;
-      font-size: 0.7rem;
-      color: #6B6B80;
+      font-size: 0.72rem;
+      color: #6b6b80;
       margin-top: 6px;
     }
 
@@ -590,41 +618,42 @@
       background: #101018;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px 15px;
     }
 
     .city-row.is-local {
-      border-color: rgba(255, 46, 76, 0.35);
-      background: rgba(255, 46, 76, 0.05);
+      border-color: rgba(255, 46, 76, 0.4);
+      background: rgba(255, 46, 76, 0.06);
     }
 
     .city-name {
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       display: flex;
       align-items: center;
       gap: 7px;
       flex-wrap: wrap;
     }
-    .city-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .city-meta { font-size: 0.78rem; color: var(--muted); }
 
     .day-diff {
-      font-size: 0.69rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 1px 6px;
       border-radius: 5px;
       background: rgba(255, 255, 255, 0.08);
-      color: #D2D2E0;
+      color: #d2d2e0;
     }
 
     .city-time-wrap { text-align: right; }
     .city-time {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.2;
     }
-    .city-date { font-size: 0.74rem; color: var(--muted); }
+    .city-date { font-size: 0.76rem; color: var(--muted); }
 
     .city-right {
       display: flex;
@@ -632,49 +661,49 @@
       gap: 8px;
     }
 
-    .status-pill {
-      font-size: 0.72rem;
+    .status-pill-row {
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .status-work { background: rgba(34, 197, 94, 0.14); color: #4ADE80; border: 1px solid rgba(34, 197, 94, 0.3); }
-    .status-eve { background: rgba(245, 158, 11, 0.14); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .status-sleep { background: rgba(255, 255, 255, 0.05); color: #8A8AA0; border: 1px solid rgba(255, 255, 255, 0.09); }
+    .status-work { background: rgba(34, 197, 94, 0.14); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .status-eve { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .status-sleep { background: rgba(255, 255, 255, 0.05); color: #8a8aa0; border: 1px solid var(--border); }
 
     .rm-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: #6B6B80;
+      color: #6b6b80;
       width: 26px;
       height: 26px;
       border-radius: 7px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 1.05rem;
       line-height: 1;
     }
-    .rm-btn:hover { color: var(--accent-glow); border-color: rgba(255, 46, 76, 0.3); }
+    .rm-btn:hover { color: var(--accent-glow); border-color: rgba(255, 46, 76, 0.35); }
 
     /* FAQ */
-    .faq { margin: 26px 0 34px; }
+    .faq { margin: 28px 0 42px; }
     .faq h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.18rem;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
     .faq details {
-      background: rgba(19, 19, 27, 0.72);
+      background: rgba(19, 19, 27, 0.78);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 14px;
+      padding: 14px 18px;
     }
-    .faq details[open] { border-color: rgba(255, 46, 76, 0.4); }
+    .faq details[open] { border-color: var(--border-hover); }
     .faq summary {
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -683,34 +712,34 @@
       gap: 12px;
     }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+    .faq summary::after { content: "+"; color: var(--accent); font-size: 1.15rem; font-weight: 700; }
     .faq details[open] summary::after { content: "−"; }
     .faq details p {
       margin-top: 9px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    /* Footer */
+    /* Footer — Exact OG Match */
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 22px;
+      padding: 28px 0 44px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.84rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 18px;
     }
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover { color: var(--accent); }
 
     /* Toast */
     .toast {
@@ -718,12 +747,12 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1B1B26;
-      border: 1px solid rgba(255, 46, 76, 0.5);
+      background: var(--surface-hover);
+      border: 1px solid rgba(255, 46, 76, 0.55);
       color: var(--text);
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
       opacity: 0;
@@ -734,146 +763,155 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 720px) {
+      header { padding: 20px 0; }
       .result-grid { grid-template-columns: 1fr; }
       .city-row { grid-template-columns: 1fr auto; }
-      .city-right { grid-column: 1 / -1; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px; }
+      .city-right {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 9px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
+
+    <!-- Header — Exact OG Match -->
     <header>
-      <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M3 19V5h3.5l5.5 7.2L17.5 5H21v14h-3.4v-8.4L12 17.8 6.4 10.6V19H3z" fill="#F4F4F8"/>
-            <circle cx="9.2" cy="14.5" r="1.4" fill="#FF2E4C"/>
-            <circle cx="14.8" cy="14.5" r="1.4" fill="#FF2E4C"/>
-          </svg>
-        </span>
-        madman<span>builds</span>
+      <a href="/" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" aria-hidden="true">
+          <g transform="translate(300, 280)">
+            <path d="M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z" fill="#F4F4F8"/>
+            <path d="M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z" fill="#FF2E4C"/>
+            <path d="M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z" fill="#FF2E4C"/>
+          </g>
+        </svg>
+        <span>madman<span class="sub-accent">builds</span></span>
       </a>
-      <div class="nav-right">
+      <nav class="nav-links">
         <div class="pill-toggle" role="group" aria-label="Time format">
           <button id="fmt12" class="active" type="button">12h</button>
           <button id="fmt24" type="button">24h</button>
         </div>
-        <a href="/" class="nav-link">All Tools</a>
-      </div>
+        <a href="/" class="nav-btn">All Tools</a>
+      </nav>
     </header>
 
-    <section class="hero">
-      <div class="badge"><span class="badge-dot"></span> Tool #02 · Zero Dropdowns · 100% Local</div>
-      <h1>What Time Is That?</h1>
-      <p class="subtitle">Paste any messy time text to see it instantly in your local time zone, scrub a 24-hour bar across cities, or send one universal link that auto-converts for everyone.</p>
-    </section>
+    <main>
+      <section class="hero">
+        <div class="status-pill"><span class="pulse-dot"></span> Tool #02 · Zero Dropdowns · 100% Local</div>
+        <h1>What Time Is That?</h1>
+        <p class="subtitle">Paste any messy time text to see it instantly in your local time zone, scrub a 24-hour bar across cities, or send one universal link that auto-converts for everyone.</p>
+      </section>
 
-    <div id="sharedBanner" class="shared-banner">
-      <div>
-        <div class="shared-banner-title" id="sharedTitle">Shared Event Time</div>
-        <div class="shared-banner-sub">Automatically converted to your browser's local time zone.</div>
-      </div>
-      <button id="bannerCalBtn" class="btn-secondary" type="button">+ Add to Calendar (.ics)</button>
-    </div>
-
-    <!-- Input + Result Card -->
-    <section class="card">
-      <div class="input-row">
-        <input id="timeInput" class="main-input" type="text" autocomplete="off" spellcheck="false"
-          placeholder="Try: Thursday 3pm PST, 20:00 CET, 9:30am IST, in 4 hours..." />
-        <button id="nowBtn" class="now-btn" type="button">Use Now</button>
+      <div id="sharedBanner" class="shared-banner">
+        <div>
+          <div class="shared-banner-title" id="sharedTitle">Shared Event Time</div>
+          <div class="shared-banner-sub">Automatically converted to your browser's local time zone.</div>
+        </div>
+        <button id="bannerCalBtn" class="btn-secondary" type="button">+ Add to Calendar (.ics)</button>
       </div>
 
-      <div class="chips">
-        <span class="chips-label">Try:</span>
-        <button class="chip" type="button" data-q="Thursday 3pm PST">Thursday 3pm PST</button>
-        <button class="chip" type="button" data-q="20:00 CET">20:00 CET</button>
-        <button class="chip" type="button" data-q="9:30 AM IST">9:30 AM IST</button>
-        <button class="chip" type="button" data-q="tomorrow 8pm London">tomorrow 8pm London</button>
-        <button class="chip" type="button" data-q="in 4 hours">in 4 hours</button>
-      </div>
-
-      <div id="parseStatus" class="parse-status"></div>
-
-      <div class="result-grid" style="margin-top:16px;">
-        <div class="result-main">
-          <div class="result-kicker">
-            <span>Your Local Time</span>
-            <span id="localZonePill" class="local-zone-pill">Detecting...</span>
-          </div>
-          <div>
-            <div id="bigTime" class="big-time">--:--</div>
-            <div id="bigDate" class="big-date">--</div>
-          </div>
-          <div class="countdown-row">
-            <span id="countdownVal" class="countdown-val">--</span>
-            <span id="sourceEcho" class="source-echo"></span>
-          </div>
+      <!-- Input + Result Card -->
+      <section class="card">
+        <div class="input-row">
+          <input id="timeInput" class="main-input" type="text" autocomplete="off" spellcheck="false"
+            placeholder="Try: Thursday 3pm PST, 20:00 CET, 9:30am IST, in 4 hours..." />
+          <button id="nowBtn" class="now-btn" type="button">Use Now</button>
         </div>
 
-        <div class="share-panel">
-          <div>
-            <div class="share-title">Share Universal Link</div>
-            <div class="share-sub">Anyone who opens your link sees this moment in their own time zone.</div>
+        <div class="chips">
+          <span class="chips-label">Try:</span>
+          <button class="chip" type="button" data-q="Thursday 3pm PST">Thursday 3pm PST</button>
+          <button class="chip" type="button" data-q="20:00 CET">20:00 CET</button>
+          <button class="chip" type="button" data-q="9:30 AM IST">9:30 AM IST</button>
+          <button class="chip" type="button" data-q="tomorrow 8pm London">tomorrow 8pm London</button>
+          <button class="chip" type="button" data-q="in 4 hours">in 4 hours</button>
+        </div>
+
+        <div id="parseStatus" class="parse-status"></div>
+
+        <div class="result-grid">
+          <div class="result-main">
+            <div class="result-kicker">
+              <span>Your Local Time</span>
+              <span id="localZonePill" class="local-zone-pill">Detecting...</span>
+            </div>
+            <div>
+              <div id="bigTime" class="big-time">--:--</div>
+              <div id="bigDate" class="big-date">--</div>
+            </div>
+            <div class="countdown-row">
+              <span id="countdownVal" class="countdown-val">--</span>
+              <span id="sourceEcho" class="source-echo"></span>
+            </div>
           </div>
-          <input id="eventLabel" class="label-input" type="text" maxlength="80" placeholder="Optional label (e.g. Stream Live, Client Call)" />
-          <button id="copyLinkBtn" class="btn-primary" type="button">Copy Universal Link</button>
-          <div class="btn-row">
-            <button id="copyDiscordBtn" class="btn-secondary" type="button">Copy Discord Tag</button>
-            <button id="downloadIcsBtn" class="btn-secondary" type="button">Add to Calendar</button>
+
+          <div class="share-panel">
+            <div>
+              <div class="share-title">Share Universal Link</div>
+              <div class="share-sub">Anyone who opens your link sees this moment in their own time zone.</div>
+            </div>
+            <input id="eventLabel" class="label-input" type="text" maxlength="80" placeholder="Optional label (e.g. Stream Live, Client Call)" />
+            <button id="copyLinkBtn" class="btn-primary" type="button">Copy Universal Link</button>
+            <div class="btn-row">
+              <button id="copyDiscordBtn" class="btn-secondary" type="button">Copy Discord Tag</button>
+              <button id="downloadIcsBtn" class="btn-secondary" type="button">Add to Calendar</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 24-Hour Multi-City Scrubber -->
-    <section class="card">
-      <div class="section-head">
-        <h2>Compare Cities · 24h Scrub Slider</h2>
-        <div class="add-city-wrap">
+      <!-- 24-Hour Multi-City Scrubber -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Compare Cities · 24h Scrub Slider</h2>
           <select id="cityPicker" class="city-select" aria-label="Add a city">
             <option value="">+ Add a city...</option>
           </select>
         </div>
-      </div>
 
-      <div class="scrubber-box">
-        <div class="scrubber-top">
-          <span>Drag to find a time that works for everyone</span>
-          <strong id="sliderLabel">12:00 PM local</strong>
+        <div class="scrubber-box">
+          <div class="scrubber-top">
+            <span>Drag to find a time that works for everyone</span>
+            <strong id="sliderLabel">12:00 PM local</strong>
+          </div>
+          <input id="timeSlider" type="range" min="0" max="1425" step="15" value="720" aria-label="Scrub time of day" />
+          <div class="slider-ticks">
+            <span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11:45 PM</span>
+          </div>
         </div>
-        <input id="timeSlider" type="range" min="0" max="1425" step="15" value="720" aria-label="Scrub time of day" />
-        <div class="slider-ticks">
-          <span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11:45 PM</span>
+
+        <div id="cityList" class="city-list"></div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" aria-label="Frequently asked questions">
+        <h2>Quick Answers</h2>
+        <div class="faq-list">
+          <details>
+            <summary>How does the Universal Time Link work without an account?</summary>
+            <p>The exact UTC timestamp and optional event title are stored directly inside the URL parameters. When someone opens your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is ever stored on a server.</p>
+          </details>
+          <details>
+            <summary>What time formats can I type or paste?</summary>
+            <p>Paste natural phrases straight from emails, X, or Discord—like "Thursday 3pm PST", "20:00 CET", "9:30 AM IST", "tomorrow 8pm UK", "Dec 20 5pm EST", or relative times like "in 4 hours" and "in 45 mins".</p>
+          </details>
+          <details>
+            <summary>Does it handle Daylight Saving Time (DST) accurately?</summary>
+            <p>Yes. City names and general zones (ET, PT, CT, UK, London, Toronto, Tokyo, Sydney) automatically apply real Daylight Saving rules for the target date using your browser's IANA timezone database. Explicit standard/daylight codes like PST or EDT honor their exact offset.</p>
+          </details>
+          <details>
+            <summary>What does "Copy Discord Tag" do?</summary>
+            <p>It copies a dynamic Discord timestamp like <code>&lt;t:1765836000:F&gt;</code>. Paste it into any Discord chat and Discord renders the exact local date and time automatically for every member in the server.</p>
+          </details>
         </div>
-      </div>
+      </section>
+    </main>
 
-      <div id="cityList" class="city-list"></div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq" aria-label="Frequently asked questions">
-      <h2>Quick Answers</h2>
-      <div class="faq-list">
-        <details>
-          <summary>How does the Universal Time Link work without an account?</summary>
-          <p>The exact UTC timestamp and optional event title are stored directly inside the URL parameters. When someone opens your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is ever stored on a server.</p>
-        </details>
-        <details>
-          <summary>What time formats can I type or paste?</summary>
-          <p>Paste natural phrases straight from emails, X, or Discord—like "Thursday 3pm PST", "20:00 CET", "9:30 AM IST", "tomorrow 8pm UK", "Dec 20 5pm EST", or relative times like "in 4 hours" and "in 45 mins".</p>
-        </details>
-        <details>
-          <summary>Does it handle Daylight Saving Time (DST) accurately?</summary>
-          <p>Yes. City names and general zones (ET, PT, CT, UK, London, Toronto, Tokyo, Sydney) automatically apply real Daylight Saving rules for the target date using your browser's IANA timezone database. Explicit standard/daylight codes like PST or EDT honor their exact offset.</p>
-        </details>
-        <details>
-          <summary>What does "Copy Discord Tag" do?</summary>
-          <p>It copies a dynamic Discord timestamp like <code>&lt;t:1765836000:F&gt;</code>. Paste it into any Discord chat and Discord renders the exact local date and time automatically for every member in the server.</p>
-        </details>
-      </div>
-    </section>
-
+    <!-- Footer — Exact OG Match -->
     <footer>
       <div>Built by <a href="/" style="color:var(--text);font-weight:600;">@madmanbuilds</a> · Tool #02</div>
       <div class="footer-links">
@@ -883,9 +921,10 @@
         <a href="https://instagram.com/madman.builds" target="_blank" rel="noopener">Instagram</a>
         <a href="https://youtube.com/@madman.builds" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.tiktok.com/@madman.builds" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://ko-fi.com/madmanbuilds" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Keep this free · Ko-fi &hearts;</a>
+        <a href="https://ko-fi.com/madmanbuilds" target="_blank" rel="noopener" style="color:var(--accent-glow);font-weight:600;">Keep this free · Ko-fi &hearts;</a>
       </div>
     </footer>
+
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -894,10 +933,9 @@
     (() => {
       const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
       let use24h = localStorage.getItem('mb_when_24h') === '1';
-      let currentTarget = new Date(Math.ceil(Date.now() / 900000) * 900000); // next 15 min
+      let currentTarget = new Date(Math.ceil(Date.now() / 900000) * 900000);
       let sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
 
-      // World cities catalog for dropdown + parser
       const WORLD_CITIES = [
         { name: 'New York', iana: 'America/New_York' },
         { name: 'Toronto', iana: 'America/Toronto' },
@@ -927,7 +965,6 @@
         { name: 'UTC', iana: 'UTC' }
       ];
 
-      // Fixed-offset abbreviations (minutes east of UTC)
       const FIXED_ZONES = {
         utc: 0, gmt: 0, z: 0,
         est: -300, edt: -240,
@@ -946,7 +983,6 @@
         brt: -180, art: -180
       };
 
-      // DST-aware zone & city keywords
       const IANA_ALIASES = {
         et: 'America/New_York', eastern: 'America/New_York', nyc: 'America/New_York', 'new york': 'America/New_York',
         toronto: 'America/Toronto', miami: 'America/New_York', boston: 'America/New_York',
@@ -976,7 +1012,6 @@
         fri: 5, friday: 5, sat: 6, saturday: 6
       };
 
-      // Saved comparison cities
       let savedCities = (() => {
         try {
           const raw = JSON.parse(localStorage.getItem('mb_when_cities'));
@@ -996,7 +1031,6 @@
         el._t = setTimeout(() => el.classList.remove('show'), 2300);
       }
 
-      // Compute exact offset (in ms) of an IANA zone at a given UTC timestamp
       function getIanaOffsetMs(date, iana) {
         const parts = new Intl.DateTimeFormat('en-US', {
           timeZone: iana,
@@ -1016,10 +1050,10 @@
           return new Date(baseUtc - zone.offsetMin * 60000);
         }
         const iana = zone.iana || localTZ;
-        let guess = new Date(baseUtc);
-        let off1 = getIanaOffsetMs(guess, iana);
-        let refined = new Date(baseUtc - off1);
-        let off2 = getIanaOffsetMs(refined, iana);
+        const guess = new Date(baseUtc);
+        const off1 = getIanaOffsetMs(guess, iana);
+        const refined = new Date(baseUtc - off1);
+        const off2 = getIanaOffsetMs(refined, iana);
         return new Date(baseUtc - off2);
       }
 
@@ -1073,13 +1107,13 @@
           if (matched) {
             return {
               date: new Date(Date.now() + totalMin * 60000),
-              zone: { label: 'Relative', iana: localTZ, offsetMin: null },
-              note: `Interpreted as ${raw}`
+              zone: { label: 'Relative', rawText: raw, iana: localTZ, offsetMin: null },
+              note: `Interpreted as "${raw}"`
             };
           }
         }
 
-        // 2. Detect timezone (UTC+X / GMT-X first, then multi-word aliases, then single tokens)
+        // 2. Detect timezone
         let zone = { label: getShortTZ(new Date(), localTZ), iana: localTZ, offsetMin: null };
         let zoneExplicit = false;
 
@@ -1127,7 +1161,6 @@
         } else if (/\bmidnight\b/.test(s)) {
           hour = 0; minute = 0; s = s.replace(/\bmidnight\b/, ' ');
         } else {
-          // 12h with am/pm (e.g. 3pm, 3:30 pm, 11.15am)
           let m = s.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/i);
           if (m) {
             hour = parseInt(m[1], 10);
@@ -1138,7 +1171,6 @@
             if (ap === 'am' && hour === 12) hour = 0;
             s = s.replace(m[0], ' ');
           } else {
-            // 24h with colon (e.g. 20:00, 9:30)
             m = s.match(/\b(\d{1,2}):(\d{2})\b/);
             if (m) {
               hour = parseInt(m[1], 10);
@@ -1146,7 +1178,6 @@
               if (hour > 23 || minute > 59) return null;
               s = s.replace(m[0], ' ');
             } else {
-              // Bare hour only if a timezone was explicitly specified (e.g., "14 CET" or "8 PST")
               m = s.match(/\b(\d{1,2})\b/);
               if (m && zoneExplicit && !/\d{4}/.test(m[0])) {
                 hour = parseInt(m[1], 10);
@@ -1159,18 +1190,16 @@
 
         if (hour === null) return null;
 
-        // 4. Extract date (ISO, Month Day, Day Month, today/tomorrow, weekday)
+        // 4. Extract date
         const base = getNowPartsInZone(zone);
         let y = base.year, mo = base.month, d = base.day;
         let dateExplicit = false;
 
-        // ISO YYYY-MM-DD
         let dm = s.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
         if (dm) {
           y = +dm[1]; mo = +dm[2] - 1; d = +dm[3]; dateExplicit = true;
         }
 
-        // Month Day (Dec 20, December 20th 2026)
         if (!dateExplicit) {
           const mNames = Object.keys(MONTHS).join('|');
           dm = s.match(new RegExp(`\\b(${mNames})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(\\d{4}))?\\b`, 'i'));
@@ -1182,7 +1211,6 @@
           }
         }
 
-        // Day Month (20 Dec)
         if (!dateExplicit) {
           const mNames = Object.keys(MONTHS).join('|');
           dm = s.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mNames})(?:\\s+(\\d{4}))?\\b`, 'i'));
@@ -1194,7 +1222,6 @@
           }
         }
 
-        // today / tomorrow / yesterday
         if (!dateExplicit) {
           if (/\b(tomorrow|tmr|tmrw)\b/.test(s)) {
             d += 1; dateExplicit = true;
@@ -1205,7 +1232,6 @@
           }
         }
 
-        // Weekday (e.g. Thursday, next Friday)
         if (!dateExplicit) {
           const isNext = /\bnext\b/.test(s);
           for (const wk of Object.keys(WEEKDAYS)) {
@@ -1216,8 +1242,6 @@
                 const targetMin = hour * 60 + minute;
                 const nowMin = base.hour * 60 + base.minute;
                 if (isNext || targetMin <= nowMin) delta = 7;
-              } else if (isNext && delta < 7) {
-                // Keep natural behavior for upcoming weekday
               }
               d += delta;
               dateExplicit = true;
@@ -1265,13 +1289,13 @@
       }
 
       function formatSourceEcho(date, zone) {
+        if (zone.rawText) return zone.rawText;
         if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
           const shifted = new Date(date.getTime() + zone.offsetMin * 60000);
-          let h = shifted.getUTCHours(), m = String(shifted.getUTCMinutes()).padStart(2, '0');
+          const h = shifted.getUTCHours(), m = String(shifted.getUTCMinutes()).padStart(2, '0');
           if (use24h) return `${String(h).padStart(2, '0')}:${m} ${zone.label}`;
           const ap = h >= 12 ? 'PM' : 'AM';
-          const h12 = h % 12 || 12;
-          return `${h12}:${m} ${ap} ${zone.label}`;
+          return `${h % 12 || 12}:${m} ${ap} ${zone.label}`;
         }
         return `${formatTime(date, zone.iana || localTZ)} ${zone.label}`;
       }
@@ -1360,7 +1384,7 @@
               <div class="city-date">${formatDate(currentTarget, item.iana)}</div>
             </div>
             <div class="city-right">
-              <span class="status-pill ${st.cls}">${st.text}</span>
+              <span class="status-pill-row ${st.cls}">${st.text}</span>
               ${item.isLocal ? '' : `<button class="rm-btn" type="button" title="Remove city" data-rm="${item.iana}">&times;</button>`}
             </div>
           `;
@@ -1440,7 +1464,7 @@
         showToast('Calendar file (.ics) downloaded');
       }
 
-      // Wire events
+      // Events
       $('timeInput').addEventListener('input', e => {
         const val = e.target.value;
         const status = $('parseStatus');
@@ -1455,6 +1479,7 @@
           sourceZoneInfo = parsed.zone;
           status.textContent = parsed.note;
           status.className = 'parse-status';
+          $('sharedBanner').classList.remove('visible');
           renderAll(true);
         } else {
           status.textContent = 'Keep typing — e.g. "Thursday 3pm PST", "20:00 CET", or "in 4 hours"';
@@ -1475,6 +1500,7 @@
         $('timeInput').value = '';
         $('parseStatus').textContent = 'Set to right now.';
         $('parseStatus').className = 'parse-status';
+        $('sharedBanner').classList.remove('visible');
         renderAll(true);
       });
 
@@ -1484,6 +1510,10 @@
         updated.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
         currentTarget = updated;
         sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
+        $('timeInput').value = '';
+        $('parseStatus').textContent = 'Adjusted with 24h scrub slider.';
+        $('parseStatus').className = 'parse-status';
+        $('sharedBanner').classList.remove('visible');
         renderAll(false);
       });
 
@@ -1535,7 +1565,6 @@
       $('downloadIcsBtn').addEventListener('click', downloadIcs);
       $('bannerCalBtn').addEventListener('click', downloadIcs);
 
-      // Initialize format toggle & URL query params (?t=UNIX&label=TITLE)
       if (use24h) {
         $('fmt24').classList.add('active');
         $('fmt12').classList.remove('active');
@@ -1549,7 +1578,7 @@
         const d = new Date(ms);
         if (!isNaN(d.getTime())) {
           currentTarget = d;
-          sourceZoneInfo = { label: 'Shared Link', iana: 'UTC', offsetMin: 0 };
+          sourceZoneInfo = { label: 'UTC', iana: 'UTC', offsetMin: 0 };
           $('sharedBanner').classList.add('visible');
           if (labelParam) {
             $('sharedTitle').textContent = labelParam;
