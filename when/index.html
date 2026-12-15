@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Time Is That? — Free Time Zone Converter &amp; Universal Event Link | Madman Builds</title>
-  <meta name="description" content="Paste any messy time like 'Thursday 3pm PST' or '20:00 CET' to convert it instantly to your local time, compare cities with a 24-hour slider, or share one universal link that auto-converts for everyone." />
+  <title>What Time Is That? — Free City, Country &amp; Time Zone Converter | Madman Builds</title>
+  <meta name="description" content="Type any city, country, or time zone like 'tomorrow 5am London', '5pm here in Tokyo', '3pm Toronto to Romania', or 'Bucharest'. Compare cities with a 24h overlap bar or share one universal link." />
   <link rel="canonical" href="https://madmanbuilds.com/when/" />
 
   <!-- Open Graph & X Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Madman Builds" />
-  <meta property="og:title" content="What Time Is That? — Instant Time Zone Converter &amp; Universal Link" />
-  <meta property="og:description" content="Paste any messy time text to see it in your local timezone, or generate one link that auto-converts for everyone in the chat. Zero signups." />
+  <meta property="og:title" content="What Time Is That? — Instant City, Country &amp; Time Zone Converter" />
+  <meta property="og:description" content="Convert any city, country, or time zone in plain English, find the best meeting overlap across 24 hours, or share one link that auto-converts for everyone. Zero signups." />
   <meta property="og:url" content="https://madmanbuilds.com/when/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@madmanbuilds" />
   <meta name="twitter:title" content="What Time Is That? — Free Time Zone Converter" />
-  <meta name="twitter:description" content="Paste 'Thursday 3pm PST', scrub a 24h multi-city bar, or send one universal link that converts automatically for everyone." />
+  <meta name="twitter:description" content="Type any city, country, or messy time text — converts instantly with zero dropdowns, 24h overlap finder, and 1-click Universal Event Links." />
 
   <!-- Google Structured Data -->
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
-        "description": "Free browser-based natural language time zone converter, 24-hour multi-city meeting scrubber, Discord timestamp generator, and universal shareable event link builder.",
+        "description": "Free browser-based natural language time converter supporting worldwide cities, countries, and time zones, reverse 'here to there' conversion, 24-hour multi-city overlap planner, Discord timestamps, and universal shareable event links.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -42,18 +42,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the Universal Time Link work without an account?",
+            "name": "Can I type a country or city name instead of a time zone code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The exact UTC timestamp and optional event title are stored directly inside the URL parameters. When someone clicks your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is stored on a server."
+              "text": "Yes. Type any country (like Romania, Japan, Brazil, or India), any major city (like Bucharest, Toronto, Lagos, or Osaka), or standard time zone abbreviations (like PST, CET, IST, or UTC+2). If a city exists in multiple countries or a country spans multiple zones, quick switch pills appear right below the box."
             }
           },
           {
             "@type": "Question",
-            "name": "What time formats can I paste into the box?",
+            "name": "How do I check what time it will be there when it's a certain time here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can type or paste natural phrases like 'Thursday 3pm PST', '20:00 CET', '9:30 AM IST', 'tomorrow 8pm London', 'Dec 20 5pm EST', or relative times like 'in 4 hours' and 'in 45 mins'."
+              "text": "Just type naturally, like '5pm here in Tokyo', 'what time in Romania when 9am here', or '3pm Toronto to Bucharest'. You can also click the Swap button between the two cities at any time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Universal Time Link work without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The exact UTC timestamp and optional event title live directly inside the URL parameters. When someone opens your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is stored on a server."
             }
           },
           {
@@ -61,15 +69,7 @@
             "name": "Does it automatically adjust for Daylight Saving Time (DST)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. City names and general zones like ET, PT, CT, UK, London, Toronto, and Tokyo automatically follow the real Daylight Saving rules for the selected date using your browser's IANA timezone database. Explicit abbreviations like PST or EDT use their exact standard or daylight offset."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I use the Discord timestamp button?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Click 'Copy Discord Tag' to copy a dynamic <t:timestamp:F> code. Paste it into any Discord message and Discord will automatically display the exact date and time in every server member's own local time zone."
+              "text": "Yes. Cities, countries, and regional zones (like ET, PT, UK, London, Bucharest, and Sydney) automatically apply real Daylight Saving rules for the exact target date using your browser's built-in IANA timezone database."
             }
           }
         ]
@@ -84,7 +84,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -98,6 +98,8 @@
       --accent: #ff2e4c;
       --accent-soft: rgba(255, 46, 76, 0.14);
       --accent-glow: #ff6b81;
+      --green: #22c55e;
+      --amber: #f59e0b;
       --radius: 18px;
     }
 
@@ -215,8 +217,8 @@
 
     /* Hero */
     .hero {
-      padding: 18px 0 24px;
-      max-width: 720px;
+      padding: 14px 0 22px;
+      max-width: 760px;
     }
 
     .status-pill {
@@ -242,16 +244,16 @@
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.9rem, 4.4vw, 2.65rem);
+      font-size: clamp(1.9rem, 4.4vw, 2.7rem);
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 640px;
+      font-size: 0.97rem;
+      max-width: 670px;
     }
 
     /* Shared Event Banner */
@@ -265,14 +267,10 @@
       border: 1px solid rgba(255, 46, 76, 0.45);
       border-radius: 14px;
       padding: 14px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .shared-banner.visible { display: flex; }
-    .shared-banner-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .shared-banner-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; }
     .shared-banner-sub { font-size: 0.82rem; color: var(--muted); }
 
     /* Cards */
@@ -284,24 +282,23 @@
       margin-bottom: 18px;
     }
 
-    /* Input Box */
+    /* Omnibox Input */
     .input-row {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
     }
 
     .main-input {
       width: 100%;
       background: #0d0d13;
       border: 1.5px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       color: var(--text);
       font-family: 'Space Grotesk', 'Inter', sans-serif;
-      font-size: clamp(1.05rem, 2.6vw, 1.32rem);
+      font-size: clamp(1.02rem, 2.5vw, 1.32rem);
       font-weight: 600;
-      padding: 15px 98px 15px 16px;
+      padding: 16px 128px 16px 18px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -313,9 +310,30 @@
 
     .main-input::placeholder { color: #5b5b6e; font-weight: 500; }
 
-    .now-btn {
+    .input-actions {
       position: absolute;
       right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clear-btn {
+      display: none;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .clear-btn.visible { display: grid; place-items: center; }
+    .clear-btn:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .now-btn {
       background: var(--surface-hover);
       border: 1px solid var(--border);
       color: var(--text);
@@ -329,6 +347,7 @@
     }
     .now-btn:hover { border-color: var(--border-hover); color: var(--accent-glow); }
 
+    /* Example Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -349,88 +368,230 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .chip:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-      background: var(--accent-soft);
-    }
+    .chip:hover { color: var(--text); border-color: var(--border-hover); background: var(--accent-soft); }
 
-    .parse-status {
+    /* Clarification / Ambiguity Bar */
+    .clarify-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 9px 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .clarify-bar.visible { display: flex; }
+    .clarify-bar strong { color: var(--text); font-weight: 600; }
+
+    .alt-pill {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      color: #d7d7e6;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .alt-pill:hover { border-color: var(--accent); color: #fff; background: var(--accent-soft); }
+
+    .parse-hint {
       margin-top: 10px;
       font-size: 0.82rem;
-      color: var(--muted);
-      min-height: 21px;
+      color: var(--accent-glow);
+      display: none;
     }
-    .parse-status.err { color: var(--accent-glow); }
+    .parse-hint.visible { display: block; }
 
-    /* Big Result Display */
-    .result-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-      margin-top: 14px;
-    }
-
-    .result-main {
-      background: linear-gradient(160deg, rgba(255, 46, 76, 0.1), var(--surface) 62%);
-      border: 1px solid rgba(255, 46, 76, 0.42);
-      border-radius: 14px;
+    /* Layer 1: Single Crisp From -> To Answer Card */
+    .answer-box {
+      margin-top: 16px;
+      background: linear-gradient(155deg, rgba(255, 46, 76, 0.1), #0f0f17 58%);
+      border: 1px solid rgba(255, 46, 76, 0.38);
+      border-radius: 16px;
       padding: 20px;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1.15fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .side-box {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 4px;
+      min-width: 0;
     }
 
-    .result-kicker {
+    .side-box.target-side {
+      background: rgba(11, 11, 15, 0.55);
+      border: 1px solid rgba(255, 46, 76, 0.28);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .side-kicker {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-weight: 600;
+      color: var(--muted);
     }
 
-    .local-zone-pill {
+    .live-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .live-badge.visible { display: inline-flex; }
+    .live-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulseGreen 1.8s infinite;
+    }
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    .place-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tz-code {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      color: var(--text);
-      text-transform: none;
-      letter-spacing: 0;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 6px;
     }
 
-    .big-time {
+    .from-time {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.4rem, 6vw, 3.35rem);
+      font-size: clamp(1.85rem, 4.2vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-top: 2px;
+    }
+
+    .to-time {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.25rem, 5.4vw, 3.1rem);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.04;
+      color: #fff;
+      margin-top: 2px;
     }
 
-    .big-date {
-      font-size: 1rem;
-      color: #d2d2e0;
-      font-weight: 500;
-      margin-top: 4px;
+    .date-line {
+      font-size: 0.9rem;
+      color: #c8c8d8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
     }
 
-    .countdown-row {
+    .day-flip-pill {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .day-flip-pill.visible { display: inline-flex; }
+
+    /* Center Swap & Offset */
+    .swap-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swap-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .swap-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-glow);
+      transform: rotate(180deg);
+      background: var(--surface-hover);
+    }
+
+    .diff-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffb3bf;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .answer-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
     .countdown-val {
@@ -439,108 +600,192 @@
       color: var(--accent-glow);
     }
 
-    .source-echo { color: var(--muted); font-size: 0.8rem; }
+    .third-zone-note {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .third-zone-note strong { color: var(--text); }
 
-    /* Share Panel */
-    .share-panel {
-      background: #0f0f16;
+    .pin-mini-btn {
+      background: transparent;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .share-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-    .share-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; line-height: 1.45; }
-
-    .label-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
+      color: var(--muted);
       font-family: inherit;
-      font-size: 0.88rem;
-      padding: 10px 12px;
-      outline: none;
-    }
-    .label-input:focus { border-color: var(--accent); }
-    .label-input::placeholder { color: #5f5f73; }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), #d91c38);
-      color: #fff;
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-family: inherit;
+      font-size: 0.76rem;
       font-weight: 600;
-      font-size: 0.92rem;
+      padding: 4px 10px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: 0.15s;
     }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px -8px rgba(255, 46, 76, 0.6);
-    }
+    .pin-mini-btn:hover { border-color: var(--border-hover); color: var(--text); }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    /* Layer 2: Slim Action Strip */
+    .action-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
 
+    .label-inline {
+      flex: 1 1 180px;
+      min-width: 150px;
+      background: #0d0d13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      padding: 9px 12px;
+      outline: none;
+    }
+    .label-inline:focus { border-color: var(--accent); }
+    .label-inline::placeholder { color: #5f5f73; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #d91c38);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px -6px rgba(255, 46, 76, 0.6);
+    }
+
     .btn-secondary {
-      background: var(--surface);
+      background: #0f0f16;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 10px;
+      padding: 9px 12px;
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-hover); }
 
-    /* Scrubber Section */
+    /* Layer 3: Multi-City Planner */
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
     .section-head h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       letter-spacing: -0.02em;
     }
 
-    .city-select {
+    /* Searchable Add City Autocomplete */
+    .city-search-wrap {
+      position: relative;
+      width: 270px;
+      max-width: 100%;
+    }
+
+    .city-search-input {
+      width: 100%;
       background: #0d0d13;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       font-family: inherit;
       font-size: 0.84rem;
       outline: none;
-      cursor: pointer;
     }
-    .city-select:focus { border-color: var(--accent); }
+    .city-search-input:focus { border-color: var(--accent); }
+    .city-search-input::placeholder { color: #646478; }
 
+    .city-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #14141e;
+      border: 1px solid var(--border-hover);
+      border-radius: 12px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+      z-index: 40;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .city-dropdown.open { display: block; }
+
+    .city-opt {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .city-opt:hover, .city-opt.active { background: var(--accent-soft); }
+    .city-opt-name { font-size: 0.84rem; font-weight: 600; }
+    .city-opt-sub { font-size: 0.72rem; color: var(--muted); }
+    .city-opt-time { font-family: 'Space Grotesk', monospace; font-size: 0.78rem; color: #d2d2e0; white-space: nowrap; }
+
+    /* Overlap Callout */
+    .overlap-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+    }
+    .overlap-bar.warn {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+    .overlap-text strong { color: #fff; }
+
+    .jump-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .jump-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: #fff; }
+
+    /* Scrubber */
     .scrubber-box {
       background: #0e0e15;
       border: 1px solid var(--border);
@@ -604,26 +849,33 @@
       margin-top: 6px;
     }
 
+    /* City Rows with 24h Day/Night Visual Strip */
     .city-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .city-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
-      align-items: center;
-      gap: 12px;
       background: #101018;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 15px;
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .city-row.is-local {
-      border-color: rgba(255, 46, 76, 0.4);
-      background: rgba(255, 46, 76, 0.06);
+      border-color: rgba(255, 46, 76, 0.42);
+      background: rgba(255, 46, 76, 0.05);
+    }
+
+    .city-row-top {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr auto;
+      align-items: center;
+      gap: 12px;
     }
 
     .city-name {
@@ -634,7 +886,7 @@
       gap: 7px;
       flex-wrap: wrap;
     }
-    .city-meta { font-size: 0.78rem; color: var(--muted); }
+    .city-meta { font-size: 0.77rem; color: var(--muted); }
 
     .day-diff {
       font-size: 0.7rem;
@@ -648,21 +900,17 @@
     .city-time-wrap { text-align: right; }
     .city-time {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.15;
     }
-    .city-date { font-size: 0.76rem; color: var(--muted); }
+    .city-date { font-size: 0.75rem; color: var(--muted); }
 
-    .city-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .city-right { display: flex; align-items: center; gap: 8px; }
 
     .status-pill-row {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
@@ -684,6 +932,45 @@
       line-height: 1;
     }
     .rm-btn:hover { color: var(--accent-glow); border-color: rgba(255, 46, 76, 0.35); }
+
+    /* 24h Visual Day/Night Bar */
+    .daybar-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 2px;
+      height: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .daybar-seg { height: 100%; border-radius: 2px; }
+    .seg-sleep { background: #1d1d2b; }
+    .seg-eve { background: rgba(245, 158, 11, 0.55); }
+    .seg-work { background: rgba(34, 197, 94, 0.65); }
+
+    .daybar-marker {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      border-radius: 2px;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
     /* FAQ */
     .faq { margin: 28px 0 42px; }
@@ -764,14 +1051,16 @@
 
     @media (max-width: 720px) {
       header { padding: 20px 0; }
-      .result-grid { grid-template-columns: 1fr; }
-      .city-row { grid-template-columns: 1fr auto; }
+      .answer-grid { grid-template-columns: 1fr; gap: 12px; }
+      .swap-col { flex-direction: row; justify-content: center; }
+      .city-row-top { grid-template-columns: 1fr auto; }
       .city-right {
         grid-column: 1 / -1;
         justify-content: space-between;
-        border-top: 1px solid var(--border);
-        padding-top: 9px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 8px;
       }
+      .city-search-wrap { width: 100%; }
     }
   </style>
 </head>
@@ -801,9 +1090,9 @@
 
     <main>
       <section class="hero">
-        <div class="status-pill"><span class="pulse-dot"></span> Tool #02 · Zero Dropdowns · 100% Local</div>
+        <div class="status-pill"><span class="pulse-dot"></span> Tool #02 · Every City, Country &amp; Time Zone · 100% Local</div>
         <h1>What Time Is That?</h1>
-        <p class="subtitle">Paste any messy time text to see it instantly in your local time zone, scrub a 24-hour bar across cities, or send one universal link that auto-converts for everyone.</p>
+        <p class="subtitle">Type any city, country, or messy time phrase in plain English. Convert both ways, find the best meeting overlap across 24 hours, or share one universal link.</p>
       </section>
 
       <div id="sharedBanner" class="shared-banner">
@@ -814,68 +1103,104 @@
         <button id="bannerCalBtn" class="btn-secondary" type="button">+ Add to Calendar (.ics)</button>
       </div>
 
-      <!-- Input + Result Card -->
+      <!-- Layer 1 & 2: Omnibox + Single Answer Card + Slim Action Strip -->
       <section class="card">
         <div class="input-row">
           <input id="timeInput" class="main-input" type="text" autocomplete="off" spellcheck="false"
-            placeholder="Try: Thursday 3pm PST, 20:00 CET, 9:30am IST, in 4 hours..." />
-          <button id="nowBtn" class="now-btn" type="button">Use Now</button>
+            placeholder="Try: tomorrow 5am London, 5pm here in Tokyo, 3pm NY to Romania, Bucharest..." />
+          <div class="input-actions">
+            <button id="clearBtn" class="clear-btn" type="button" aria-label="Clear input">&times;</button>
+            <button id="nowBtn" class="now-btn" type="button">Now</button>
+          </div>
         </div>
 
         <div class="chips">
           <span class="chips-label">Try:</span>
-          <button class="chip" type="button" data-q="Thursday 3pm PST">Thursday 3pm PST</button>
-          <button class="chip" type="button" data-q="20:00 CET">20:00 CET</button>
-          <button class="chip" type="button" data-q="9:30 AM IST">9:30 AM IST</button>
-          <button class="chip" type="button" data-q="tomorrow 8pm London">tomorrow 8pm London</button>
+          <button class="chip" type="button" data-q="tomorrow 5am London">tomorrow 5am London</button>
+          <button class="chip" type="button" data-q="5pm here in Tokyo">5pm here in Tokyo</button>
+          <button class="chip" type="button" data-q="3pm Toronto to Romania">3pm Toronto to Romania</button>
+          <button class="chip" type="button" data-q="Romania">Romania (live)</button>
           <button class="chip" type="button" data-q="in 4 hours">in 4 hours</button>
         </div>
 
-        <div id="parseStatus" class="parse-status"></div>
+        <div id="clarifyBar" class="clarify-bar"></div>
+        <div id="parseHint" class="parse-hint"></div>
 
-        <div class="result-grid">
-          <div class="result-main">
-            <div class="result-kicker">
-              <span>Your Local Time</span>
-              <span id="localZonePill" class="local-zone-pill">Detecting...</span>
+        <!-- Single From -> To Answer Card -->
+        <div class="answer-box">
+          <div class="answer-grid">
+            <div class="side-box">
+              <div class="side-kicker">
+                <span id="fromKicker">From</span>
+              </div>
+              <div class="place-name">
+                <span id="fromName">--</span>
+                <span id="fromTz" class="tz-code">--</span>
+              </div>
+              <div id="fromTime" class="from-time">--:--</div>
+              <div class="date-line">
+                <span id="fromDate">--</span>
+              </div>
             </div>
-            <div>
-              <div id="bigTime" class="big-time">--:--</div>
-              <div id="bigDate" class="big-date">--</div>
+
+            <div class="swap-col">
+              <button id="swapBtn" class="swap-btn" type="button" title="Swap From &amp; To" aria-label="Swap locations">&#8644;</button>
+              <span id="diffBadge" class="diff-badge">Same time</span>
             </div>
-            <div class="countdown-row">
-              <span id="countdownVal" class="countdown-val">--</span>
-              <span id="sourceEcho" class="source-echo"></span>
+
+            <div class="side-box target-side">
+              <div class="side-kicker">
+                <span id="toKicker">Converted Time</span>
+                <span id="liveBadge" class="live-badge">Live</span>
+              </div>
+              <div class="place-name">
+                <span id="toName">--</span>
+                <span id="toTz" class="tz-code">--</span>
+              </div>
+              <div id="toTime" class="to-time">--:--</div>
+              <div class="date-line">
+                <span id="toDate">--</span>
+                <span id="dayFlipPill" class="day-flip-pill"></span>
+              </div>
             </div>
           </div>
 
-          <div class="share-panel">
-            <div>
-              <div class="share-title">Share Universal Link</div>
-              <div class="share-sub">Anyone who opens your link sees this moment in their own time zone.</div>
-            </div>
-            <input id="eventLabel" class="label-input" type="text" maxlength="80" placeholder="Optional label (e.g. Stream Live, Client Call)" />
-            <button id="copyLinkBtn" class="btn-primary" type="button">Copy Universal Link</button>
-            <div class="btn-row">
-              <button id="copyDiscordBtn" class="btn-secondary" type="button">Copy Discord Tag</button>
-              <button id="downloadIcsBtn" class="btn-secondary" type="button">Add to Calendar</button>
-            </div>
+          <div class="answer-foot">
+            <span id="countdownVal" class="countdown-val">--</span>
+            <span id="thirdZoneNote" class="third-zone-note"></span>
+            <button id="pinTargetBtn" class="pin-mini-btn" type="button" style="display:none;">+ Pin to Planner</button>
           </div>
+        </div>
+
+        <!-- Slim Action Strip -->
+        <div class="action-strip">
+          <input id="eventLabel" class="label-inline" type="text" maxlength="80" placeholder="Optional event label (e.g. Client Call)" />
+          <button id="copyLinkBtn" class="btn-primary" type="button">Copy Universal Link</button>
+          <button id="copyTextBtn" class="btn-secondary" type="button">Copy Text</button>
+          <button id="copyDiscordBtn" class="btn-secondary" type="button">Discord Tag</button>
+          <button id="downloadIcsBtn" class="btn-secondary" type="button">+ Calendar</button>
         </div>
       </section>
 
-      <!-- 24-Hour Multi-City Scrubber -->
+      <!-- Layer 3: Upgraded Multi-City 24h Planner -->
       <section class="card">
         <div class="section-head">
-          <h2>Compare Cities · 24h Scrub Slider</h2>
-          <select id="cityPicker" class="city-select" aria-label="Add a city">
-            <option value="">+ Add a city...</option>
-          </select>
+          <h2>Multi-City 24h Planner</h2>
+          <div class="city-search-wrap">
+            <input id="citySearch" class="city-search-input" type="text" autocomplete="off"
+              placeholder="+ Search any city, country, or zone..." aria-label="Add any city or country" />
+            <div id="cityDropdown" class="city-dropdown" role="listbox"></div>
+          </div>
+        </div>
+
+        <div id="overlapBar" class="overlap-bar">
+          <span id="overlapText" class="overlap-text">Calculating best overlap...</span>
+          <button id="jumpOverlapBtn" class="jump-btn" type="button">Jump to Best Time</button>
         </div>
 
         <div class="scrubber-box">
           <div class="scrubber-top">
-            <span>Drag to find a time that works for everyone</span>
+            <span>Drag to compare everyone's day at once</span>
             <strong id="sliderLabel">12:00 PM local</strong>
           </div>
           <input id="timeSlider" type="range" min="0" max="1425" step="15" value="720" aria-label="Scrub time of day" />
@@ -885,6 +1210,12 @@
         </div>
 
         <div id="cityList" class="city-list"></div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot seg-work"></span>Work (9 AM–6 PM)</span>
+          <span class="legend-item"><span class="legend-dot seg-eve"></span>Morning / Evening</span>
+          <span class="legend-item"><span class="legend-dot seg-sleep"></span>Sleep (10 PM–7 AM)</span>
+        </div>
       </section>
 
       <!-- FAQ -->
@@ -892,20 +1223,20 @@
         <h2>Quick Answers</h2>
         <div class="faq-list">
           <details>
-            <summary>How does the Universal Time Link work without an account?</summary>
-            <p>The exact UTC timestamp and optional event title are stored directly inside the URL parameters. When someone opens your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is ever stored on a server.</p>
+            <summary>Can I type a country or city name instead of a time zone code?</summary>
+            <p>Yes. Type any country (like Romania, Japan, Brazil, or India), any major city (like Bucharest, Toronto, Lagos, or Osaka), or time zone codes (PST, CET, IST, UTC+2). If a city exists in multiple places—like London, UK vs. London, Ontario—or a country spans multiple zones, quick switch pills appear right underneath.</p>
           </details>
           <details>
-            <summary>What time formats can I type or paste?</summary>
-            <p>Paste natural phrases straight from emails, X, or Discord—like "Thursday 3pm PST", "20:00 CET", "9:30 AM IST", "tomorrow 8pm UK", "Dec 20 5pm EST", or relative times like "in 4 hours" and "in 45 mins".</p>
+            <summary>How do I check what time it is there when it's a certain time here?</summary>
+            <p>Just write it how you'd say it: "5pm here in Tokyo", "what time in Romania when 9am here", or "3pm Toronto to Bucharest". You can also tap the Swap (&#8644;) button in the middle of the answer card to flip directions instantly.</p>
+          </details>
+          <details>
+            <summary>How does the Universal Time Link work without an account?</summary>
+            <p>The exact UTC timestamp and optional event title are stored directly inside the URL. When someone opens your link, their browser reads that timestamp locally and displays the event in their own time zone with a live countdown—nothing is ever stored on a server.</p>
           </details>
           <details>
             <summary>Does it handle Daylight Saving Time (DST) accurately?</summary>
-            <p>Yes. City names and general zones (ET, PT, CT, UK, London, Toronto, Tokyo, Sydney) automatically apply real Daylight Saving rules for the target date using your browser's IANA timezone database. Explicit standard/daylight codes like PST or EDT honor their exact offset.</p>
-          </details>
-          <details>
-            <summary>What does "Copy Discord Tag" do?</summary>
-            <p>It copies a dynamic Discord timestamp like <code>&lt;t:1765836000:F&gt;</code>. Paste it into any Discord chat and Discord renders the exact local date and time automatically for every member in the server.</p>
+            <p>Yes. Cities, countries, and regional zones (ET, PT, UK, London, Bucharest, Sydney) automatically apply real Daylight Saving rules for the selected date using your browser's built-in IANA timezone database.</p>
           </details>
         </div>
       </section>
@@ -931,106 +1262,590 @@
 
   <script>
     (() => {
-      const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-      let use24h = localStorage.getItem('mb_when_24h') === '1';
-      let currentTarget = new Date(Math.ceil(Date.now() / 900000) * 900000);
-      let sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-      const WORLD_CITIES = [
-        { name: 'New York', iana: 'America/New_York' },
-        { name: 'Toronto', iana: 'America/Toronto' },
-        { name: 'Chicago', iana: 'America/Chicago' },
-        { name: 'Denver', iana: 'America/Denver' },
-        { name: 'Los Angeles', iana: 'America/Los_Angeles' },
-        { name: 'Vancouver', iana: 'America/Vancouver' },
-        { name: 'Mexico City', iana: 'America/Mexico_City' },
-        { name: 'Sao Paulo', iana: 'America/Sao_Paulo' },
-        { name: 'London', iana: 'Europe/London' },
-        { name: 'Paris', iana: 'Europe/Paris' },
-        { name: 'Berlin', iana: 'Europe/Berlin' },
-        { name: 'Amsterdam', iana: 'Europe/Amsterdam' },
-        { name: 'Madrid', iana: 'Europe/Madrid' },
-        { name: 'Istanbul', iana: 'Europe/Istanbul' },
-        { name: 'Cairo', iana: 'Africa/Cairo' },
-        { name: 'Dubai', iana: 'Asia/Dubai' },
-        { name: 'Karachi', iana: 'Asia/Karachi' },
-        { name: 'Mumbai / Delhi', iana: 'Asia/Kolkata' },
-        { name: 'Bangkok', iana: 'Asia/Bangkok' },
-        { name: 'Singapore', iana: 'Asia/Singapore' },
-        { name: 'Hong Kong', iana: 'Asia/Hong_Kong' },
-        { name: 'Tokyo', iana: 'Asia/Tokyo' },
-        { name: 'Seoul', iana: 'Asia/Seoul' },
-        { name: 'Sydney', iana: 'Australia/Sydney' },
-        { name: 'Auckland', iana: 'Pacific/Auckland' },
-        { name: 'UTC', iana: 'UTC' }
-      ];
+      const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      const localCityName = localTZ.split('/').pop().replace(/_/g, ' ');
+      const LOCAL_PLACE = { name: `${localCityName} (You)`, shortName: localCityName, iana: localTZ, offsetMin: null, isLocal: true };
+
+      // 1. GLOBAL PLACE DATABASE: Countries + Major Cities + All Browser IANA Zones + Abbreviations
+      const COUNTRY_MAP = {
+        'afghanistan': ['Afghanistan (Kabul)', 'Asia/Kabul'],
+        'albania': ['Albania (Tirana)', 'Europe/Tirane'],
+        'algeria': ['Algeria (Algiers)', 'Africa/Algiers'],
+        'andorra': ['Andorra', 'Europe/Andorra'],
+        'angola': ['Angola (Luanda)', 'Africa/Luanda'],
+        'argentina': ['Argentina (Buenos Aires)', 'America/Argentina/Buenos_Aires'],
+        'armenia': ['Armenia (Yerevan)', 'Asia/Yerevan'],
+        'australia': ['Australia (Sydney)', 'Australia/Sydney'],
+        'austria': ['Austria (Vienna)', 'Europe/Vienna'],
+        'azerbaijan': ['Azerbaijan (Baku)', 'Asia/Baku'],
+        'bahamas': ['Bahamas (Nassau)', 'America/Nassau'],
+        'bahrain': ['Bahrain (Manama)', 'Asia/Bahrain'],
+        'bangladesh': ['Bangladesh (Dhaka)', 'Asia/Dhaka'],
+        'barbados': ['Barbados', 'America/Barbados'],
+        'belarus': ['Belarus (Minsk)', 'Europe/Minsk'],
+        'belgium': ['Belgium (Brussels)', 'Europe/Brussels'],
+        'belize': ['Belize', 'America/Belize'],
+        'benin': ['Benin', 'Africa/Porto-Novo'],
+        'bhutan': ['Bhutan (Thimphu)', 'Asia/Thimphu'],
+        'bolivia': ['Bolivia (La Paz)', 'America/La_Paz'],
+        'bosnia': ['Bosnia (Sarajevo)', 'Europe/Sarajevo'],
+        'botswana': ['Botswana', 'Africa/Gaborone'],
+        'brazil': ['Brazil (Sao Paulo)', 'America/Sao_Paulo'],
+        'brunei': ['Brunei', 'Asia/Brunei'],
+        'bulgaria': ['Bulgaria (Sofia)', 'Europe/Sofia'],
+        'cambodia': ['Cambodia (Phnom Penh)', 'Asia/Phnom_Penh'],
+        'cameroon': ['Cameroon', 'Africa/Douala'],
+        'canada': ['Canada (Eastern / Toronto)', 'America/Toronto'],
+        'chile': ['Chile (Santiago)', 'America/Santiago'],
+        'china': ['China (Beijing / Shanghai)', 'Asia/Shanghai'],
+        'colombia': ['Colombia (Bogota)', 'America/Bogota'],
+        'costa rica': ['Costa Rica (San Jose)', 'America/Costa_Rica'],
+        'croatia': ['Croatia (Zagreb)', 'Europe/Zagreb'],
+        'cuba': ['Cuba (Havana)', 'America/Havana'],
+        'cyprus': ['Cyprus (Nicosia)', 'Asia/Nicosia'],
+        'czechia': ['Czechia (Prague)', 'Europe/Prague'],
+        'czech republic': ['Czech Republic (Prague)', 'Europe/Prague'],
+        'denmark': ['Denmark (Copenhagen)', 'Europe/Copenhagen'],
+        'dominican republic': ['Dominican Republic', 'America/Santo_Domingo'],
+        'ecuador': ['Ecuador (Quito)', 'America/Guayaquil'],
+        'egypt': ['Egypt (Cairo)', 'Africa/Cairo'],
+        'el salvador': ['El Salvador', 'America/El_Salvador'],
+        'england': ['England (London)', 'Europe/London'],
+        'estonia': ['Estonia (Tallinn)', 'Europe/Tallinn'],
+        'ethiopia': ['Ethiopia (Addis Ababa)', 'Africa/Addis_Ababa'],
+        'fiji': ['Fiji (Suva)', 'Pacific/Fiji'],
+        'finland': ['Finland (Helsinki)', 'Europe/Helsinki'],
+        'france': ['France (Paris)', 'Europe/Paris'],
+        'georgia': ['Georgia (Tbilisi)', 'Asia/Tbilisi'],
+        'germany': ['Germany (Berlin)', 'Europe/Berlin'],
+        'ghana': ['Ghana (Accra)', 'Africa/Accra'],
+        'greece': ['Greece (Athens)', 'Europe/Athens'],
+        'guatemala': ['Guatemala', 'America/Guatemala'],
+        'haiti': ['Haiti', 'America/Port-au-Prince'],
+        'honduras': ['Honduras', 'America/Tegucigalpa'],
+        'hong kong': ['Hong Kong', 'Asia/Hong_Kong'],
+        'hungary': ['Hungary (Budapest)', 'Europe/Budapest'],
+        'iceland': ['Iceland (Reykjavik)', 'Atlantic/Reykjavik'],
+        'india': ['India (IST)', 'Asia/Kolkata'],
+        'indonesia': ['Indonesia (Jakarta)', 'Asia/Jakarta'],
+        'iran': ['Iran (Tehran)', 'Asia/Tehran'],
+        'iraq': ['Iraq (Baghdad)', 'Asia/Baghdad'],
+        'ireland': ['Ireland (Dublin)', 'Europe/Dublin'],
+        'israel': ['Israel (Jerusalem)', 'Asia/Jerusalem'],
+        'italy': ['Italy (Rome)', 'Europe/Rome'],
+        'ivory coast': ['Ivory Coast (Abidjan)', 'Africa/Abidjan'],
+        'jamaica': ['Jamaica (Kingston)', 'America/Jamaica'],
+        'japan': ['Japan (Tokyo)', 'Asia/Tokyo'],
+        'jordan': ['Jordan (Amman)', 'Asia/Amman'],
+        'kazakhstan': ['Kazakhstan (Almaty)', 'Asia/Almaty'],
+        'kenya': ['Kenya (Nairobi)', 'Africa/Nairobi'],
+        'korea': ['South Korea (Seoul)', 'Asia/Seoul'],
+        'south korea': ['South Korea (Seoul)', 'Asia/Seoul'],
+        'kosovo': ['Kosovo (Pristina)', 'Europe/Belgrade'],
+        'kuwait': ['Kuwait', 'Asia/Kuwait'],
+        'kyrgyzstan': ['Kyrgyzstan (Bishkek)', 'Asia/Bishkek'],
+        'laos': ['Laos (Vientiane)', 'Asia/Vientiane'],
+        'latvia': ['Latvia (Riga)', 'Europe/Riga'],
+        'lebanon': ['Lebanon (Beirut)', 'Asia/Beirut'],
+        'libya': ['Libya (Tripoli)', 'Africa/Tripoli'],
+        'lithuania': ['Lithuania (Vilnius)', 'Europe/Vilnius'],
+        'luxembourg': ['Luxembourg', 'Europe/Luxembourg'],
+        'macau': ['Macau', 'Asia/Macau'],
+        'madagascar': ['Madagascar', 'Indian/Antananarivo'],
+        'malaysia': ['Malaysia (Kuala Lumpur)', 'Asia/Kuala_Lumpur'],
+        'maldives': ['Maldives (Male)', 'Indian/Maldives'],
+        'malta': ['Malta', 'Europe/Malta'],
+        'mauritius': ['Mauritius', 'Indian/Mauritius'],
+        'mexico': ['Mexico (Mexico City)', 'America/Mexico_City'],
+        'moldova': ['Moldova (Chisinau)', 'Europe/Chisinau'],
+        'monaco': ['Monaco', 'Europe/Monaco'],
+        'mongolia': ['Mongolia (Ulaanbaatar)', 'Asia/Ulaanbaatar'],
+        'montenegro': ['Montenegro (Podgorica)', 'Europe/Podgorica'],
+        'morocco': ['Morocco (Casablanca)', 'Africa/Casablanca'],
+        'mozambique': ['Mozambique (Maputo)', 'Africa/Maputo'],
+        'myanmar': ['Myanmar (Yangon)', 'Asia/Yangon'],
+        'namibia': ['Namibia (Windhoek)', 'Africa/Windhoek'],
+        'nepal': ['Nepal (Kathmandu)', 'Asia/Kathmandu'],
+        'netherlands': ['Netherlands (Amsterdam)', 'Europe/Amsterdam'],
+        'holland': ['Netherlands (Amsterdam)', 'Europe/Amsterdam'],
+        'new zealand': ['New Zealand (Auckland)', 'Pacific/Auckland'],
+        'nz': ['New Zealand (Auckland)', 'Pacific/Auckland'],
+        'nicaragua': ['Nicaragua', 'America/Managua'],
+        'nigeria': ['Nigeria (Lagos)', 'Africa/Lagos'],
+        'north macedonia': ['North Macedonia (Skopje)', 'Europe/Skopje'],
+        'macedonia': ['North Macedonia (Skopje)', 'Europe/Skopje'],
+        'norway': ['Norway (Oslo)', 'Europe/Oslo'],
+        'oman': ['Oman (Muscat)', 'Asia/Muscat'],
+        'pakistan': ['Pakistan (Karachi)', 'Asia/Karachi'],
+        'palestine': ['Palestine', 'Asia/Gaza'],
+        'panama': ['Panama', 'America/Panama'],
+        'paraguay': ['Paraguay (Asuncion)', 'America/Asuncion'],
+        'peru': ['Peru (Lima)', 'America/Lima'],
+        'philippines': ['Philippines (Manila)', 'Asia/Manila'],
+        'poland': ['Poland (Warsaw)', 'Europe/Warsaw'],
+        'portugal': ['Portugal (Lisbon)', 'Europe/Lisbon'],
+        'puerto rico': ['Puerto Rico', 'America/Puerto_Rico'],
+        'qatar': ['Qatar (Doha)', 'Asia/Qatar'],
+        'romania': ['Romania (Bucharest)', 'Europe/Bucharest'],
+        'russia': ['Russia (Moscow)', 'Europe/Moscow'],
+        'rwanda': ['Rwanda (Kigali)', 'Africa/Kigali'],
+        'saudi arabia': ['Saudi Arabia (Riyadh)', 'Asia/Riyadh'],
+        'saudi': ['Saudi Arabia (Riyadh)', 'Asia/Riyadh'],
+        'scotland': ['Scotland (Edinburgh / London)', 'Europe/London'],
+        'senegal': ['Senegal (Dakar)', 'Africa/Dakar'],
+        'serbia': ['Serbia (Belgrade)', 'Europe/Belgrade'],
+        'singapore': ['Singapore', 'Asia/Singapore'],
+        'slovakia': ['Slovakia (Bratislava)', 'Europe/Bratislava'],
+        'slovenia': ['Slovenia (Ljubljana)', 'Europe/Ljubljana'],
+        'somalia': ['Somalia (Mogadishu)', 'Africa/Mogadishu'],
+        'south africa': ['South Africa (Johannesburg)', 'Africa/Johannesburg'],
+        'spain': ['Spain (Madrid)', 'Europe/Madrid'],
+        'sri lanka': ['Sri Lanka (Colombo)', 'Asia/Colombo'],
+        'sudan': ['Sudan (Khartoum)', 'Africa/Khartoum'],
+        'sweden': ['Sweden (Stockholm)', 'Europe/Stockholm'],
+        'switzerland': ['Switzerland (Zurich)', 'Europe/Zurich'],
+        'syria': ['Syria (Damascus)', 'Asia/Damascus'],
+        'taiwan': ['Taiwan (Taipei)', 'Asia/Taipei'],
+        'tanzania': ['Tanzania (Dar es Salaam)', 'Africa/Dar_es_Salaam'],
+        'thailand': ['Thailand (Bangkok)', 'Asia/Bangkok'],
+        'trinidad': ['Trinidad & Tobago', 'America/Port_of_Spain'],
+        'tunisia': ['Tunisia (Tunis)', 'Africa/Tunis'],
+        'turkey': ['Turkey (Istanbul)', 'Europe/Istanbul'],
+        'turkiye': ['Turkiye (Istanbul)', 'Europe/Istanbul'],
+        'uae': ['UAE (Dubai)', 'Asia/Dubai'],
+        'united arab emirates': ['UAE (Dubai)', 'Asia/Dubai'],
+        'uganda': ['Uganda (Kampala)', 'Africa/Kampala'],
+        'uk': ['UK (London)', 'Europe/London'],
+        'united kingdom': ['UK (London)', 'Europe/London'],
+        'britain': ['UK (London)', 'Europe/London'],
+        'ukraine': ['Ukraine (Kyiv)', 'Europe/Kyiv'],
+        'uruguay': ['Uruguay (Montevideo)', 'America/Montevideo'],
+        'usa': ['USA (Eastern / New York)', 'America/New_York'],
+        'united states': ['USA (Eastern / New York)', 'America/New_York'],
+        'america': ['USA (Eastern / New York)', 'America/New_York'],
+        'uzbekistan': ['Uzbekistan (Tashkent)', 'Asia/Tashkent'],
+        'venezuela': ['Venezuela (Caracas)', 'America/Caracas'],
+        'vietnam': ['Vietnam (Ho Chi Minh)', 'Asia/Ho_Chi_Minh'],
+        'wales': ['Wales (London)', 'Europe/London'],
+        'yemen': ['Yemen (Aden)', 'Asia/Aden'],
+        'zambia': ['Zambia (Lusaka)', 'Africa/Lusaka'],
+        'zimbabwe': ['Zimbabwe (Harare)', 'Africa/Harare']
+      };
+
+      const MAJOR_CITIES = {
+        'nyc': ['New York, USA', 'America/New_York'],
+        'new york': ['New York, USA', 'America/New_York'],
+        'miami': ['Miami, USA', 'America/New_York'],
+        'boston': ['Boston, USA', 'America/New_York'],
+        'atlanta': ['Atlanta, USA', 'America/New_York'],
+        'philadelphia': ['Philadelphia, USA', 'America/New_York'],
+        'washington dc': ['Washington DC, USA', 'America/New_York'],
+        'dc': ['Washington DC, USA', 'America/New_York'],
+        'orlando': ['Orlando, USA', 'America/New_York'],
+        'charlotte': ['Charlotte, USA', 'America/New_York'],
+        'dallas': ['Dallas, USA', 'America/Chicago'],
+        'houston': ['Houston, USA', 'America/Chicago'],
+        'austin': ['Austin, USA', 'America/Chicago'],
+        'minneapolis': ['Minneapolis, USA', 'America/Chicago'],
+        'nashville': ['Nashville, USA', 'America/Chicago'],
+        'san antonio': ['San Antonio, USA', 'America/Chicago'],
+        'new orleans': ['New Orleans, USA', 'America/Chicago'],
+        'salt lake city': ['Salt Lake City, USA', 'America/Denver'],
+        'albuquerque': ['Albuquerque, USA', 'America/Denver'],
+        'las vegas': ['Las Vegas, USA', 'America/Los_Angeles'],
+        'vegas': ['Las Vegas, USA', 'America/Los_Angeles'],
+        'san francisco': ['San Francisco, USA', 'America/Los_Angeles'],
+        'sf': ['San Francisco, USA', 'America/Los_Angeles'],
+        'san diego': ['San Diego, USA', 'America/Los_Angeles'],
+        'seattle': ['Seattle, USA', 'America/Los_Angeles'],
+        'portland': ['Portland, OR (USA)', 'America/Los_Angeles'],
+        'san jose': ['San Jose, CA (USA)', 'America/Los_Angeles'],
+        'la': ['Los Angeles, USA', 'America/Los_Angeles'],
+        'california': ['California (Pacific)', 'America/Los_Angeles'],
+        'texas': ['Texas (Central)', 'America/Chicago'],
+        'florida': ['Florida (Eastern)', 'America/New_York'],
+        'hawaii': ['Hawaii (Honolulu)', 'Pacific/Honolulu'],
+        'alaska': ['Alaska (Anchorage)', 'America/Anchorage'],
+        'ontario': ['Ontario, Canada', 'America/Toronto'],
+        'montreal': ['Montreal, Canada', 'America/Toronto'],
+        'ottawa': ['Ottawa, Canada', 'America/Toronto'],
+        'mississauga': ['Mississauga, Canada', 'America/Toronto'],
+        'brampton': ['Brampton, Canada', 'America/Toronto'],
+        'markham': ['Markham, Canada', 'America/Toronto'],
+        'hamilton': ['Hamilton, Canada', 'America/Toronto'],
+        'quebec': ['Quebec City, Canada', 'America/Toronto'],
+        'calgary': ['Calgary, Canada', 'America/Edmonton'],
+        'vancouver': ['Vancouver, BC (Canada)', 'America/Vancouver'],
+        'london': ['London, UK', 'Europe/London'],
+        'manchester': ['Manchester, UK', 'Europe/London'],
+        'birmingham': ['Birmingham, UK', 'Europe/London'],
+        'liverpool': ['Liverpool, UK', 'Europe/London'],
+        'edinburgh': ['Edinburgh, UK', 'Europe/London'],
+        'glasgow': ['Glasgow, UK', 'Europe/London'],
+        'cambridge': ['Cambridge, UK', 'Europe/London'],
+        'paris': ['Paris, France', 'Europe/Paris'],
+        'lyon': ['Lyon, France', 'Europe/Paris'],
+        'marseille': ['Marseille, France', 'Europe/Paris'],
+        'munich': ['Munich, Germany', 'Europe/Berlin'],
+        'frankfurt': ['Frankfurt, Germany', 'Europe/Berlin'],
+        'hamburg': ['Hamburg, Germany', 'Europe/Berlin'],
+        'cologne': ['Cologne, Germany', 'Europe/Berlin'],
+        'barcelona': ['Barcelona, Spain', 'Europe/Madrid'],
+        'valencia': ['Valencia, Spain', 'Europe/Madrid'],
+        'seville': ['Seville, Spain', 'Europe/Madrid'],
+        'milan': ['Milan, Italy', 'Europe/Rome'],
+        'naples': ['Naples, Italy', 'Europe/Rome'],
+        'florence': ['Florence, Italy', 'Europe/Rome'],
+        'venice': ['Venice, Italy', 'Europe/Rome'],
+        'rotterdam': ['Rotterdam, Netherlands', 'Europe/Amsterdam'],
+        'geneva': ['Geneva, Switzerland', 'Europe/Zurich'],
+        'basel': ['Basel, Switzerland', 'Europe/Zurich'],
+        'porto': ['Porto, Portugal', 'Europe/Lisbon'],
+        'cluj': ['Cluj-Napoca, Romania', 'Europe/Bucharest'],
+        'timisoara': ['Timisoara, Romania', 'Europe/Bucharest'],
+        'iasi': ['Iasi, Romania', 'Europe/Bucharest'],
+        'constanta': ['Constanta, Romania', 'Europe/Bucharest'],
+        'krakow': ['Krakow, Poland', 'Europe/Warsaw'],
+        'gdansk': ['Gdansk, Poland', 'Europe/Warsaw'],
+        'thessaloniki': ['Thessaloniki, Greece', 'Europe/Athens'],
+        'ankara': ['Ankara, Turkey', 'Europe/Istanbul'],
+        'izmir': ['Izmir, Turkey', 'Europe/Istanbul'],
+        'antalya': ['Antalya, Turkey', 'Europe/Istanbul'],
+        'st petersburg': ['St. Petersburg, Russia', 'Europe/Moscow'],
+        'kiev': ['Kyiv, Ukraine', 'Europe/Kyiv'],
+        'abu dhabi': ['Abu Dhabi, UAE', 'Asia/Dubai'],
+        'sharjah': ['Sharjah, UAE', 'Asia/Dubai'],
+        'jeddah': ['Jeddah, Saudi Arabia', 'Asia/Riyadh'],
+        'mecca': ['Mecca, Saudi Arabia', 'Asia/Riyadh'],
+        'medina': ['Medina, Saudi Arabia', 'Asia/Riyadh'],
+        'islamabad': ['Islamabad, Pakistan', 'Asia/Karachi'],
+        'lahore': ['Lahore, Pakistan', 'Asia/Karachi'],
+        'rawalpindi': ['Rawalpindi, Pakistan', 'Asia/Karachi'],
+        'faisalabad': ['Faisalabad, Pakistan', 'Asia/Karachi'],
+        'peshawar': ['Peshawar, Pakistan', 'Asia/Karachi'],
+        'mumbai': ['Mumbai, India', 'Asia/Kolkata'],
+        'bombay': ['Mumbai, India', 'Asia/Kolkata'],
+        'delhi': ['New Delhi, India', 'Asia/Kolkata'],
+        'new delhi': ['New Delhi, India', 'Asia/Kolkata'],
+        'bangalore': ['Bengaluru, India', 'Asia/Kolkata'],
+        'bengaluru': ['Bengaluru, India', 'Asia/Kolkata'],
+        'hyderabad': ['Hyderabad, India', 'Asia/Kolkata'],
+        'chennai': ['Chennai, India', 'Asia/Kolkata'],
+        'pune': ['Pune, India', 'Asia/Kolkata'],
+        'ahmedabad': ['Ahmedabad, India', 'Asia/Kolkata'],
+        'jaipur': ['Jaipur, India', 'Asia/Kolkata'],
+        'chandigarh': ['Chandigarh, India', 'Asia/Kolkata'],
+        'beijing': ['Beijing, China', 'Asia/Shanghai'],
+        'shenzhen': ['Shenzhen, China', 'Asia/Shanghai'],
+        'guangzhou': ['Guangzhou, China', 'Asia/Shanghai'],
+        'chengdu': ['Chengdu, China', 'Asia/Shanghai'],
+        'hangzhou': ['Hangzhou, China', 'Asia/Shanghai'],
+        'osaka': ['Osaka, Japan', 'Asia/Tokyo'],
+        'kyoto': ['Kyoto, Japan', 'Asia/Tokyo'],
+        'nagoya': ['Nagoya, Japan', 'Asia/Tokyo'],
+        'busan': ['Busan, South Korea', 'Asia/Seoul'],
+        'hanoi': ['Hanoi, Vietnam', 'Asia/Ho_Chi_Minh'],
+        'saigon': ['Ho Chi Minh City, Vietnam', 'Asia/Ho_Chi_Minh'],
+        'bali': ['Bali, Indonesia', 'Asia/Makassar'],
+        'cebu': ['Cebu, Philippines', 'Asia/Manila'],
+        'davao': ['Davao, Philippines', 'Asia/Manila'],
+        'penang': ['Penang, Malaysia', 'Asia/Kuala_Lumpur'],
+        'cape town': ['Cape Town, South Africa', 'Africa/Johannesburg'],
+        'durban': ['Durban, South Africa', 'Africa/Johannesburg'],
+        'alexandria': ['Alexandria, Egypt', 'Africa/Cairo'],
+        'marrakech': ['Marrakech, Morocco', 'Africa/Casablanca'],
+        'rio': ['Rio de Janeiro, Brazil', 'America/Sao_Paulo'],
+        'rio de janeiro': ['Rio de Janeiro, Brazil', 'America/Sao_Paulo'],
+        'brasilia': ['Brasilia, Brazil', 'America/Sao_Paulo'],
+        'medellin': ['Medellin, Colombia', 'America/Bogota'],
+        'guadalajara': ['Guadalajara, Mexico', 'America/Mexico_City'],
+        'monterrey': ['Monterrey, Mexico', 'America/Monterrey'],
+        'cancun': ['Cancun, Mexico', 'America/Cancun'],
+        'melbourne': ['Melbourne, Australia', 'Australia/Melbourne'],
+        'gold coast': ['Gold Coast, Australia', 'Australia/Brisbane'],
+        'wellington': ['Wellington, New Zealand', 'Pacific/Auckland'],
+        'et': ['Eastern Time (ET)', 'America/New_York'],
+        'eastern': ['Eastern Time (ET)', 'America/New_York'],
+        'ct': ['Central Time (CT)', 'America/Chicago'],
+        'central': ['Central Time (CT)', 'America/Chicago'],
+        'mt': ['Mountain Time (MT)', 'America/Denver'],
+        'mountain': ['Mountain Time (MT)', 'America/Denver'],
+        'pt': ['Pacific Time (PT)', 'America/Los_Angeles'],
+        'pacific': ['Pacific Time (PT)', 'America/Los_Angeles'],
+        'hk': ['Hong Kong', 'Asia/Hong_Kong'],
+        'kl': ['Kuala Lumpur, Malaysia', 'Asia/Kuala_Lumpur']
+      };
 
       const FIXED_ZONES = {
-        utc: 0, gmt: 0, z: 0,
-        est: -300, edt: -240,
-        cst: -360, cdt: -300,
-        mst: -420, mdt: -360,
-        pst: -480, pdt: -420,
-        akst: -540, akdt: -480,
-        hst: -600, ast: -240, adt: -180, nst: -210,
-        bst: 60, wet: 0, west: 60,
-        cet: 60, cest: 120, eet: 120, eest: 180,
-        msk: 180, trt: 180, gst: 240,
-        pkt: 300, ist: 330, ict: 420,
-        sgt: 480, hkt: 480, pht: 480, awst: 480,
-        jst: 540, kst: 540,
-        aest: 600, aedt: 660, nzst: 720, nzdt: 780,
-        brt: -180, art: -180
+        utc: ['UTC', 0], gmt: ['GMT', 0],
+        est: ['EST (UTC-5)', -300], edt: ['EDT (UTC-4)', -240],
+        cst: ['CST (US Central, UTC-6)', -360], cdt: ['CDT (UTC-5)', -300],
+        mst: ['MST (UTC-7)', -420], mdt: ['MDT (UTC-6)', -360],
+        pst: ['PST (UTC-8)', -480], pdt: ['PDT (UTC-7)', -420],
+        akst: ['AKST (UTC-9)', -540], akdt: ['AKDT (UTC-8)', -480],
+        hst: ['HST (UTC-10)', -600], ast: ['AST (UTC-4)', -240], adt: ['ADT (UTC-3)', -180], nst: ['NST (UTC-3:30)', -210],
+        bst: ['BST (UK Summer, UTC+1)', 60], wet: ['WET (UTC+0)', 0], west: ['WEST (UTC+1)', 60],
+        cet: ['CET (UTC+1)', 60], cest: ['CEST (UTC+2)', 120],
+        eet: ['EET (UTC+2)', 120], eest: ['EEST (UTC+3)', 180],
+        msk: ['MSK (Moscow, UTC+3)', 180], trt: ['TRT (Turkey, UTC+3)', 180],
+        gst: ['GST (Gulf, UTC+4)', 240], pkt: ['PKT (Pakistan, UTC+5)', 300],
+        ist: ['IST (India, UTC+5:30)', 330], ict: ['ICT (UTC+7)', 420],
+        wib: ['WIB (Jakarta, UTC+7)', 420], wita: ['WITA (Bali, UTC+8)', 480],
+        sgt: ['SGT (Singapore, UTC+8)', 480], hkt: ['HKT (Hong Kong, UTC+8)', 480], pht: ['PHT (Philippines, UTC+8)', 480],
+        awst: ['AWST (Perth, UTC+8)', 480], jst: ['JST (Japan, UTC+9)', 540], kst: ['KST (Korea, UTC+9)', 540],
+        aest: ['AEST (UTC+10)', 600], aedt: ['AEDT (UTC+11)', 660],
+        nzst: ['NZST (UTC+12)', 720], nzdt: ['NZDT (UTC+13)', 780],
+        brt: ['BRT (Brazil, UTC-3)', -180], art: ['ART (Argentina, UTC-3)', -180],
+        cat: ['CAT (UTC+2)', 120], wat: ['WAT (UTC+1)', 60], eat: ['EAT (UTC+3)', 180], sast: ['SAST (UTC+2)', 120]
       };
 
-      const IANA_ALIASES = {
-        et: 'America/New_York', eastern: 'America/New_York', nyc: 'America/New_York', 'new york': 'America/New_York',
-        toronto: 'America/Toronto', miami: 'America/New_York', boston: 'America/New_York',
-        ct: 'America/Chicago', central: 'America/Chicago', chicago: 'America/Chicago', dallas: 'America/Chicago', austin: 'America/Chicago',
-        mt: 'America/Denver', mountain: 'America/Denver', denver: 'America/Denver',
-        pt: 'America/Los_Angeles', pacific: 'America/Los_Angeles', la: 'America/Los_Angeles', 'los angeles': 'America/Los_Angeles',
-        sf: 'America/Los_Angeles', seattle: 'America/Los_Angeles', vancouver: 'America/Vancouver',
-        uk: 'Europe/London', london: 'Europe/London',
-        paris: 'Europe/Paris', berlin: 'Europe/Berlin', amsterdam: 'Europe/Amsterdam', madrid: 'Europe/Madrid', rome: 'Europe/Rome',
-        dubai: 'Asia/Dubai', uae: 'Asia/Dubai',
-        karachi: 'Asia/Karachi', lahore: 'Asia/Karachi', islamabad: 'Asia/Karachi', pakistan: 'Asia/Karachi',
-        india: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', delhi: 'Asia/Kolkata', bangalore: 'Asia/Kolkata',
-        singapore: 'Asia/Singapore', hk: 'Asia/Hong_Kong', 'hong kong': 'Asia/Hong_Kong',
-        tokyo: 'Asia/Tokyo', japan: 'Asia/Tokyo', seoul: 'Asia/Seoul', korea: 'Asia/Seoul',
-        sydney: 'Australia/Sydney', melbourne: 'Australia/Melbourne', auckland: 'Pacific/Auckland', nz: 'Pacific/Auckland'
+      // Ambiguous Cities, Multi-Zone Countries, and Duplicate Abbreviations -> Clarification Switch Pills
+      const AMBIGUITIES = {
+        'london': [
+          { label: 'London, UK', name: 'London, UK', iana: 'Europe/London' },
+          { label: 'London, ON (Canada)', name: 'London, ON (Canada)', iana: 'America/Toronto' }
+        ],
+        'paris': [
+          { label: 'Paris, France', name: 'Paris, France', iana: 'Europe/Paris' },
+          { label: 'Paris, TX (USA)', name: 'Paris, TX (USA)', iana: 'America/Chicago' }
+        ],
+        'san jose': [
+          { label: 'San Jose, CA (USA)', name: 'San Jose, CA (USA)', iana: 'America/Los_Angeles' },
+          { label: 'San Jose, Costa Rica', name: 'San Jose, Costa Rica', iana: 'America/Costa_Rica' }
+        ],
+        'hyderabad': [
+          { label: 'Hyderabad, India', name: 'Hyderabad, India', iana: 'Asia/Kolkata' },
+          { label: 'Hyderabad, Pakistan', name: 'Hyderabad, Pakistan', iana: 'Asia/Karachi' }
+        ],
+        'birmingham': [
+          { label: 'Birmingham, UK', name: 'Birmingham, UK', iana: 'Europe/London' },
+          { label: 'Birmingham, AL (USA)', name: 'Birmingham, AL (USA)', iana: 'America/Chicago' }
+        ],
+        'georgia': [
+          { label: 'Georgia (Country)', name: 'Georgia (Tbilisi)', iana: 'Asia/Tbilisi' },
+          { label: 'Georgia (US State)', name: 'Georgia, USA (Eastern)', iana: 'America/New_York' }
+        ],
+        'portland': [
+          { label: 'Portland, OR (USA)', name: 'Portland, OR (USA)', iana: 'America/Los_Angeles' },
+          { label: 'Portland, ME (USA)', name: 'Portland, ME (USA)', iana: 'America/New_York' }
+        ],
+        'cambridge': [
+          { label: 'Cambridge, UK', name: 'Cambridge, UK', iana: 'Europe/London' },
+          { label: 'Cambridge, MA (USA)', name: 'Cambridge, MA (USA)', iana: 'America/New_York' }
+        ],
+        'ontario': [
+          { label: 'Ontario, Canada', name: 'Ontario, Canada', iana: 'America/Toronto' },
+          { label: 'Ontario, CA (USA)', name: 'Ontario, CA (USA)', iana: 'America/Los_Angeles' }
+        ],
+        'melbourne': [
+          { label: 'Melbourne, Australia', name: 'Melbourne, Australia', iana: 'Australia/Melbourne' },
+          { label: 'Melbourne, FL (USA)', name: 'Melbourne, FL (USA)', iana: 'America/New_York' }
+        ],
+        'ist': [
+          { label: 'India (UTC+5:30)', name: 'IST (India, UTC+5:30)', iana: null, offsetMin: 330 },
+          { label: 'Ireland (Dublin)', name: 'IST (Ireland)', iana: 'Europe/Dublin', offsetMin: null },
+          { label: 'Israel (Jerusalem)', name: 'IST (Israel)', iana: 'Asia/Jerusalem', offsetMin: null }
+        ],
+        'cst': [
+          { label: 'US Central (UTC-6)', name: 'CST (US Central)', iana: null, offsetMin: -360 },
+          { label: 'China (UTC+8)', name: 'CST (China)', iana: null, offsetMin: 480 }
+        ],
+        'usa': [
+          { label: 'Eastern (NY)', name: 'USA · Eastern', iana: 'America/New_York' },
+          { label: 'Central (Chicago)', name: 'USA · Central', iana: 'America/Chicago' },
+          { label: 'Mountain (Denver)', name: 'USA · Mountain', iana: 'America/Denver' },
+          { label: 'Pacific (LA)', name: 'USA · Pacific', iana: 'America/Los_Angeles' },
+          { label: 'Hawaii', name: 'USA · Hawaii', iana: 'Pacific/Honolulu' }
+        ],
+        'united states': null,
+        'america': null,
+        'canada': [
+          { label: 'Eastern (Toronto)', name: 'Canada · Eastern', iana: 'America/Toronto' },
+          { label: 'Pacific (Vancouver)', name: 'Canada · Pacific', iana: 'America/Vancouver' },
+          { label: 'Mountain (Calgary)', name: 'Canada · Mountain', iana: 'America/Edmonton' },
+          { label: 'Central (Winnipeg)', name: 'Canada · Central', iana: 'America/Winnipeg' },
+          { label: 'Atlantic (Halifax)', name: 'Canada · Atlantic', iana: 'America/Halifax' }
+        ],
+        'australia': [
+          { label: 'Sydney / Melbourne', name: 'Australia · Sydney', iana: 'Australia/Sydney' },
+          { label: 'Brisbane', name: 'Australia · Brisbane', iana: 'Australia/Brisbane' },
+          { label: 'Adelaide', name: 'Australia · Adelaide', iana: 'Australia/Adelaide' },
+          { label: 'Perth', name: 'Australia · Perth', iana: 'Australia/Perth' }
+        ],
+        'russia': [
+          { label: 'Moscow', name: 'Russia · Moscow', iana: 'Europe/Moscow' },
+          { label: 'Yekaterinburg', name: 'Russia · Yekaterinburg', iana: 'Asia/Yekaterinburg' },
+          { label: 'Novosibirsk', name: 'Russia · Novosibirsk', iana: 'Asia/Novosibirsk' },
+          { label: 'Vladivostok', name: 'Russia · Vladivostok', iana: 'Asia/Vladivostok' }
+        ],
+        'mexico': [
+          { label: 'Mexico City', name: 'Mexico · Central', iana: 'America/Mexico_City' },
+          { label: 'Cancun', name: 'Mexico · Cancun', iana: 'America/Cancun' },
+          { label: 'Tijuana', name: 'Mexico · Tijuana', iana: 'America/Tijuana' }
+        ],
+        'brazil': [
+          { label: 'Sao Paulo / Rio', name: 'Brazil · Sao Paulo', iana: 'America/Sao_Paulo' },
+          { label: 'Manaus', name: 'Brazil · Manaus', iana: 'America/Manaus' }
+        ],
+        'indonesia': [
+          { label: 'Jakarta (WIB)', name: 'Indonesia · Jakarta', iana: 'Asia/Jakarta' },
+          { label: 'Bali (WITA)', name: 'Indonesia · Bali', iana: 'Asia/Makassar' }
+        ]
       };
+      AMBIGUITIES['united states'] = AMBIGUITIES['usa'];
+      AMBIGUITIES['america'] = AMBIGUITIES['usa'];
+
+      // Build unified lookup index (Countries + Major Cities + Fixed Zones + ALL Browser IANA Zones)
+      const PLACE_INDEX = new Map();
+      const SEARCH_CATALOG = [];
+      const SEEN_CATALOG = new Set();
+
+      function registerPlace(key, entry, addToSearch = true) {
+        const k = key.toLowerCase().trim();
+        if (!k) return;
+        if (!PLACE_INDEX.has(k)) PLACE_INDEX.set(k, { ...entry, key: k });
+        if (addToSearch && entry.iana) {
+          const catKey = `${entry.name.toLowerCase()}|${entry.iana}`;
+          if (!SEEN_CATALOG.has(catKey)) {
+            SEEN_CATALOG.add(catKey);
+            SEARCH_CATALOG.push({
+              name: entry.name,
+              iana: entry.iana,
+              searchStr: `${k} ${entry.name.toLowerCase()} ${entry.iana.toLowerCase().replace(/[/_]/g, ' ')}`
+            });
+          }
+        }
+      }
+
+      // 1a. Countries
+      for (const [k, [name, iana]] of Object.entries(COUNTRY_MAP)) {
+        registerPlace(k, { name, shortName: name, iana, offsetMin: null, kind: 'country' }, true);
+      }
+      // 1b. Major Cities & Regional Zones
+      for (const [k, [name, iana]] of Object.entries(MAJOR_CITIES)) {
+        registerPlace(k, { name, shortName: name, iana, offsetMin: null, kind: 'city' }, true);
+      }
+      // 1c. Fixed Offset Zones
+      for (const [k, [name, offsetMin]] of Object.entries(FIXED_ZONES)) {
+        registerPlace(k, { name, shortName: k.toUpperCase(), iana: null, offsetMin, kind: 'tz' }, false);
+      }
+      // 1d. Auto-Index ALL ~400+ Browser IANA Timezones (unlocks Bucharest, Warsaw, Nairobi, Lima, etc.)
+      const IANA_LIST = (typeof Intl.supportedValuesOf === 'function')
+        ? Intl.supportedValuesOf('timeZone')
+        : ['Europe/Bucharest','Europe/London','Europe/Paris','Europe/Berlin','Europe/Warsaw','Europe/Athens','Europe/Istanbul','America/New_York','America/Toronto','America/Chicago','America/Denver','America/Los_Angeles','America/Sao_Paulo','America/Mexico_City','America/Bogota','America/Lima','Asia/Dubai','Asia/Karachi','Asia/Kolkata','Asia/Bangkok','Asia/Singapore','Asia/Hong_Kong','Asia/Tokyo','Asia/Seoul','Asia/Manila','Asia/Jakarta','Asia/Riyadh','Africa/Cairo','Africa/Lagos','Africa/Nairobi','Africa/Johannesburg','Australia/Sydney','Pacific/Auckland','UTC'];
+
+      for (const iana of IANA_LIST) {
+        if (iana.startsWith('Etc/')) continue;
+        const parts = iana.split('/');
+        const cityRaw = parts[parts.length - 1].replace(/_/g, ' ');
+        const cityKey = cityRaw.toLowerCase();
+        const region = parts[0].replace(/_/g, ' ');
+        const displayName = parts.length > 1 ? `${cityRaw}` : iana;
+        registerPlace(cityKey, { name: displayName, shortName: displayName, iana, offsetMin: null, kind: 'iana' }, true);
+        // Ensure full IANA string also searchable
+        const catKey = `${displayName.toLowerCase()}|${iana}`;
+        if (!SEEN_CATALOG.has(catKey)) {
+          SEEN_CATALOG.add(catKey);
+          SEARCH_CATALOG.push({
+            name: parts.length > 1 ? `${cityRaw} (${region})` : iana,
+            iana,
+            searchStr: `${cityKey} ${iana.toLowerCase().replace(/[/_]/g, ' ')}`
+          });
+        }
+      }
+
+      // Sorted keys (longest first) for exact multi-word phrase matching
+      const ALL_KEYS = Array.from(PLACE_INDEX.keys()).sort((a, b) => b.length - a.length);
+      const FUZZY_KEYS = ALL_KEYS.filter(k => k.length >= 4 && !k.includes(' '));
 
       const MONTHS = {
         jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
         may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7,
         sep: 8, sept: 8, september: 8, oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11
       };
-
       const WEEKDAYS = {
         sun: 0, sunday: 0, mon: 1, monday: 1, tue: 2, tues: 2, tuesday: 2,
         wed: 3, wednesday: 3, thu: 4, thur: 4, thurs: 4, thursday: 4,
         fri: 5, friday: 5, sat: 6, saturday: 6
       };
+      const RESERVED_WORDS = new Set([
+        ...Object.keys(MONTHS), ...Object.keys(WEEKDAYS),
+        'what','time','would','will','when','where','there','here','local','mine','your','their',
+        'today','tomorrow','tmrw','yesterday','next','last','this','that','from','into','until',
+        'hour','hours','mins','minutes','minute','days','week','noon','midnight','morning','night',
+        'evening','afternoon','current','currently','right','please','convert','show','tell','about',
+        'with','have','been','does','they','them','what\'s','it\'s','whats','zone','timezone'
+      ]);
+
+      // Lightweight Levenshtein distance for minor typo tolerance (e.g. "buchrest" -> "bucharest")
+      function editDist(a, b) {
+        if (Math.abs(a.length - b.length) > 2) return 99;
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: n + 1 }, (_, j) => j);
+        for (let i = 1; i <= m; i++) {
+          let prev = dp[0];
+          dp[0] = i;
+          for (let j = 1; j <= n; j++) {
+            const temp = dp[j];
+            dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+            prev = temp;
+          }
+        }
+        return dp[n];
+      }
+
+      function fuzzyFindWord(word) {
+        if (word.length < 4 || RESERVED_WORDS.has(word) || /\d/.test(word)) return null;
+        const maxD = word.length >= 7 ? 2 : 1;
+        let best = null, bestD = maxD + 1;
+        for (const k of FUZZY_KEYS) {
+          if (Math.abs(k.length - word.length) > maxD) continue;
+          if (k[0] !== word[0] && k[k.length - 1] !== word[word.length - 1]) continue;
+          const d = editDist(word, k);
+          if (d < bestD) { bestD = d; best = k; if (d === 1) break; }
+        }
+        return best ? { key: best, entry: PLACE_INDEX.get(best), fuzzyFrom: word } : null;
+      }
+
+      // App State
+      let use24h = localStorage.getItem('mb_when_24h') === '1';
+      let currentTarget = new Date(Math.ceil(Date.now() / 900000) * 900000);
+      let fromPlace = { ...LOCAL_PLACE };
+      let toPlace = { name: 'London, UK', shortName: 'London, UK', iana: 'Europe/London', offsetMin: null, key: 'london' };
+      let isLiveMode = false;
+      let activeAmbiguity = null; // { role: 'from'|'to', key, label, options }
+      let fuzzyNote = '';
+      let bestOverlapHour = 9;
 
       let savedCities = (() => {
         try {
-          const raw = JSON.parse(localStorage.getItem('mb_when_cities'));
+          const raw = JSON.parse(localStorage.getItem('mb_when_cities_v2'));
           if (Array.isArray(raw) && raw.length) return raw;
         } catch {}
-        const defaults = ['America/New_York', 'Europe/London', 'Asia/Dubai', 'Asia/Tokyo'];
-        return defaults.filter(z => z !== localTZ).slice(0, 3);
+        const defaults = [
+          { name: 'London, UK', iana: 'Europe/London' },
+          { name: 'Bucharest, Romania', iana: 'Europe/Bucharest' },
+          { name: 'Tokyo, Japan', iana: 'Asia/Tokyo' }
+        ];
+        return defaults.filter(c => c.iana !== localTZ);
       })();
 
-      const $ = id => document.getElementById(id);
+      function saveCities() {
+        localStorage.setItem('mb_when_cities_v2', JSON.stringify(savedCities));
+      }
 
       function showToast(msg) {
         const el = $('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove('show'), 2300);
+        el._t = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
+      // Timezone Math Helpers
       function getIanaOffsetMs(date, iana) {
         const parts = new Intl.DateTimeFormat('en-US', {
           timeZone: iana,
@@ -1044,292 +1859,435 @@
         return asUtc - date.getTime();
       }
 
-      function zonedWallToUtc(y, m, d, H, M, zone) {
+      function getPlaceOffsetMin(date, place) {
+        if (place.offsetMin !== null && place.offsetMin !== undefined) return place.offsetMin;
+        return Math.round(getIanaOffsetMs(date, place.iana || localTZ) / 60000);
+      }
+
+      function zonedWallToUtc(y, m, d, H, M, place) {
         const baseUtc = Date.UTC(y, m, d, H, M, 0);
-        if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
-          return new Date(baseUtc - zone.offsetMin * 60000);
+        if (place.offsetMin !== null && place.offsetMin !== undefined) {
+          return new Date(baseUtc - place.offsetMin * 60000);
         }
-        const iana = zone.iana || localTZ;
-        const guess = new Date(baseUtc);
-        const off1 = getIanaOffsetMs(guess, iana);
-        const refined = new Date(baseUtc - off1);
-        const off2 = getIanaOffsetMs(refined, iana);
+        const iana = place.iana || localTZ;
+        const off1 = getIanaOffsetMs(new Date(baseUtc), iana);
+        const off2 = getIanaOffsetMs(new Date(baseUtc - off1), iana);
         return new Date(baseUtc - off2);
       }
 
-      function getNowPartsInZone(zone) {
+      function getNowPartsInPlace(place) {
         const now = new Date();
-        if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
-          const shifted = new Date(now.getTime() + zone.offsetMin * 60000);
+        if (place.offsetMin !== null && place.offsetMin !== undefined) {
+          const shifted = new Date(now.getTime() + place.offsetMin * 60000);
           return {
-            year: shifted.getUTCFullYear(),
-            month: shifted.getUTCMonth(),
-            day: shifted.getUTCDate(),
-            weekday: shifted.getUTCDay(),
-            hour: shifted.getUTCHours(),
-            minute: shifted.getUTCMinutes()
+            year: shifted.getUTCFullYear(), month: shifted.getUTCMonth(), day: shifted.getUTCDate(),
+            weekday: shifted.getUTCDay(), hour: shifted.getUTCHours(), minute: shifted.getUTCMinutes()
           };
         }
-        const iana = zone.iana || localTZ;
+        const iana = place.iana || localTZ;
         const parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: iana,
-          year: 'numeric', month: '2-digit', day: '2-digit',
+          timeZone: iana, year: 'numeric', month: '2-digit', day: '2-digit',
           weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
         }).formatToParts(now);
         const map = {};
         for (const p of parts) map[p.type] = p.value;
-        const wd = WEEKDAYS[map.weekday.toLowerCase().slice(0, 3)] ?? 0;
         return {
           year: +map.year, month: +map.month - 1, day: +map.day,
-          weekday: wd, hour: +map.hour % 24, minute: +map.minute
+          weekday: WEEKDAYS[map.weekday.toLowerCase().slice(0, 3)] ?? 0,
+          hour: +map.hour % 24, minute: +map.minute
         };
       }
 
-      function parseNaturalTime(input) {
-        const raw = input.trim();
-        if (!raw) return null;
-        let s = raw.toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+      function getShortTZ(date, place) {
+        if (place.offsetMin !== null && place.offsetMin !== undefined) {
+          if (place.shortName && place.shortName.length <= 6) return place.shortName;
+          const sign = place.offsetMin >= 0 ? '+' : '-';
+          const abs = Math.abs(place.offsetMin);
+          const h = Math.floor(abs / 60), m = abs % 60;
+          return `UTC${sign}${h}${m ? ':' + String(m).padStart(2, '0') : ''}`;
+        }
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', { timeZone: place.iana || localTZ, timeZoneName: 'short' }).formatToParts(date);
+          return parts.find(p => p.type === 'timeZoneName')?.value || place.iana;
+        } catch { return place.iana || 'UTC'; }
+      }
 
-        // 1. Relative: "in 4 hours", "in 2h 30m", "in 45 mins", "in 3 days"
-        if (/^in\s+/.test(s)) {
-          let totalMin = 0;
-          let matched = false;
+      function formatTimeInPlace(date, place, includeSec = false) {
+        if (place.offsetMin !== null && place.offsetMin !== undefined) {
+          const s = new Date(date.getTime() + place.offsetMin * 60000);
+          const h = s.getUTCHours(), m = String(s.getUTCMinutes()).padStart(2, '0'), sec = String(s.getUTCSeconds()).padStart(2, '0');
+          if (use24h) return `${String(h).padStart(2, '0')}:${m}${includeSec ? ':' + sec : ''}`;
+          const ap = h >= 12 ? 'PM' : 'AM';
+          return `${h % 12 || 12}:${m}${includeSec ? ':' + sec : ''} ${ap}`;
+        }
+        const opts = { timeZone: place.iana || localTZ, hour: 'numeric', minute: '2-digit', hour12: !use24h };
+        if (includeSec) opts.second = '2-digit';
+        return new Intl.DateTimeFormat('en-US', opts).format(date);
+      }
+
+      function formatDateInPlace(date, place) {
+        if (place.offsetMin !== null && place.offsetMin !== undefined) {
+          const s = new Date(date.getTime() + place.offsetMin * 60000);
+          return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).format(s);
+        }
+        return new Intl.DateTimeFormat('en-US', {
+          timeZone: place.iana || localTZ, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+        }).format(date);
+      }
+
+      function getDayKeyInPlace(date, place) {
+        if (place.offsetMin !== null && place.offsetMin !== undefined) {
+          const s = new Date(date.getTime() + place.offsetMin * 60000);
+          return `${s.getUTCFullYear()}-${String(s.getUTCMonth() + 1).padStart(2, '0')}-${String(s.getUTCDate()).padStart(2, '0')}`;
+        }
+        return new Intl.DateTimeFormat('en-CA', { timeZone: place.iana || localTZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+      }
+
+      function getDayDiffBetween(date, placeA, placeB) {
+        const kA = getDayKeyInPlace(date, placeA);
+        const kB = getDayKeyInPlace(date, placeB);
+        if (kA === kB) return 0;
+        return Math.round((new Date(kB + 'T00:00:00Z') - new Date(kA + 'T00:00:00Z')) / 86400000);
+      }
+
+      function formatOffsetDiff(date, placeA, placeB) {
+        const diffMin = getPlaceOffsetMin(date, placeB) - getPlaceOffsetMin(date, placeA);
+        if (diffMin === 0) return 'Same time';
+        const sign = diffMin > 0 ? '+' : '−';
+        const abs = Math.abs(diffMin);
+        const h = Math.floor(abs / 60), m = abs % 60;
+        const hrsStr = m ? `${h}h ${m}m` : `${h}h`;
+        return `${sign}${hrsStr} ${diffMin > 0 ? 'ahead' : 'behind'}`;
+      }
+
+      function getHourInIana(date, iana) {
+        return parseInt(new Intl.DateTimeFormat('en-US', { timeZone: iana, hour: '2-digit', hourCycle: 'h23' }).format(date), 10) % 24;
+      }
+
+      function statusForHour(h) {
+        if (h >= 9 && h < 18) return { text: 'Work hours', cls: 'status-work', seg: 'seg-work' };
+        if ((h >= 7 && h < 9) || (h >= 18 && h < 22)) return { text: 'Awake / Eve', cls: 'status-eve', seg: 'seg-eve' };
+        return { text: 'Sleep hours', cls: 'status-sleep', seg: 'seg-sleep' };
+      }
+
+      // 2. SMART 5-MODE NATURAL LANGUAGE PARSER
+      function parseOmnibox(rawInput) {
+        const raw = rawInput.trim();
+        if (!raw) return null;
+        const norm = raw.toLowerCase().replace(/[?,!]/g, ' ').replace(/->|=>|→/g, ' to ').replace(/\s+/g, ' ').trim();
+
+        // Mode 5A: Relative time ("in 4 hours", "in 2h 30m", "in 45 mins")
+        if (/^in\s+\d/.test(norm)) {
+          let totalMin = 0, matched = false;
           const re = /(\d+(?:\.\d+)?)\s*(d|day|days|h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\b/g;
           let m;
-          while ((m = re.exec(s)) !== null) {
+          while ((m = re.exec(norm)) !== null) {
             matched = true;
-            const val = parseFloat(m[1]);
-            const unit = m[2][0];
-            if (unit === 'd') totalMin += val * 1440;
-            else if (unit === 'h') totalMin += val * 60;
-            else if (unit === 'm') totalMin += val;
+            const v = parseFloat(m[1]), u = m[2][0];
+            if (u === 'd') totalMin += v * 1440;
+            else if (u === 'h') totalMin += v * 60;
+            else if (u === 'm') totalMin += v;
           }
           if (matched) {
             return {
+              mode: 'relative',
               date: new Date(Date.now() + totalMin * 60000),
-              zone: { label: 'Relative', rawText: raw, iana: localTZ, offsetMin: null },
-              note: `Interpreted as "${raw}"`
+              from: { name: 'Right Now', shortName: localCityName, iana: localTZ, offsetMin: null, isLocal: true },
+              to: { ...LOCAL_PLACE },
+              isLive: false,
+              ambiguity: null,
+              fuzzy: ''
             };
           }
         }
 
-        // 2. Detect timezone
-        let zone = { label: getShortTZ(new Date(), localTZ), iana: localTZ, offsetMin: null };
-        let zoneExplicit = false;
+        // Track mentions with character positions in `work`
+        let work = ` ${norm} `;
+        const mentions = []; // { pos, end, place, key, isHere, fuzzyFrom }
 
-        const utcOffMatch = s.match(/\b(?:utc|gmt)\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?\b/i);
-        if (utcOffMatch) {
-          const sign = utcOffMatch[1] === '+' ? 1 : -1;
-          const hrs = parseInt(utcOffMatch[2], 10);
-          const mins = utcOffMatch[3] ? parseInt(utcOffMatch[3], 10) : 0;
+        // Detect explicit "here / my time / local" mentions
+        const hereRe = /\b(here|my time|local time|local)\b/g;
+        let hm;
+        while ((hm = hereRe.exec(work)) !== null) {
+          mentions.push({ pos: hm.index, end: hm.index + hm[0].length, place: { ...LOCAL_PLACE }, key: 'local', isHere: true });
+        }
+        work = work.replace(hereRe, m => ' '.repeat(m.length));
+
+        // Detect explicit UTC+X / GMT-X offsets
+        const utcRe = /\b(?:utc|gmt)\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?\b/g;
+        let um;
+        while ((um = utcRe.exec(work)) !== null) {
+          const sign = um[1] === '+' ? 1 : -1;
+          const hrs = parseInt(um[2], 10), mins = um[3] ? parseInt(um[3], 10) : 0;
           const off = sign * (hrs * 60 + mins);
-          const label = `UTC${utcOffMatch[1]}${hrs}${mins ? ':' + String(mins).padStart(2, '0') : ''}`;
-          zone = { label, iana: null, offsetMin: off };
-          zoneExplicit = true;
-          s = s.replace(utcOffMatch[0], ' ');
+          const label = `UTC${um[1]}${hrs}${mins ? ':' + String(mins).padStart(2, '0') : ''}`;
+          mentions.push({ pos: um.index, end: um.index + um[0].length, place: { name: label, shortName: label, iana: null, offsetMin: off }, key: label.toLowerCase(), isHere: false });
         }
+        work = work.replace(utcRe, m => ' '.repeat(m.length));
 
-        if (!zoneExplicit) {
-          for (const key of Object.keys(IANA_ALIASES).sort((a, b) => b.length - a.length)) {
-            const re = new RegExp(`\\b${key.replace(/ /g, '\\s+')}\\b`, 'i');
-            if (re.test(s)) {
-              zone = { label: key.toUpperCase(), iana: IANA_ALIASES[key], offsetMin: null };
-              zoneExplicit = true;
-              s = s.replace(re, ' ');
-              break;
-            }
-          }
-        }
+        // Extract time of day FIRST (saving its position) so "am"/"pm" or digits don't confuse place matching
+        let hour = null, minute = 0, timePos = -1, hasTime = false;
 
-        if (!zoneExplicit) {
-          for (const key of Object.keys(FIXED_ZONES)) {
-            const re = new RegExp(`\\b${key}\\b`, 'i');
-            if (re.test(s)) {
-              zone = { label: key.toUpperCase(), iana: null, offsetMin: FIXED_ZONES[key] };
-              zoneExplicit = true;
-              s = s.replace(re, ' ');
-              break;
-            }
-          }
-        }
-
-        // 3. Extract time of day
-        let hour = null, minute = 0;
-
-        if (/\bnoon\b/.test(s)) {
-          hour = 12; minute = 0; s = s.replace(/\bnoon\b/, ' ');
-        } else if (/\bmidnight\b/.test(s)) {
-          hour = 0; minute = 0; s = s.replace(/\bmidnight\b/, ' ');
+        const noonM = work.match(/\bnoon\b/);
+        const midM = work.match(/\bmidnight\b/);
+        if (noonM) {
+          hour = 12; minute = 0; hasTime = true; timePos = noonM.index;
+          work = work.slice(0, noonM.index) + ' '.repeat(noonM[0].length) + work.slice(noonM.index + noonM[0].length);
+        } else if (midM) {
+          hour = 0; minute = 0; hasTime = true; timePos = midM.index;
+          work = work.slice(0, midM.index) + ' '.repeat(midM[0].length) + work.slice(midM.index + midM[0].length);
         } else {
-          let m = s.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/i);
-          if (m) {
-            hour = parseInt(m[1], 10);
-            minute = m[2] ? parseInt(m[2], 10) : 0;
-            const ap = m[3].toLowerCase();
-            if (hour < 1 || hour > 12 || minute > 59) return null;
-            if (ap === 'pm' && hour !== 12) hour += 12;
-            if (ap === 'am' && hour === 12) hour = 0;
-            s = s.replace(m[0], ' ');
-          } else {
-            m = s.match(/\b(\d{1,2}):(\d{2})\b/);
-            if (m) {
-              hour = parseInt(m[1], 10);
-              minute = parseInt(m[2], 10);
-              if (hour > 23 || minute > 59) return null;
-              s = s.replace(m[0], ' ');
-            } else {
-              m = s.match(/\b(\d{1,2})\b/);
-              if (m && zoneExplicit && !/\d{4}/.test(m[0])) {
-                hour = parseInt(m[1], 10);
-                if (hour > 23) return null;
-                s = s.replace(m[0], ' ');
+          let tm = work.match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/);
+          if (tm) {
+            const hVal = parseInt(tm[1], 10), mVal = tm[2] ? parseInt(tm[2], 10) : 0;
+            if (hVal >= 1 && hVal <= 12 && mVal <= 59) {
+              hour = hVal; minute = mVal; hasTime = true; timePos = tm.index;
+              if (tm[3] === 'pm' && hour !== 12) hour += 12;
+              if (tm[3] === 'am' && hour === 12) hour = 0;
+              work = work.slice(0, tm.index) + ' '.repeat(tm[0].length) + work.slice(tm.index + tm[0].length);
+            }
+          }
+          if (!hasTime) {
+            tm = work.match(/\b(\d{1,2}):(\d{2})\b/);
+            if (tm) {
+              const hVal = parseInt(tm[1], 10), mVal = parseInt(tm[2], 10);
+              if (hVal <= 23 && mVal <= 59) {
+                hour = hVal; minute = mVal; hasTime = true; timePos = tm.index;
+                work = work.slice(0, tm.index) + ' '.repeat(tm[0].length) + work.slice(tm.index + tm[0].length);
               }
             }
           }
         }
 
-        if (hour === null) return null;
+        // Mask out dates so words like "may" or "march" aren't confused with places
+        let dateInfo = { type: 'none' };
+        let workNoDates = work;
 
-        // 4. Extract date
-        const base = getNowPartsInZone(zone);
-        let y = base.year, mo = base.month, d = base.day;
-        let dateExplicit = false;
-
-        let dm = s.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+        let dm = workNoDates.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
         if (dm) {
-          y = +dm[1]; mo = +dm[2] - 1; d = +dm[3]; dateExplicit = true;
+          dateInfo = { type: 'abs', y: +dm[1], mo: +dm[2] - 1, d: +dm[3] };
+          workNoDates = workNoDates.replace(dm[0], ' '.repeat(dm[0].length));
         }
-
-        if (!dateExplicit) {
+        if (dateInfo.type === 'none') {
           const mNames = Object.keys(MONTHS).join('|');
-          dm = s.match(new RegExp(`\\b(${mNames})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(\\d{4}))?\\b`, 'i'));
+          dm = workNoDates.match(new RegExp(`\\b(${mNames})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+(\\d{4}))?\\b`));
           if (dm) {
-            mo = MONTHS[dm[1].toLowerCase()];
-            d = +dm[2];
-            if (dm[3]) y = +dm[3];
-            dateExplicit = true;
+            dateInfo = { type: 'md', mo: MONTHS[dm[1]], d: +dm[2], y: dm[3] ? +dm[3] : null };
+            workNoDates = workNoDates.replace(dm[0], ' '.repeat(dm[0].length));
           }
         }
-
-        if (!dateExplicit) {
+        if (dateInfo.type === 'none') {
           const mNames = Object.keys(MONTHS).join('|');
-          dm = s.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mNames})(?:\\s+(\\d{4}))?\\b`, 'i'));
+          dm = workNoDates.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mNames})(?:\\s+(\\d{4}))?\\b`));
           if (dm) {
-            d = +dm[1];
-            mo = MONTHS[dm[2].toLowerCase()];
-            if (dm[3]) y = +dm[3];
-            dateExplicit = true;
+            dateInfo = { type: 'md', d: +dm[1], mo: MONTHS[dm[2]], y: dm[3] ? +dm[3] : null };
+            workNoDates = workNoDates.replace(dm[0], ' '.repeat(dm[0].length));
           }
         }
-
-        if (!dateExplicit) {
-          if (/\b(tomorrow|tmr|tmrw)\b/.test(s)) {
-            d += 1; dateExplicit = true;
-          } else if (/\byesterday\b/.test(s)) {
-            d -= 1; dateExplicit = true;
-          } else if (/\btoday\b/.test(s)) {
-            dateExplicit = true;
-          }
-        }
-
-        if (!dateExplicit) {
-          const isNext = /\bnext\b/.test(s);
-          for (const wk of Object.keys(WEEKDAYS)) {
-            if (new RegExp(`\\b${wk}\\b`).test(s)) {
-              const targetWd = WEEKDAYS[wk];
-              let delta = (targetWd - base.weekday + 7) % 7;
-              if (delta === 0) {
-                const targetMin = hour * 60 + minute;
-                const nowMin = base.hour * 60 + base.minute;
-                if (isNext || targetMin <= nowMin) delta = 7;
+        if (dateInfo.type === 'none') {
+          if (/\b(tomorrow|tmr|tmrw)\b/.test(workNoDates)) {
+            dateInfo = { type: 'rel', delta: 1 };
+            workNoDates = workNoDates.replace(/\b(tomorrow|tmr|tmrw)\b/, m => ' '.repeat(m.length));
+          } else if (/\byesterday\b/.test(workNoDates)) {
+            dateInfo = { type: 'rel', delta: -1 };
+            workNoDates = workNoDates.replace(/\byesterday\b/, m => ' '.repeat(m.length));
+          } else if (/\btoday\b/.test(workNoDates)) {
+            dateInfo = { type: 'rel', delta: 0 };
+            workNoDates = workNoDates.replace(/\btoday\b/, m => ' '.repeat(m.length));
+          } else {
+            const isNext = /\bnext\b/.test(workNoDates);
+            for (const wk of Object.keys(WEEKDAYS)) {
+              const r = new RegExp(`\\b${wk}\\b`);
+              if (r.test(workNoDates)) {
+                dateInfo = { type: 'wd', wd: WEEKDAYS[wk], isNext };
+                workNoDates = workNoDates.replace(r, m => ' '.repeat(m.length));
+                break;
               }
-              d += delta;
-              dateExplicit = true;
-              break;
             }
           }
         }
 
-        const dt = zonedWallToUtc(y, mo, d, hour, minute, zone);
+        // Exact multi-word & single-word place matches
+        let scanStr = workNoDates;
+        for (const key of ALL_KEYS) {
+          if (key.length < 2) continue;
+          const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+          const re = new RegExp(`\\b${escaped}\\b`, 'g');
+          let pm;
+          while ((pm = re.exec(scanStr)) !== null) {
+            const entry = PLACE_INDEX.get(key);
+            mentions.push({ pos: pm.index, end: pm.index + pm[0].length, place: { ...entry }, key, isHere: false });
+            scanStr = scanStr.slice(0, pm.index) + ' '.repeat(pm[0].length) + scanStr.slice(pm.index + pm[0].length);
+          }
+        }
+
+        // Fuzzy typo matching on remaining unknown words (e.g. "buchrest" -> Bucharest)
+        let fuzzyHint = '';
+        const remRe = /\b([a-z]{4,})\b/g;
+        let rm;
+        while ((rm = remRe.exec(scanStr)) !== null) {
+          const hit = fuzzyFindWord(rm[1]);
+          if (hit) {
+            mentions.push({ pos: rm.index, end: rm.index + rm[0].length, place: { ...hit.entry }, key: hit.key, isHere: false, fuzzyFrom: rm[1] });
+            fuzzyHint = `Matched "${rm[1]}" → ${hit.entry.name}`;
+          }
+        }
+
+        // Sort mentions chronologically by position in sentence
+        mentions.sort((a, b) => a.pos - b.pos);
+
+        // If no time yet, allow bare hour (e.g. "14 CET" or "8 romania") if a place was matched
+        if (!hasTime && mentions.length > 0) {
+          const bare = workNoDates.match(/\b(\d{1,2})\b/);
+          if (bare && +bare[1] <= 23) {
+            hour = +bare[1]; minute = 0; hasTime = true; timePos = bare.index;
+          }
+        }
+
+        if (!hasTime && mentions.length === 0) return null;
+
+        // Decide FROM and TO places across all 5 modes!
+        let fromP = { ...LOCAL_PLACE }, toP = { ...LOCAL_PLACE };
+        let liveClock = false;
+        let ambObj = null;
+
+        const nonHere = mentions.filter(m => !m.isHere);
+        const hasHere = mentions.some(m => m.isHere);
+
+        if (!hasTime && nonHere.length >= 1) {
+          // Mode 4: Live Clock Lookup ("Romania", "Bucharest", "time in Tokyo")
+          liveClock = true;
+          if (nonHere.length >= 2) {
+            fromP = nonHere[0].place;
+            toP = nonHere[1].place;
+            if (AMBIGUITIES[nonHere[1].key]) ambObj = { role: 'to', key: nonHere[1].key, options: AMBIGUITIES[nonHere[1].key] };
+            else if (AMBIGUITIES[nonHere[0].key]) ambObj = { role: 'from', key: nonHere[0].key, options: AMBIGUITIES[nonHere[0].key] };
+          } else {
+            fromP = { ...LOCAL_PLACE };
+            toP = nonHere[0].place;
+            if (AMBIGUITIES[nonHere[0].key]) ambObj = { role: 'to', key: nonHere[0].key, options: AMBIGUITIES[nonHere[0].key] };
+          }
+          return { mode: 'live', date: new Date(), from: fromP, to: toP, isLive: true, ambiguity: ambObj, fuzzy: fuzzyHint };
+        }
+
+        if (hasHere && nonHere.length >= 1) {
+          // Mode 2: Reverse ("5pm here in Tokyo", "what time in Romania when 5pm here")
+          fromP = { ...LOCAL_PLACE };
+          toP = nonHere[0].place;
+          if (AMBIGUITIES[nonHere[0].key]) ambObj = { role: 'to', key: nonHere[0].key, options: AMBIGUITIES[nonHere[0].key] };
+        } else if (nonHere.length >= 2) {
+          // Mode 3: City-to-City ("3pm Toronto to Bucharest", "what time in Tokyo when 5pm London")
+          const m1 = nonHere[0], m2 = nonHere[1];
+          const between = norm.slice(m1.pos, m2.pos);
+          const hasExplicitArrow = /\bto\b|\bin\b|\bvs\b/.test(between);
+          const whenIdx = norm.indexOf('when');
+          // If sentence says "what time in Tokyo when 5pm London", London (m2) is the source!
+          if (whenIdx >= 0 && m1.pos < whenIdx && m2.pos > whenIdx) {
+            fromP = m2.place; toP = m1.place;
+            if (AMBIGUITIES[m2.key]) ambObj = { role: 'from', key: m2.key, options: AMBIGUITIES[m2.key] };
+            else if (AMBIGUITIES[m1.key]) ambObj = { role: 'to', key: m1.key, options: AMBIGUITIES[m1.key] };
+          } else if (!hasExplicitArrow && timePos >= 0 && Math.abs(timePos - m2.pos) < Math.abs(timePos - m1.pos)) {
+            fromP = m2.place; toP = m1.place;
+            if (AMBIGUITIES[m2.key]) ambObj = { role: 'from', key: m2.key, options: AMBIGUITIES[m2.key] };
+          } else {
+            fromP = m1.place; toP = m2.place;
+            if (AMBIGUITIES[m1.key]) ambObj = { role: 'from', key: m1.key, options: AMBIGUITIES[m1.key] };
+            else if (AMBIGUITIES[m2.key]) ambObj = { role: 'to', key: m2.key, options: AMBIGUITIES[m2.key] };
+          }
+        } else if (nonHere.length === 1) {
+          const m1 = nonHere[0];
+          // Check if user wrote "5pm to Romania" (Local -> Romania) vs "tomorrow 5am London" (London -> Local)
+          const beforePlace = ` ${norm} `.slice(0, m1.pos);
+          if (/\bto\s*$/.test(beforePlace)) {
+            fromP = { ...LOCAL_PLACE };
+            toP = m1.place;
+            if (AMBIGUITIES[m1.key]) ambObj = { role: 'to', key: m1.key, options: AMBIGUITIES[m1.key] };
+          } else {
+            fromP = m1.place;
+            toP = { ...LOCAL_PLACE };
+            if (AMBIGUITIES[m1.key]) ambObj = { role: 'from', key: m1.key, options: AMBIGUITIES[m1.key] };
+          }
+        } else {
+          // Only a time typed with no city -> assume Local
+          fromP = { ...LOCAL_PLACE };
+          toP = { ...LOCAL_PLACE };
+        }
+
+        // Compute exact Date in `fromP`
+        const base = getNowPartsInPlace(fromP);
+        let y = base.year, mo = base.month, d = base.day;
+        if (dateInfo.type === 'abs') { y = dateInfo.y; mo = dateInfo.mo; d = dateInfo.d; }
+        else if (dateInfo.type === 'md') { mo = dateInfo.mo; d = dateInfo.d; if (dateInfo.y) y = dateInfo.y; }
+        else if (dateInfo.type === 'rel') { d += dateInfo.delta; }
+        else if (dateInfo.type === 'wd') {
+          let delta = (dateInfo.wd - base.weekday + 7) % 7;
+          if (delta === 0 && (dateInfo.isNext || (hour * 60 + minute) <= (base.hour * 60 + base.minute))) delta = 7;
+          d += delta;
+        }
+
+        const dt = zonedWallToUtc(y, mo, d, hour, minute, fromP);
         if (isNaN(dt.getTime())) return null;
 
-        return {
-          date: dt,
-          zone,
-          note: zoneExplicit
-            ? `Parsed in ${zone.label} → converted to your local time`
-            : `No timezone typed — assumed your local time (${getShortTZ(dt, localTZ)})`
-        };
+        return { mode: 'convert', date: dt, from: fromP, to: toP, isLive: false, ambiguity: ambObj, fuzzy: fuzzyHint };
       }
 
-      function getShortTZ(date, iana) {
-        try {
-          const parts = new Intl.DateTimeFormat('en-US', { timeZone: iana, timeZoneName: 'short' }).formatToParts(date);
-          return parts.find(p => p.type === 'timeZoneName')?.value || iana;
-        } catch { return iana; }
-      }
-
-      function formatTime(date, iana) {
-        return new Intl.DateTimeFormat('en-US', {
-          timeZone: iana,
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: !use24h
-        }).format(date);
-      }
-
-      function formatDate(date, iana) {
-        return new Intl.DateTimeFormat('en-US', {
-          timeZone: iana,
-          weekday: 'short',
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric'
-        }).format(date);
-      }
-
-      function formatSourceEcho(date, zone) {
-        if (zone.rawText) return zone.rawText;
-        if (zone.offsetMin !== null && zone.offsetMin !== undefined) {
-          const shifted = new Date(date.getTime() + zone.offsetMin * 60000);
-          const h = shifted.getUTCHours(), m = String(shifted.getUTCMinutes()).padStart(2, '0');
-          if (use24h) return `${String(h).padStart(2, '0')}:${m} ${zone.label}`;
-          const ap = h >= 12 ? 'PM' : 'AM';
-          return `${h % 12 || 12}:${m} ${ap} ${zone.label}`;
+      // 3. RENDERING UI
+      function renderClarifyBar() {
+        const bar = $('clarifyBar');
+        if (!activeAmbiguity && !fuzzyNote) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
         }
-        return `${formatTime(date, zone.iana || localTZ)} ${zone.label}`;
-      }
+        bar.classList.add('visible');
+        let html = '';
+        if (fuzzyNote) html += `<span>${esc(fuzzyNote)}</span>`;
+        if (activeAmbiguity) {
+          const curPlace = activeAmbiguity.role === 'from' ? fromPlace : toPlace;
+          const alts = activeAmbiguity.options.filter(o => o.iana !== curPlace.iana || o.offsetMin !== curPlace.offsetMin);
+          if (alts.length) {
+            html += `<span>Showing <strong>${esc(curPlace.name)}</strong> · Switch to:</span>`;
+            alts.forEach((opt, i) => {
+              html += `<button type="button" class="alt-pill" data-alt-idx="${i}">${esc(opt.label)}</button>`;
+            });
+          }
+        }
+        if (!html) { bar.classList.remove('visible'); return; }
+        bar.innerHTML = html;
 
-      function getHourInZone(date, iana) {
-        const h = parseInt(new Intl.DateTimeFormat('en-US', {
-          timeZone: iana, hour: '2-digit', hourCycle: 'h23'
-        }).format(date), 10);
-        return h % 24;
-      }
-
-      function getDayKey(date, iana) {
-        return new Intl.DateTimeFormat('en-CA', {
-          timeZone: iana, year: 'numeric', month: '2-digit', day: '2-digit'
-        }).format(date);
-      }
-
-      function getDayDiffLabel(date, iana) {
-        const localKey = getDayKey(date, localTZ);
-        const targetKey = getDayKey(date, iana);
-        if (localKey === targetKey) return '';
-        const diff = Math.round((new Date(targetKey + 'T00:00:00Z') - new Date(localKey + 'T00:00:00Z')) / 86400000);
-        if (diff > 0) return `+${diff}d`;
-        if (diff < 0) return `${diff}d`;
-        return '';
-      }
-
-      function statusForHour(h) {
-        if (h >= 9 && h < 18) return { text: 'Work hours', cls: 'status-work' };
-        if ((h >= 7 && h < 9) || (h >= 18 && h < 22)) return { text: 'Awake / Eve', cls: 'status-eve' };
-        return { text: 'Sleep hours', cls: 'status-sleep' };
+        if (activeAmbiguity) {
+          const curPlace = activeAmbiguity.role === 'from' ? fromPlace : toPlace;
+          const alts = activeAmbiguity.options.filter(o => o.iana !== curPlace.iana || o.offsetMin !== curPlace.offsetMin);
+          bar.querySelectorAll('.alt-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const chosen = alts[+btn.dataset.altIdx];
+              if (!chosen) return;
+              const replacement = { name: chosen.name, shortName: chosen.name, iana: chosen.iana ?? null, offsetMin: chosen.offsetMin ?? null };
+              if (activeAmbiguity.role === 'from') {
+                // Keep wall-clock time the user typed if switching source zone!
+                if (!isLiveMode) {
+                  const oldOff = getPlaceOffsetMin(currentTarget, fromPlace);
+                  const newOff = getPlaceOffsetMin(currentTarget, replacement);
+                  currentTarget = new Date(currentTarget.getTime() + (oldOff - newOff) * 60000);
+                }
+                fromPlace = replacement;
+              } else {
+                toPlace = replacement;
+              }
+              renderAll(true);
+            });
+          });
+        }
       }
 
       function updateCountdown() {
+        if (isLiveMode) {
+          currentTarget = new Date();
+          $('fromTime').textContent = formatTimeInPlace(currentTarget, fromPlace, true);
+          $('toTime').textContent = formatTimeInPlace(currentTarget, toPlace, true);
+          $('countdownVal').textContent = 'Ticking live right now';
+          return;
+        }
         const diffSec = Math.round((currentTarget.getTime() - Date.now()) / 1000);
         const abs = Math.abs(diffSec);
         const d = Math.floor(abs / 86400);
@@ -1350,42 +2308,117 @@
         const mins = currentTarget.getHours() * 60 + currentTarget.getMinutes();
         const snapped = Math.min(1425, Math.round(mins / 15) * 15);
         $('timeSlider').value = snapped;
-        $('sliderLabel').textContent = `${formatTime(currentTarget, localTZ)} local`;
+        $('sliderLabel').textContent = `${formatTimeInPlace(currentTarget, LOCAL_PLACE)} your time`;
+      }
+
+      // Compute Best Overlap Window across all pinned cities
+      function renderOverlap() {
+        const zones = [localTZ, ...savedCities.map(c => c.iana)];
+        const baseMidnight = new Date(currentTarget.getTime());
+        baseMidnight.setHours(0, 0, 0, 0);
+
+        const workHours = [];
+        const awakeHours = [];
+        for (let h = 0; h < 24; h++) {
+          const probe = new Date(baseMidnight.getTime() + h * 3600000);
+          let allWork = true, allAwake = true;
+          for (const z of zones) {
+            const zh = getHourInIana(probe, z);
+            if (zh < 9 || zh >= 18) allWork = false;
+            if (zh < 7 || zh >= 22) allAwake = false;
+          }
+          if (allWork) workHours.push(h);
+          if (allAwake) awakeHours.push(h);
+        }
+
+        function formatHr(h) {
+          const d = new Date(baseMidnight.getTime() + (h % 24) * 3600000);
+          return formatTimeInPlace(d, LOCAL_PLACE);
+        }
+
+        function bestContiguous(arr) {
+          if (!arr.length) return null;
+          let best = [arr[0]], cur = [arr[0]];
+          for (let i = 1; i < arr.length; i++) {
+            if (arr[i] === arr[i - 1] + 1) cur.push(arr[i]);
+            else cur = [arr[i]];
+            if (cur.length > best.length) best = [...cur];
+          }
+          return { start: best[0], end: (best[best.length - 1] + 1) % 24, mid: best[Math.floor(best.length / 2)] };
+        }
+
+        const bar = $('overlapBar');
+        const txt = $('overlapText');
+        const btn = $('jumpOverlapBtn');
+        const workWin = bestContiguous(workHours);
+        const awakeWin = bestContiguous(awakeHours);
+
+        if (workWin) {
+          bar.classList.remove('warn');
+          bestOverlapHour = workWin.mid;
+          txt.innerHTML = `Best work-hours overlap: <strong>${formatHr(workWin.start)} – ${formatHr(workWin.end)}</strong> your time`;
+          btn.style.display = 'inline-block';
+        } else if (awakeWin) {
+          bar.classList.add('warn');
+          bestOverlapHour = awakeWin.mid;
+          txt.innerHTML = `No shared 9–5 window · Best awake overlap: <strong>${formatHr(awakeWin.start)} – ${formatHr(awakeWin.end)}</strong> your time`;
+          btn.style.display = 'inline-block';
+        } else {
+          bar.classList.add('warn');
+          txt.innerHTML = `Zones are opposite — drag the slider to pick the least painful slot.`;
+          btn.style.display = 'none';
+        }
       }
 
       function renderCities() {
         const list = $('cityList');
         list.innerHTML = '';
 
-        const all = [{ name: 'Your Local Time', iana: localTZ, isLocal: true }];
-        for (const iana of savedCities) {
-          const found = WORLD_CITIES.find(c => c.iana === iana);
-          all.push({ name: found ? found.name : iana.split('/').pop().replace(/_/g, ' '), iana, isLocal: false });
-        }
+        const baseMidnight = new Date(currentTarget.getTime());
+        baseMidnight.setHours(0, 0, 0, 0);
+        const markerPct = ((currentTarget.getHours() * 60 + currentTarget.getMinutes()) / 1440) * 100;
+
+        const all = [{ name: `Your Local Time (${localCityName})`, iana: localTZ, isLocal: true }, ...savedCities.map(c => ({ ...c, isLocal: false }))];
 
         for (const item of all) {
-          const hr = getHourInZone(currentTarget, item.iana);
+          const placeObj = { name: item.name, iana: item.iana, offsetMin: null };
+          const hr = getHourInIana(currentTarget, item.iana);
           const st = statusForHour(hr);
-          const diff = item.isLocal ? '' : getDayDiffLabel(currentTarget, item.iana);
-          const shortTz = getShortTZ(currentTarget, item.iana);
+          const dayDiff = item.isLocal ? 0 : getDayDiffBetween(currentTarget, LOCAL_PLACE, placeObj);
+          const diffLbl = dayDiff > 0 ? `+${dayDiff}d` : dayDiff < 0 ? `${dayDiff}d` : '';
+          const shortTz = getShortTZ(currentTarget, placeObj);
+
+          // Build 24-segment visual day/night bar aligned to user's local 0..23h
+          let segsHtml = '';
+          for (let h = 0; h < 24; h++) {
+            const probe = new Date(baseMidnight.getTime() + h * 3600000);
+            const ch = getHourInIana(probe, item.iana);
+            segsHtml += `<div class="daybar-seg ${statusForHour(ch).seg}" title="${ch}:00 in ${esc(item.name)}"></div>`;
+          }
 
           const row = document.createElement('div');
           row.className = 'city-row' + (item.isLocal ? ' is-local' : '');
           row.innerHTML = `
-            <div>
-              <div class="city-name">
-                ${item.name}
-                ${diff ? `<span class="day-diff">${diff}</span>` : ''}
+            <div class="city-row-top">
+              <div>
+                <div class="city-name">
+                  ${esc(item.name)}
+                  ${diffLbl ? `<span class="day-diff">${diffLbl}</span>` : ''}
+                </div>
+                <div class="city-meta">${esc(item.iana.replace(/_/g, ' '))} · ${esc(shortTz)}</div>
               </div>
-              <div class="city-meta">${item.iana.replace(/_/g, ' ')} · ${shortTz}</div>
+              <div class="city-time-wrap">
+                <div class="city-time">${formatTimeInPlace(currentTarget, placeObj)}</div>
+                <div class="city-date">${formatDateInPlace(currentTarget, placeObj)}</div>
+              </div>
+              <div class="city-right">
+                <span class="status-pill-row ${st.cls}">${st.text}</span>
+                ${item.isLocal ? '' : `<button class="rm-btn" type="button" title="Remove city" data-rm="${esc(item.iana)}">&times;</button>`}
+              </div>
             </div>
-            <div class="city-time-wrap">
-              <div class="city-time">${formatTime(currentTarget, item.iana)}</div>
-              <div class="city-date">${formatDate(currentTarget, item.iana)}</div>
-            </div>
-            <div class="city-right">
-              <span class="status-pill-row ${st.cls}">${st.text}</span>
-              ${item.isLocal ? '' : `<button class="rm-btn" type="button" title="Remove city" data-rm="${item.iana}">&times;</button>`}
+            <div class="daybar-wrap">
+              ${segsHtml}
+              <div class="daybar-marker" style="left:${markerPct.toFixed(2)}%;"></div>
             </div>
           `;
           list.appendChild(row);
@@ -1393,40 +2426,141 @@
 
         list.querySelectorAll('[data-rm]').forEach(btn => {
           btn.addEventListener('click', () => {
-            savedCities = savedCities.filter(z => z !== btn.dataset.rm);
-            localStorage.setItem('mb_when_cities', JSON.stringify(savedCities));
+            savedCities = savedCities.filter(c => c.iana !== btn.dataset.rm);
+            saveCities();
             renderCities();
-            populateCityPicker();
+            renderOverlap();
           });
         });
-      }
 
-      function populateCityPicker() {
-        const picker = $('cityPicker');
-        picker.innerHTML = '<option value="">+ Add a city...</option>';
-        for (const c of WORLD_CITIES) {
-          if (c.iana === localTZ || savedCities.includes(c.iana)) continue;
-          const opt = document.createElement('option');
-          opt.value = c.iana;
-          opt.textContent = c.name;
-          picker.appendChild(opt);
-        }
+        renderOverlap();
       }
 
       function renderAll(updateSlider = true) {
-        const shortLocal = getShortTZ(currentTarget, localTZ);
-        $('localZonePill').textContent = `${shortLocal} · ${localTZ.split('/').pop().replace(/_/g, ' ')}`;
-        $('bigTime').textContent = formatTime(currentTarget, localTZ);
-        $('bigDate').textContent = formatDate(currentTarget, localTZ);
-        $('sourceEcho').textContent = sourceZoneInfo.label !== 'Local'
-          ? `Source: ${formatSourceEcho(currentTarget, sourceZoneInfo)}`
-          : '';
+        $('fromKicker').textContent = fromPlace.isLocal ? 'Your Time' : 'From';
+        $('toKicker').textContent = toPlace.isLocal ? 'Your Local Time' : 'Converted Time';
+        $('liveBadge').classList.toggle('visible', isLiveMode);
+
+        $('fromName').textContent = fromPlace.name;
+        $('fromTz').textContent = getShortTZ(currentTarget, fromPlace);
+        $('fromTime').textContent = formatTimeInPlace(currentTarget, fromPlace, isLiveMode);
+        $('fromDate').textContent = formatDateInPlace(currentTarget, fromPlace);
+
+        $('toName').textContent = toPlace.name;
+        $('toTz').textContent = getShortTZ(currentTarget, toPlace);
+        $('toTime').textContent = formatTimeInPlace(currentTarget, toPlace, isLiveMode);
+        $('toDate').textContent = formatDateInPlace(currentTarget, toPlace);
+
+        $('diffBadge').textContent = formatOffsetDiff(currentTarget, fromPlace, toPlace);
+
+        // Day-flip warning pill (Tomorrow / Yesterday)
+        const flip = getDayDiffBetween(currentTarget, fromPlace, toPlace);
+        const flipEl = $('dayFlipPill');
+        if (flip === 1) { flipEl.textContent = 'Next Day (+1d)'; flipEl.classList.add('visible'); }
+        else if (flip === -1) { flipEl.textContent = 'Previous Day (-1d)'; flipEl.classList.add('visible'); }
+        else if (flip !== 0) { flipEl.textContent = `${flip > 0 ? '+' : ''}${flip} days`; flipEl.classList.add('visible'); }
+        else { flipEl.classList.remove('visible'); }
+
+        // If user is in a 3rd timezone (neither From nor To), show quiet local reference
+        const thirdEl = $('thirdZoneNote');
+        if (!fromPlace.isLocal && !toPlace.isLocal && fromPlace.iana !== localTZ && toPlace.iana !== localTZ) {
+          thirdEl.innerHTML = `Your time (${esc(localCityName)}): <strong>${formatTimeInPlace(currentTarget, LOCAL_PLACE)}</strong>`;
+        } else {
+          thirdEl.innerHTML = '';
+        }
+
+        // Show "+ Pin to Planner" button if searched target/source has an IANA zone not yet pinned
+        const candidate = !toPlace.isLocal && toPlace.iana ? toPlace : (!fromPlace.isLocal && fromPlace.iana ? fromPlace : null);
+        const pinBtn = $('pinTargetBtn');
+        if (candidate && candidate.iana !== localTZ && !savedCities.some(c => c.iana === candidate.iana)) {
+          pinBtn.style.display = 'inline-block';
+          pinBtn.textContent = `+ Pin ${candidate.name.split('(')[0].trim()} to Planner`;
+          pinBtn.onclick = () => {
+            savedCities.push({ name: candidate.name, iana: candidate.iana });
+            saveCities();
+            renderAll(false);
+            showToast(`Pinned ${candidate.name} to planner`);
+          };
+        } else {
+          pinBtn.style.display = 'none';
+        }
+
+        renderClarifyBar();
         if (updateSlider) syncSliderFromTarget();
-        else $('sliderLabel').textContent = `${formatTime(currentTarget, localTZ)} local`;
+        else $('sliderLabel').textContent = `${formatTimeInPlace(currentTarget, LOCAL_PLACE)} your time`;
         updateCountdown();
         renderCities();
       }
 
+      // 4. SEARCHABLE MULTI-CITY AUTOCOMPLETE
+      function renderCitySuggestions(query) {
+        const dd = $('cityDropdown');
+        const q = query.trim().toLowerCase();
+        if (!q) { dd.classList.remove('open'); return; }
+
+        const matches = [];
+        const usedIana = new Set([localTZ, ...savedCities.map(c => c.iana)]);
+
+        for (const item of SEARCH_CATALOG) {
+          if (usedIana.has(item.iana)) continue;
+          const idx = item.searchStr.indexOf(q);
+          if (idx >= 0) {
+            matches.push({ ...item, score: idx === 0 ? 0 : idx });
+          }
+        }
+        // Fuzzy fallback if zero substring matches
+        if (!matches.length && q.length >= 4) {
+          const f = fuzzyFindWord(q);
+          if (f && f.entry.iana && !usedIana.has(f.entry.iana)) {
+            matches.push({ name: f.entry.name, iana: f.entry.iana, score: 5 });
+          }
+        }
+
+        matches.sort((a, b) => a.score - b.score || a.name.length - b.name.length);
+        const dedup = [];
+        const seen = new Set();
+        for (const m of matches) {
+          if (seen.has(m.iana)) continue;
+          seen.add(m.iana);
+          dedup.push(m);
+          if (dedup.length >= 8) break;
+        }
+
+        if (!dedup.length) {
+          dd.innerHTML = `<div style="padding:10px 12px;font-size:0.8rem;color:var(--muted);">No matching city or country found</div>`;
+          dd.classList.add('open');
+          return;
+        }
+
+        dd.innerHTML = dedup.map((m, i) => {
+          const t = formatTimeInPlace(currentTarget, { iana: m.iana, offsetMin: null });
+          return `
+            <button type="button" class="city-opt" data-idx="${i}">
+              <div>
+                <div class="city-opt-name">${esc(m.name)}</div>
+                <div class="city-opt-sub">${esc(m.iana.replace(/_/g, ' '))}</div>
+              </div>
+              <span class="city-opt-time">${t}</span>
+            </button>
+          `;
+        }).join('');
+        dd.classList.add('open');
+
+        dd.querySelectorAll('.city-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = dedup[+btn.dataset.idx];
+            if (!chosen) return;
+            savedCities.push({ name: chosen.name, iana: chosen.iana });
+            saveCities();
+            $('citySearch').value = '';
+            dd.classList.remove('open');
+            renderAll(false);
+            showToast(`Added ${chosen.name}`);
+          });
+        });
+      }
+
+      // 5. ACTIONS: Universal Link, Copy Text, Discord Tag, .ics Calendar
       function buildUniversalUrl() {
         const unix = Math.floor(currentTarget.getTime() / 1000);
         const url = new URL('https://madmanbuilds.com/when/');
@@ -1436,24 +2570,29 @@
         return url.toString();
       }
 
+      function buildHumanSummary() {
+        const fT = formatTimeInPlace(currentTarget, fromPlace);
+        const tT = formatTimeInPlace(currentTarget, toPlace);
+        const fTz = getShortTZ(currentTarget, fromPlace);
+        const tTz = getShortTZ(currentTarget, toPlace);
+        const flip = getDayDiffBetween(currentTarget, fromPlace, toPlace);
+        const flipTxt = flip === 1 ? ' (next day)' : flip === -1 ? ' (prev day)' : '';
+        const lbl = $('eventLabel').value.trim();
+        return `${lbl ? lbl + ': ' : ''}${fT} ${fTz} (${fromPlace.name}) = ${tT} ${tTz} (${toPlace.name}${flipTxt})`;
+      }
+
       function downloadIcs() {
         const label = $('eventLabel').value.trim() || 'Shared Event (Madman Builds)';
         const start = new Date(currentTarget.getTime());
         const end = new Date(currentTarget.getTime() + 3600000);
         const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
         const ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Madman Builds//What Time Is That//EN',
-          'BEGIN:VEVENT',
-          `UID:${Date.now()}@madmanbuilds.com`,
-          `DTSTAMP:${fmt(new Date())}`,
-          `DTSTART:${fmt(start)}`,
-          `DTEND:${fmt(end)}`,
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Madman Builds//What Time Is That//EN',
+          'BEGIN:VEVENT', `UID:${Date.now()}@madmanbuilds.com`,
+          `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
           `SUMMARY:${label.replace(/[\r\n,;]/g, ' ')}`,
           `DESCRIPTION:Created with ${buildUniversalUrl()}`,
-          'END:VEVENT',
-          'END:VCALENDAR'
+          'END:VEVENT', 'END:VCALENDAR'
         ].join('\r\n');
         const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
         const a = document.createElement('a');
@@ -1464,107 +2603,124 @@
         showToast('Calendar file (.ics) downloaded');
       }
 
-      // Events
-      $('timeInput').addEventListener('input', e => {
-        const val = e.target.value;
-        const status = $('parseStatus');
+      // 6. WIRE EVENTS
+      function handleInput(val) {
+        $('clearBtn').classList.toggle('visible', val.length > 0);
+        const hint = $('parseHint');
         if (!val.trim()) {
-          status.textContent = '';
-          status.className = 'parse-status';
+          hint.classList.remove('visible');
+          activeAmbiguity = null; fuzzyNote = '';
+          renderClarifyBar();
           return;
         }
-        const parsed = parseNaturalTime(val);
+        const parsed = parseOmnibox(val);
         if (parsed) {
           currentTarget = parsed.date;
-          sourceZoneInfo = parsed.zone;
-          status.textContent = parsed.note;
-          status.className = 'parse-status';
+          fromPlace = parsed.from;
+          toPlace = parsed.to;
+          isLiveMode = parsed.isLive;
+          activeAmbiguity = parsed.ambiguity;
+          fuzzyNote = parsed.fuzzy || '';
+          hint.classList.remove('visible');
           $('sharedBanner').classList.remove('visible');
           renderAll(true);
         } else {
-          status.textContent = 'Keep typing — e.g. "Thursday 3pm PST", "20:00 CET", or "in 4 hours"';
-          status.className = 'parse-status err';
+          hint.textContent = 'Keep typing — try a city ("Bucharest"), country ("Romania"), or phrase ("5pm here in Tokyo")';
+          hint.classList.add('visible');
         }
+      }
+
+      $('timeInput').addEventListener('input', e => handleInput(e.target.value));
+      $('clearBtn').addEventListener('click', () => {
+        $('timeInput').value = '';
+        $('timeInput').focus();
+        handleInput('');
       });
 
       document.querySelectorAll('.chip').forEach(btn => {
         btn.addEventListener('click', () => {
           $('timeInput').value = btn.dataset.q;
-          $('timeInput').dispatchEvent(new Event('input'));
+          handleInput(btn.dataset.q);
         });
       });
 
       $('nowBtn').addEventListener('click', () => {
+        isLiveMode = true;
         currentTarget = new Date();
-        sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
+        activeAmbiguity = null; fuzzyNote = '';
         $('timeInput').value = '';
-        $('parseStatus').textContent = 'Set to right now.';
-        $('parseStatus').className = 'parse-status';
+        $('clearBtn').classList.remove('visible');
+        $('parseHint').classList.remove('visible');
         $('sharedBanner').classList.remove('visible');
         renderAll(true);
       });
 
+      $('swapBtn').addEventListener('click', () => {
+        const tmp = fromPlace;
+        fromPlace = toPlace;
+        toPlace = tmp;
+        if (activeAmbiguity) activeAmbiguity.role = activeAmbiguity.role === 'from' ? 'to' : 'from';
+        renderAll(false);
+      });
+
       $('timeSlider').addEventListener('input', e => {
+        isLiveMode = false;
         const mins = parseInt(e.target.value, 10);
         const updated = new Date(currentTarget.getTime());
         updated.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
         currentTarget = updated;
-        sourceZoneInfo = { label: 'Local', iana: localTZ, offsetMin: null };
-        $('timeInput').value = '';
-        $('parseStatus').textContent = 'Adjusted with 24h scrub slider.';
-        $('parseStatus').className = 'parse-status';
         $('sharedBanner').classList.remove('visible');
         renderAll(false);
       });
 
-      $('cityPicker').addEventListener('change', e => {
-        if (!e.target.value) return;
-        savedCities.push(e.target.value);
-        localStorage.setItem('mb_when_cities', JSON.stringify(savedCities));
-        populateCityPicker();
-        renderCities();
+      $('jumpOverlapBtn').addEventListener('click', () => {
+        isLiveMode = false;
+        const updated = new Date(currentTarget.getTime());
+        updated.setHours(bestOverlapHour, 0, 0, 0);
+        currentTarget = updated;
+        renderAll(true);
+        showToast('Jumped to best overlap window');
+      });
+
+      $('citySearch').addEventListener('input', e => renderCitySuggestions(e.target.value));
+      $('citySearch').addEventListener('focus', e => { if (e.target.value.trim()) renderCitySuggestions(e.target.value); });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.city-search-wrap')) $('cityDropdown').classList.remove('open');
       });
 
       $('fmt12').addEventListener('click', () => {
-        use24h = false;
-        localStorage.setItem('mb_when_24h', '0');
-        $('fmt12').classList.add('active');
-        $('fmt24').classList.remove('active');
+        use24h = false; localStorage.setItem('mb_when_24h', '0');
+        $('fmt12').classList.add('active'); $('fmt24').classList.remove('active');
         renderAll(false);
       });
-
       $('fmt24').addEventListener('click', () => {
-        use24h = true;
-        localStorage.setItem('mb_when_24h', '1');
-        $('fmt24').classList.add('active');
-        $('fmt12').classList.remove('active');
+        use24h = true; localStorage.setItem('mb_when_24h', '1');
+        $('fmt24').classList.add('active'); $('fmt12').classList.remove('active');
         renderAll(false);
       });
 
       $('copyLinkBtn').addEventListener('click', async () => {
         const url = buildUniversalUrl();
-        try {
-          await navigator.clipboard.writeText(url);
-          showToast('Universal link copied — auto-converts for everyone!');
-        } catch {
-          prompt('Copy your Universal Link:', url);
-        }
+        try { await navigator.clipboard.writeText(url); showToast('Universal link copied — auto-converts for everyone!'); }
+        catch { prompt('Copy your Universal Link:', url); }
+      });
+
+      $('copyTextBtn').addEventListener('click', async () => {
+        const summary = buildHumanSummary();
+        try { await navigator.clipboard.writeText(summary); showToast('Copied summary text!'); }
+        catch { prompt('Copy summary:', summary); }
       });
 
       $('copyDiscordBtn').addEventListener('click', async () => {
-        const unix = Math.floor(currentTarget.getTime() / 1000);
-        const tag = `<t:${unix}:F>`;
-        try {
-          await navigator.clipboard.writeText(tag);
-          showToast(`Copied ${tag} for Discord`);
-        } catch {
-          prompt('Copy Discord tag:', tag);
-        }
+        const tag = `<t:${Math.floor(currentTarget.getTime() / 1000)}:F>`;
+        try { await navigator.clipboard.writeText(tag); showToast(`Copied ${tag} for Discord`); }
+        catch { prompt('Copy Discord tag:', tag); }
       });
 
       $('downloadIcsBtn').addEventListener('click', downloadIcs);
       $('bannerCalBtn').addEventListener('click', downloadIcs);
 
+      // Initialize
       if (use24h) {
         $('fmt24').classList.add('active');
         $('fmt12').classList.remove('active');
@@ -1578,26 +2734,22 @@
         const d = new Date(ms);
         if (!isNaN(d.getTime())) {
           currentTarget = d;
-          sourceZoneInfo = { label: 'UTC', iana: 'UTC', offsetMin: 0 };
+          fromPlace = { name: 'UTC (Shared Link)', shortName: 'UTC', iana: 'UTC', offsetMin: 0 };
+          toPlace = { ...LOCAL_PLACE };
+          isLiveMode = false;
           $('sharedBanner').classList.add('visible');
           if (labelParam) {
             $('sharedTitle').textContent = labelParam;
             $('eventLabel').value = labelParam;
             document.title = `${labelParam} — What Time Is That? | Madman Builds`;
           }
+          renderAll(true);
         }
       } else {
-        $('timeInput').value = 'Thursday 3pm PST';
-        const initial = parseNaturalTime('Thursday 3pm PST');
-        if (initial) {
-          currentTarget = initial.date;
-          sourceZoneInfo = initial.zone;
-          $('parseStatus').textContent = initial.note;
-        }
+        $('timeInput').value = 'tomorrow 5am London';
+        handleInput('tomorrow 5am London');
       }
 
-      populateCityPicker();
-      renderAll(true);
       setInterval(updateCountdown, 1000);
     })();
   </script>
