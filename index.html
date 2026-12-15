@@ -266,7 +266,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-bottom: 52px;
+      margin-bottom: 44px;
     }
 
     .card {
@@ -374,6 +374,54 @@
       background: rgba(19, 19, 27, 0.45);
     }
 
+    /* Games & Side Quests Strip */
+    .quests {
+      margin-bottom: 52px;
+    }
+
+    .quest-card {
+      min-height: 0;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .quest-body {
+      max-width: 620px;
+    }
+
+    .quest-card .card-top {
+      justify-content: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .quest-card p {
+      margin-bottom: 0;
+    }
+
+    .quest-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.4);
+      color: #ffb3bf;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .quest-card:hover .quest-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     /* Rules Strip */
     .rules {
       display: grid;
@@ -430,6 +478,12 @@
       .grid,
       .rules {
         grid-template-columns: 1fr;
+      }
+
+      .quest-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
       }
 
       header {
@@ -516,7 +570,7 @@
             </div>
             <h3>What Time Is That?</h3>
             <p>
-              Paste messy time text, scrub a 24h multi-city bar, or share one zero-database link that converts automatically to everyone's timezone.
+              Type any city, country, or messy time text, scrub a 24h multi-city overlap planner, or share one zero-database link that auto-converts for everyone.
             </p>
           </div>
           <div class="card-footer">Launch /when &rarr;</div>
@@ -550,6 +604,28 @@
             </p>
           </div>
           <div class="card-footer">Pitch it to @madmanbuilds &rarr;</div>
+        </a>
+      </section>
+
+      <!-- Games & Side Quests -->
+      <section class="quests" aria-label="Games and side quests">
+        <div class="section-label">
+          <h2>Games &amp; Side Quests</h2>
+          <span>1 live · Built for fun</span>
+        </div>
+
+        <a href="https://whodis.madmanbuilds.com" class="card featured interactive quest-card">
+          <div class="quest-body">
+            <div class="card-top">
+              <span class="tool-num">PARTY GAME</span>
+              <span class="badge badge-live">Live</span>
+            </div>
+            <h3>WHODIS — Anonymous Voice Bluff</h3>
+            <p>
+              Send a room link to friends or family, disguise your voice with pitch-shifted filters, and make everyone guess who's talking. No app download, plus a built-in 9:16 Reel exporter.
+            </p>
+          </div>
+          <span class="quest-cta">Play WHODIS &rarr;</span>
         </a>
       </section>
 
