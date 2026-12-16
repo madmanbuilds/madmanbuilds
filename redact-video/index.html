@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Safe Video Redactor — Free Auto Face Blur &amp; Custom Sticker Tracker | Madman Builds</title>
-  <meta name="description" content="Automatically track and blur, pixelate, black out, or put custom stickers over faces in any video—100% locally in your browser. Zero uploads, zero watermarks, zero signups." />
+  <meta name="description" content="Automatically track and blur, pixelate, black out, or put custom stickers over faces and moving objects in any video—100% locally in your browser. Zero uploads, zero watermarks, zero signups." />
   <link rel="canonical" href="https://madmanbuilds.com/redact-video/" />
 
   <!-- Open Graph & X Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Madman Builds" />
-  <meta property="og:title" content="Safe Video Redactor — Auto Face Blur &amp; Custom Stickers (100% Local)" />
-  <meta property="og:description" content="Automatically track and redact faces in videos with blur, pixelation, blackout, emojis, or custom PNG stickers. Zero uploads, zero watermarks." />
+  <meta property="og:title" content="Safe Video Redactor — Auto Face &amp; Object Blur (100% Local)" />
+  <meta property="og:description" content="Track and redact faces or moving objects in videos with blur, pixelation, blackout, emojis, or custom PNG stickers. Zero uploads, zero watermarks." />
   <meta property="og:url" content="https://madmanbuilds.com/redact-video/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@madmanbuilds" />
-  <meta name="twitter:title" content="Safe Video Redactor — Free Browser Face Tracker" />
-  <meta name="twitter:description" content="Blur, pixelate, black out, or sticker-track faces in videos locally in your browser. Zero uploads, zero watermarks, real MP4 export." />
+  <meta name="twitter:title" content="Safe Video Redactor — Free Browser Face &amp; Object Tracker" />
+  <meta name="twitter:description" content="Multi-scale face tracking + assisted object boxes with blur, blackout, or custom PNG stickers. 100% local in your browser." />
 
   <!-- Google Structured Data -->
   <script type="application/ld+json">
@@ -25,12 +25,12 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "Safe Video Redactor — Local Auto Face Blur & Sticker Tracker",
+        "name": "Safe Video Redactor — Local Auto Face & Object Tracker",
         "url": "https://madmanbuilds.com/redact-video/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript and modern browser (Chrome, Edge, Safari)",
-        "description": "Free browser-based video face redaction tool. Automatically detects and tracks faces to apply blur, pixelation, solid blackout, emojis, or custom PNG stickers with MP4 export and zero server uploads.",
+        "description": "Free browser-based video redaction tool with multi-scale face tracking, assisted object patch-tracking with keyframes, blur, pixelation, blackout, emojis, custom PNG stickers, and clean local MP4 export.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -45,31 +45,31 @@
             "name": "Does my video ever get uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Never. Both the AI face detection model and the MP4 video encoder run 100% locally inside your browser tab. Your footage never leaves your device."
+              "text": "Never. Both the local AI face detector and the MP4 encoder run 100% inside your browser tab. Your video never leaves your device."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I blur everyone else while keeping my own face visible?",
+            "name": "How do I redact only one person or keep my own face visible?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Switch Target Mode to 'Keep Selected', pause near the start of your clip, and click your own face. The tracker will leave your face clear and redact every other face automatically."
+              "text": "Run Auto-Scan Faces to list every detected person with a thumbnail crop. Click the Hidden/Visible toggle on any person's card—or click Hide All / Keep All—to choose exactly who stays visible."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use my own logo or transparent PNG sticker over faces?",
+            "name": "What if a small face, turned head, or license plate is missed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Pick 'Sticker' under Mask Style and upload any PNG, WebP, or JPG image. It automatically scales and follows each face across frames."
+              "text": "Click '+ Add Assisted Box', draw a box directly over the person or object on the video, and press 'Auto-Follow' to track it forward automatically. You can also drag any box at any timestamp to pin a correction keyframe."
             }
           },
           {
             "@type": "Question",
-            "name": "What video length works best?",
+            "name": "Can I keep the blur on when someone turns away from the camera?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because encoding happens locally in browser memory, short social clips under 60–90 seconds export fastest and most reliably on both laptops and phones."
+              "text": "Yes. Enable 'Keep blur when turned away' to smoothly bridge gaps when someone looks away and turns back, or turn it off to blur only while their face is visible."
             }
           }
         ]
@@ -212,11 +212,7 @@
       margin-bottom: 8px;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 680px;
-    }
+    .subtitle { color: var(--muted); font-size: 0.96rem; max-width: 700px; }
 
     .cross-link {
       display: inline-flex;
@@ -229,19 +225,20 @@
     }
     .cross-link:hover { text-decoration: underline; }
 
-    /* Cards & Dropzone */
+    /* Main Card & Dropzone */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       margin-bottom: 18px;
     }
 
     .dropzone {
+      display: block;
       border: 2px dashed var(--border);
       border-radius: 16px;
-      padding: 52px 24px;
+      padding: 50px 24px;
       text-align: center;
       cursor: pointer;
       background: #0e0e15;
@@ -253,48 +250,29 @@
     }
     .dropzone input { display: none; }
     .drop-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(255, 46, 76, 0.35);
-      display: grid;
-      place-items: center;
-      color: var(--accent-glow);
+      width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 14px;
+      background: var(--accent-soft); border: 1px solid rgba(255, 46, 76, 0.35);
+      display: grid; place-items: center; color: var(--accent-glow);
     }
-    .dropzone h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
+    .dropzone h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 6px; }
     .dropzone p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
-    .drop-meta {
-      display: inline-flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .drop-meta { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
     .drop-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #c8c8d8;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; color: #c8c8d8;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
     }
 
-    /* Workspace Layout */
+    /* Workspace */
     .workspace {
       display: none;
-      grid-template-columns: 1.2fr 0.85fr;
+      grid-template-columns: 1.18fr 0.88fr;
       gap: 18px;
       align-items: start;
     }
     .workspace.visible { display: grid; }
 
-    /* Stage */
+    /* Left Stage */
     .stage-card {
       background: #0e0e15;
       border: 1px solid var(--border);
@@ -302,7 +280,7 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .stage-top {
@@ -314,21 +292,36 @@
       font-size: 0.8rem;
     }
 
-    .face-count-pill {
+    .track-summary-pill {
       font-family: 'Space Grotesk', monospace;
       font-weight: 700;
-      font-size: 0.76rem;
-      padding: 3px 10px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text);
     }
-    .face-count-pill.active {
+    .track-summary-pill.active {
       background: var(--accent-soft);
       border-color: rgba(255, 46, 76, 0.45);
       color: #ffb3bf;
     }
+
+    .stage-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255, 46, 76, 0.13);
+      border: 1px solid rgba(255, 46, 76, 0.42);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.79rem;
+      color: #ffd0d8;
+    }
+    .stage-banner.visible { display: flex; }
 
     .canvas-wrap {
       position: relative;
@@ -349,54 +342,33 @@
       width: auto;
       height: auto;
       display: block;
+      touch-action: none;
       cursor: default;
     }
-    canvas#preview.selectable { cursor: pointer; }
+    canvas#preview.drawing { cursor: crosshair; }
 
-    .select-hint {
-      display: none;
-      font-size: 0.78rem;
-      color: #ffb3bf;
-      background: rgba(255, 46, 76, 0.12);
-      border: 1px solid rgba(255, 46, 76, 0.35);
-      border-radius: 10px;
-      padding: 8px 12px;
+    .canvas-help {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .select-hint.visible { display: flex; }
 
     /* Transport */
-    .transport {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .transport { display: flex; align-items: center; gap: 10px; }
 
     .play-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: 0.15s;
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.95rem; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .play-btn:hover { border-color: var(--accent); color: var(--accent-glow); }
 
-    .scrubber {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
+    .scrubber { flex: 1; accent-color: var(--accent); cursor: pointer; }
     .timecode {
       font-family: 'Space Grotesk', monospace;
       font-size: 0.78rem;
@@ -405,258 +377,255 @@
       text-align: right;
     }
 
-    /* Controls Sidebar */
-    .controls-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    /* Right Controls Column */
+    .controls-col { display: flex; flex-direction: column; gap: 13px; }
 
     .ctrl-box {
       background: #0e0e15;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .ctrl-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
     }
 
-    /* Phase Tabs (Face Tracking live + Object Tracking queued cleanly) */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #09090e;
+    /* Scan Bar */
+    .scan-progress {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      background: #0a0a0f;
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 4px;
+      border-radius: 10px;
+      padding: 10px;
     }
-    .mode-tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
+    .scan-progress.visible { display: flex; }
+    .scan-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: #d8d8e6; }
+    .progress-track { height: 7px; border-radius: 999px; background: #1c1c29; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-glow)); transition: width 0.08s linear; }
+
+    /* Track List Cards */
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .track-empty {
       font-size: 0.8rem;
-      font-weight: 600;
-      padding: 7px 8px;
+      color: var(--muted);
+      text-align: center;
+      padding: 14px 10px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .track-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s;
+    }
+    .track-item.selected { border-color: var(--accent); background: #181421; }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .track-thumb {
+      width: 38px;
+      height: 38px;
       border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #09090e;
+      flex-shrink: 0;
       cursor: pointer;
     }
-    .mode-tab.active { background: var(--accent); color: #fff; }
-    .mode-tab.soon { opacity: 0.55; cursor: not-allowed; }
 
-    /* Segmented Pills */
-    .seg-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .track-info { flex: 1; min-width: 0; cursor: pointer; }
+    .track-name {
+      font-weight: 700;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .track-kind {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+    }
+    .track-meta { font-size: 0.72rem; color: var(--muted); }
+
+    .toggle-hide-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .toggle-hide-btn.is-hidden {
+      background: rgba(255, 46, 76, 0.18);
+      border-color: rgba(255, 46, 76, 0.5);
+      color: #ff99a8;
+    }
+    .toggle-hide-btn.is-visible {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    .track-actions {
+      display: flex;
+      align-items: center;
       gap: 5px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .seg-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+
+    .mini-btn {
+      background: #0b0b10;
+      border: 1px solid var(--border);
+      color: #d2d2e0;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
     }
-    .seg-5 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+    .mini-btn:hover { border-color: var(--accent); color: #fff; }
+    .mini-btn.accent {
+      background: var(--accent-soft);
+      border-color: rgba(255, 46, 76, 0.45);
+      color: #ffb3bf;
     }
+    .mini-btn.danger:hover { border-color: var(--accent); color: var(--accent-glow); }
+
+    /* Segmented Controls */
+    .seg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     .pill-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 8px 6px;
+      padding: 7px 6px;
       border-radius: 9px;
       cursor: pointer;
       transition: 0.15s;
       text-align: center;
     }
     .pill-btn:hover { color: var(--text); border-color: var(--border-hover); }
-    .pill-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .pill-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
 
-    /* Emoji & Sticker Picker */
-    .emoji-row {
-      display: none;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+    .emoji-row { display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .emoji-row.visible { display: grid; }
     .emoji-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px;
-      font-size: 1.35rem;
-      cursor: pointer;
-      transition: 0.12s;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px; font-size: 1.3rem; cursor: pointer;
     }
-    .emoji-btn:hover { border-color: var(--border-hover); }
     .emoji-btn.active { border-color: var(--accent); background: var(--accent-soft); }
 
-    .sticker-box {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .sticker-box { display: none; flex-direction: column; gap: 8px; }
     .sticker-box.visible { display: flex; }
-
     .sticker-upload {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: 1.5px dashed var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1.5px dashed var(--border); border-radius: 10px; padding: 9px;
+      cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--muted); background: var(--surface);
     }
     .sticker-upload:hover { border-color: var(--accent); color: var(--text); }
     .sticker-upload input { display: none; }
-    .sticker-thumb {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
-      border-radius: 6px;
-      display: none;
-    }
+    .sticker-thumb { width: 28px; height: 28px; object-fit: contain; border-radius: 5px; display: none; }
     .sticker-thumb.show { display: block; }
 
-    /* Sliders */
-    .slider-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .slider-row { display: flex; flex-direction: column; gap: 3px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
     .slider-label strong { color: var(--text); font-family: 'Space Grotesk', monospace; }
     .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     .check-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: #d2d2e0;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; color: #d2d2e0; cursor: pointer; gap: 8px;
     }
-    .check-row input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .check-row input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
 
-    /* Buttons */
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, var(--accent), #d91c38);
       color: #fff;
       border: 0;
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 11px;
+      padding: 12px 15px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.15s;
     }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(255, 46, 76, 0.65); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 11px;
+      padding: 7px 11px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
     .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-hover); }
-
-    /* Export Progress */
-    .export-status {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: #0b0b10;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 12px;
-    }
-    .export-status.visible { display: flex; }
-    .export-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: #d2d2e0;
-    }
-    .progress-track {
-      height: 7px;
-      border-radius: 999px;
-      background: #1c1c29;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-glow));
-      transition: width 0.08s linear;
-    }
+    .btn-secondary.active-tool { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* FAQ */
     .faq { margin: 28px 0 42px; }
-    .faq h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.18rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
+    .faq h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.18rem; letter-spacing: -0.02em; margin-bottom: 14px; }
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
     .faq details {
-      background: rgba(19, 19, 27, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
+      background: rgba(19, 19, 27, 0.78); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 18px;
     }
     .faq details[open] { border-color: var(--border-hover); }
     .faq summary {
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      font-weight: 600; font-size: 0.92rem; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .faq summary::-webkit-details-marker { display: none; }
     .faq summary::after { content: "+"; color: var(--accent); font-size: 1.15rem; font-weight: 700; }
@@ -678,28 +647,16 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a:hover { color: var(--accent); }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--surface-hover);
-      border: 1px solid rgba(255, 46, 76, 0.55);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 99;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--surface-hover); border: 1px solid rgba(255, 46, 76, 0.55);
+      color: var(--text); padding: 10px 18px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 99;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       header { padding: 20px 0; }
       .workspace.visible { grid-template-columns: 1fr; }
       canvas#preview { max-height: 440px; }
@@ -730,11 +687,11 @@
     <main>
       <section class="hero">
         <div class="hero-top">
-          <div class="status-pill"><span class="pulse-dot"></span> Tool #03 · Auto Face Tracking · Zero Uploads</div>
+          <div class="status-pill"><span class="pulse-dot"></span> Tool #03 · Multi-Scale Face &amp; Assisted Object Redactor</div>
           <div id="aiPill" class="ai-pill">Loading local face AI...</div>
         </div>
         <h1>Safe Video Redactor</h1>
-        <p class="subtitle">Automatically track and blur, pixelate, black out, or cover faces with custom PNG stickers—100% inside your browser. Zero watermarks, zero uploads, clean MP4 export.</p>
+        <p class="subtitle">Auto-scan faces across close, distant, and side angles—or draw an assisted tracking box on any person, kid, license plate, or screen text. 100% browser-local, zero watermarks, clean MP4 export.</p>
         <a href="/redact/" class="cross-link">Need to redact a static screenshot instead? Launch /redact &rarr;</a>
       </section>
 
@@ -749,12 +706,12 @@
             </svg>
           </div>
           <h2>Drop a video clip or click to browse</h2>
-          <p>MP4, MOV, or WebM · Processed completely offline in your browser</p>
+          <p>MP4, MOV, or WebM · Processed 100% offline in your browser</p>
           <div class="drop-meta">
-            <span class="drop-tag">Auto Face Tracking</span>
+            <span class="drop-tag">Multi-Scale Face Scan</span>
+            <span class="drop-tag">Assisted Auto-Follow Boxes</span>
             <span class="drop-tag">Custom PNG Stickers</span>
-            <span class="drop-tag">Best under 90s</span>
-            <span class="drop-tag">Zero Watermark</span>
+            <span class="drop-tag">Clean MP4 Export</span>
           </div>
         </label>
 
@@ -763,51 +720,82 @@
           <!-- Left: Video Canvas Stage -->
           <div class="stage-card">
             <div class="stage-top">
-              <span id="faceCountPill" class="face-count-pill">0 faces detected</span>
+              <span id="trackSummaryPill" class="track-summary-pill">Ready to scan</span>
               <div style="display:flex;gap:8px;align-items:center;">
-                <span id="clipMeta" style="color:var(--muted);font-size:0.76rem;">--</span>
-                <button id="changeVideoBtn" class="btn-secondary" type="button">Change Video</button>
+                <span id="clipMeta" style="color:var(--muted);font-size:0.75rem;">--</span>
+                <button id="changeVideoBtn" class="btn-secondary" type="button" style="padding:5px 10px;">Change Video</button>
               </div>
+            </div>
+
+            <div id="drawBanner" class="stage-banner">
+              <span><strong>Draw Mode:</strong> Click and drag a box over any face, kid, or object on the video.</span>
+              <button id="cancelDrawBtn" class="mini-btn" type="button">Cancel</button>
             </div>
 
             <div class="canvas-wrap">
               <canvas id="preview"></canvas>
             </div>
 
-            <div id="selectHint" class="select-hint">
-              <span id="selectHintText">Click any face box on the video to target it.</span>
-              <button id="clearTargetsBtn" class="btn-secondary" type="button">Clear Selected</button>
+            <div class="canvas-help">
+              <span>Tip: Click any mask on the video to select, drag, or resize it at this timestamp.</span>
+              <label class="check-row" style="font-size:0.74rem;gap:6px;">
+                <span>Show guides</span>
+                <input id="guidesToggle" type="checkbox" checked />
+              </label>
             </div>
 
             <div class="transport">
               <button id="playBtn" class="play-btn" type="button" aria-label="Play or pause">&#9654;</button>
-              <input id="scrubber" class="scrubber" type="range" min="0" max="10" step="0.03" value="0" />
+              <input id="scrubber" class="scrubber" type="range" min="0" max="10" step="0.02" value="0" />
               <span id="timecode" class="timecode">0:00 / 0:00</span>
             </div>
           </div>
 
           <!-- Right: Controls -->
           <div class="controls-col">
-            <!-- Mode Tabs -->
-            <div class="mode-tabs" role="tablist">
-              <button class="mode-tab active" type="button">Auto Face Track</button>
-              <button class="mode-tab soon" type="button" title="Coming in Phase 2">Object Box (Next)</button>
-            </div>
 
-            <!-- Target Mode -->
+            <!-- 1. Detect & Tracks -->
             <div class="ctrl-box">
-              <div class="ctrl-head"><span>1. Who to Redact</span></div>
-              <div class="seg-3">
-                <button class="pill-btn active" type="button" data-target="all">All Faces</button>
-                <button class="pill-btn" type="button" data-target="only">Only Clicked</button>
-                <button class="pill-btn" type="button" data-target="except">Keep Clicked</button>
+              <div class="ctrl-head">
+                <span>1. Faces &amp; Assisted Boxes</span>
+                <div style="display:flex;gap:5px;">
+                  <button id="hideAllBtn" class="mini-btn" type="button">Hide All</button>
+                  <button id="showAllBtn" class="mini-btn" type="button">Keep All</button>
+                </div>
+              </div>
+
+              <div class="seg-2">
+                <button id="scanBtn" class="btn-primary" type="button" style="padding:9px 10px;font-size:0.82rem;">Auto-Scan Faces</button>
+                <button id="addBoxBtn" class="btn-secondary" type="button">+ Add Assisted Box</button>
+              </div>
+
+              <div id="scanProgress" class="scan-progress">
+                <div class="scan-top">
+                  <span id="scanLabel">Scanning...</span>
+                  <button id="cancelScanBtn" class="mini-btn" type="button">Stop</button>
+                </div>
+                <div class="progress-track"><div id="scanFill" class="progress-fill"></div></div>
+              </div>
+
+              <label class="check-row">
+                <span>Deep tiled scan (catches far faces &amp; kids)</span>
+                <input id="deepScanToggle" type="checkbox" checked />
+              </label>
+
+              <label class="check-row">
+                <span>Keep blur when person turns away</span>
+                <input id="bridgeToggle" type="checkbox" checked />
+              </label>
+
+              <div id="trackList" class="track-list">
+                <div class="track-empty">Click <strong>Auto-Scan Faces</strong> to detect everyone, or <strong>+ Add Assisted Box</strong> to lock onto any face or object.</div>
               </div>
             </div>
 
-            <!-- Mask Style -->
+            <!-- 2. Redaction Style -->
             <div class="ctrl-box">
               <div class="ctrl-head"><span>2. Redaction Style</span></div>
-              <div class="seg-5">
+              <div class="seg-3">
                 <button class="pill-btn active" type="button" data-style="blur">Blur</button>
                 <button class="pill-btn" type="button" data-style="pixelate">Pixelate</button>
                 <button class="pill-btn" type="button" data-style="blackout">Blackout</button>
@@ -815,7 +803,6 @@
                 <button class="pill-btn" type="button" data-style="sticker">Custom PNG</button>
               </div>
 
-              <!-- Emoji picker -->
               <div id="emojiRow" class="emoji-row">
                 <button class="emoji-btn active" type="button" data-emoji="😎">😎</button>
                 <button class="emoji-btn" type="button" data-emoji="🤡">🤡</button>
@@ -827,7 +814,6 @@
                 <button class="emoji-btn" type="button" data-emoji="🤫">🤫</button>
               </div>
 
-              <!-- Custom sticker uploader -->
               <div id="stickerBox" class="sticker-box">
                 <label class="sticker-upload">
                   <input id="stickerInput" type="file" accept="image/*" />
@@ -836,35 +822,23 @@
                 </label>
               </div>
 
-              <!-- Shape (for blur/pixelate/blackout) -->
               <div id="shapeRow" class="seg-2">
                 <button class="pill-btn active" type="button" data-shape="oval">Oval Mask</button>
                 <button class="pill-btn" type="button" data-shape="rect">Rounded Box</button>
               </div>
 
-              <!-- Sliders -->
               <div class="slider-row">
-                <div class="slider-label"><span>Mask Size / Padding</span><strong id="padVal">1.35x</strong></div>
-                <input id="padSlider" type="range" min="0.95" max="2.1" step="0.05" value="1.35" />
+                <div class="slider-label"><span>Mask Size / Padding</span><strong id="padVal">1.30x</strong></div>
+                <input id="padSlider" type="range" min="0.85" max="2.1" step="0.05" value="1.30" />
               </div>
 
               <div id="strengthRow" class="slider-row">
                 <div class="slider-label"><span id="strengthTitle">Blur Strength</span><strong id="strengthVal">24px</strong></div>
                 <input id="strengthSlider" type="range" min="8" max="50" step="2" value="24" />
               </div>
-
-              <div class="slider-row">
-                <div class="slider-label"><span>Detection Sensitivity</span><strong id="confVal">High</strong></div>
-                <input id="confSlider" type="range" min="0.2" max="0.7" step="0.05" value="0.4" />
-              </div>
-
-              <label class="check-row">
-                <span>Anti-flicker hold (smooth side turns)</span>
-                <input id="flickerToggle" type="checkbox" checked />
-              </label>
             </div>
 
-            <!-- Export Box -->
+            <!-- 3. Export -->
             <div class="ctrl-box">
               <div class="ctrl-head"><span>3. Export Clean MP4</span></div>
               <label class="check-row">
@@ -876,10 +850,10 @@
                 <button class="pill-btn" type="button" data-fps="24">24 FPS (Faster)</button>
               </div>
 
-              <div id="exportStatus" class="export-status">
-                <div class="export-top">
-                  <span id="exportLabel">Preparing export...</span>
-                  <button id="cancelExportBtn" class="btn-secondary" type="button" style="padding:3px 9px;font-size:0.72rem;">Cancel</button>
+              <div id="exportProgress" class="scan-progress">
+                <div class="scan-top">
+                  <span id="exportLabel">Exporting...</span>
+                  <button id="cancelExportBtn" class="mini-btn" type="button">Cancel</button>
                 </div>
                 <div class="progress-track"><div id="exportFill" class="progress-fill"></div></div>
               </div>
@@ -896,19 +870,19 @@
         <div class="faq-list">
           <details>
             <summary>Does my video ever leave my phone or computer?</summary>
-            <p>Never. The face detection AI and MP4 encoder run 100% locally inside your browser tab. Your private footage is never uploaded to any server.</p>
+            <p>Never. Both the multi-scale face detector and the MP4 encoder run 100% locally inside your browser tab. Your private footage never touches a server.</p>
           </details>
           <details>
-            <summary>How do I blur everyone else while keeping my own face clear?</summary>
-            <p>Choose <strong>Keep Clicked</strong> under "Who to Redact", pause near the start of your clip, and tap your own face on the preview. The tracker locks onto you and automatically hides every other face in the video.</p>
+            <summary>How do I redact only specific people or keep myself visible?</summary>
+            <p>Click <strong>Auto-Scan Faces</strong>—every detected person appears in the list with a face thumbnail. Click the <strong>Hidden / Visible</strong> badge on any card (or use <strong>Hide All / Keep All</strong>) to pick exactly who gets blurred.</p>
           </details>
           <details>
-            <summary>Can I put my own logo or transparent PNG over faces?</summary>
-            <p>Yes—pick <strong>Custom PNG</strong> under Redaction Style and upload any PNG, WebP, or JPG. Use the Mask Size slider to adjust how big the sticker sits over each head.</p>
+            <summary>What if a small face, turned-away head, or license plate gets missed?</summary>
+            <p>Click <strong>+ Add Assisted Box</strong>, drag a box right over them on the video, and hit <strong>Auto-Follow</strong> on that track card. It tracks the region forward automatically—and if it ever drifts, pause, drag the box back into place, and it smoothly locks between keyframes.</p>
           </details>
           <details>
-            <summary>What if I need to redact a license plate, text, or screen notification?</summary>
-            <p>Auto Face Tracking is live right now in Phase 1. Manual &amp; auto-follow Object Boxes with keyframes are shipping next in Phase 2—and for static screenshots, you can use <a href="/redact/" style="color:var(--accent-glow);text-decoration:underline;">/redact</a> right now.</p>
+            <summary>What does "Keep blur when person turns away" do?</summary>
+            <p>When enabled, if someone briefly turns away from the camera and looks back within a few seconds, the redaction mask smoothly follows across the gap instead of flickering off.</p>
           </details>
         </div>
       </section>
@@ -942,14 +916,22 @@
     const canvas = $('preview');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-    // Offscreen work canvases for blur/pixelation & color signatures
+    // Offscreen work canvases (upright video normalization eliminates rotation/offset drift)
+    const uprightCanvas = document.createElement('canvas');
+    const uprightCtx = uprightCanvas.getContext('2d', { willReadFrequently: true });
+    const tileCanvas = document.createElement('canvas');
+    tileCanvas.width = 384; tileCanvas.height = 384;
+    const tileCtx = tileCanvas.getContext('2d');
     const fxCanvas = document.createElement('canvas');
     const fxCtx = fxCanvas.getContext('2d');
+    const patchCanvas = document.createElement('canvas');
+    const patchCtx = patchCanvas.getContext('2d', { willReadFrequently: true });
     const sigCanvas = document.createElement('canvas');
-    sigCanvas.width = 12; sigCanvas.height = 12;
+    sigCanvas.width = 14; sigCanvas.height = 14;
     const sigCtx = sigCanvas.getContext('2d', { willReadFrequently: true });
 
     const supportsFilter = typeof ctx.filter === 'string';
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
     const state = {
       detector: null,
@@ -957,25 +939,24 @@
       file: null,
       fileUrl: null,
       duration: 0,
-      targetMode: 'all',     // 'all' | 'only' | 'except'
-      style: 'blur',         // 'blur' | 'pixelate' | 'blackout' | 'emoji' | 'sticker'
-      shape: 'oval',         // 'oval' | 'rect'
+      style: 'blur',          // 'blur' | 'pixelate' | 'blackout' | 'emoji' | 'sticker'
+      shape: 'oval',          // 'oval' | 'rect'
       emoji: '😎',
       stickerImg: null,
-      padding: 1.35,
+      padding: 1.30,
       strength: 24,
-      minConf: 0.40,
-      antiFlicker: true,
+      deepScan: true,
+      bridgeTurns: true,
+      showGuides: true,
       keepAudio: true,
       exportFps: 30,
       playing: false,
-      exporting: false,
-      cancelExport: false,
-      // Active face tracks for preview
-      tracks: [],
+      busy: false,            // true during scan, auto-follow, or export
+      cancelFlag: false,
+      drawMode: false,
+      selectedTrackId: null,
       nextTrackId: 1,
-      // User-clicked face seeds (persisted across scrubs & export reset)
-      selectedSeeds: []      // { cx, cy, sig: Float32Array }
+      tracks: []              // { id, name, kind:'face'|'manual', hidden:true, thumbUrl, sig, frames:[{t,cx,cy,w,h,manual?}] }
     };
 
     function showToast(msg) {
@@ -988,9 +969,43 @@
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(sec || 0));
-      const m = Math.floor(s / 60);
-      const r = String(s % 60).padStart(2, '0');
-      return `${m}:${r}`;
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function seekVideoTo(v, tSec) {
+      return new Promise(resolve => {
+        const clamped = clamp(tSec, 0, Math.max(0, (v.duration || tSec) - 0.002));
+        if (Math.abs(v.currentTime - clamped) < 0.002 && v.readyState >= 2) return resolve();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          v.removeEventListener('seeked', finish);
+          clearTimeout(timer);
+          resolve();
+        };
+        const timer = setTimeout(finish, 900);
+        v.addEventListener('seeked', finish, { once: true });
+        v.currentTime = clamped;
+      });
+    }
+
+    // Draw current video frame upright onto uprightCanvas (guarantees 1:1 coordinates)
+    function grabUprightFrame(maxDim = 768) {
+      const vw = video.videoWidth, vh = video.videoHeight;
+      if (!vw || !vh) return false;
+      let w = vw, h = vh;
+      if (Math.max(w, h) > maxDim) {
+        const sc = maxDim / Math.max(w, h);
+        w = Math.round(w * sc);
+        h = Math.round(h * sc);
+      }
+      if (uprightCanvas.width !== w || uprightCanvas.height !== h) {
+        uprightCanvas.width = w;
+        uprightCanvas.height = h;
+      }
+      uprightCtx.drawImage(video, 0, 0, w, h);
+      return true;
     }
 
     // 1. INITIALIZE LOCAL MEDIAPIPE FACE AI
@@ -1005,19 +1020,18 @@
           state.detector = await FaceDetector.createFromOptions(vision, {
             baseOptions: { modelAssetPath: modelUrl, delegate: "GPU" },
             runningMode: "IMAGE",
-            minDetectionConfidence: 0.2
+            minDetectionConfidence: 0.25
           });
         } catch {
           state.detector = await FaceDetector.createFromOptions(vision, {
             baseOptions: { modelAssetPath: modelUrl, delegate: "CPU" },
             runningMode: "IMAGE",
-            minDetectionConfidence: 0.2
+            minDetectionConfidence: 0.25
           });
         }
         state.aiReady = true;
         pill.textContent = "Local Face AI Ready";
         pill.classList.add('ready');
-        if (state.file) detectAndRenderCurrentFrame(true);
       } catch (err) {
         console.error(err);
         pill.textContent = "AI failed to load (refresh)";
@@ -1025,151 +1039,486 @@
       }
     }
 
-    // 2. FACE COLOR SIGNATURE (for re-identifying clicked person during export)
-    function sampleFaceSignature(srcEl, box) {
-      const vw = srcEl.videoWidth || srcEl.width;
-      const vh = srcEl.videoHeight || srcEl.height;
-      const sx = Math.max(0, (box.cx - box.w * 0.5) * vw);
-      const sy = Math.max(0, (box.cy - box.h * 0.4) * vh);
-      const sw = Math.max(4, Math.min(vw - sx, box.w * vw));
-      const sh = Math.max(4, Math.min(vh - sy, box.h * vh * 1.45));
-      sigCtx.clearRect(0, 0, 12, 12);
-      sigCtx.drawImage(srcEl, sx, sy, sw, sh, 0, 0, 12, 12);
-      const data = sigCtx.getImageData(0, 0, 12, 12).data;
-      const vec = new Float32Array(24); // 8 bins per R,G,B
-      let sum = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        vec[data[i] >> 5] += 1;
-        vec[8 + (data[i + 1] >> 5)] += 1;
-        vec[16 + (data[i + 2] >> 5)] += 1;
-        sum += 1;
+    // 2. MULTI-SCALE TILED FACE DETECTOR + KEYPOINT CENTERING
+    function computeBoxFromDetection(det, tileW, tileH, tx, ty, tw, th, isTiled) {
+      const score = det.categories?.[0]?.score ?? 0;
+      const b = det.boundingBox;
+      if (!b || b.width < 6 || b.height < 6) return null;
+
+      // Bounding box in normalized video coords [0..1]
+      const bx = tx + (b.originX / tileW) * tw;
+      const by = ty + (b.originY / tileH) * th;
+      const bw = (b.width / tileW) * tw;
+      const bh = (b.height / tileH) * th;
+
+      // Discard tiny noise artifacts or giant impossible boxes
+      if (bw < 0.018 || bh < 0.018 || bw > 0.85 || bh > 0.85) return null;
+
+      let cx = bx + bw / 2;
+      let cy = by + bh / 2;
+
+      // Use MediaPipe facial keypoints [0:REye, 1:LEye, 2:Nose, 3:Mouth] to lock DEAD-CENTER on the face!
+      const kps = det.keypoints;
+      if (kps && kps.length >= 4) {
+        const reX = tx + kps[0].x * tw, reY = ty + kps[0].y * th;
+        const leX = tx + kps[1].x * tw, leY = ty + kps[1].y * th;
+        const noseX = tx + kps[2].x * tw, noseY = ty + kps[2].y * th;
+        const mouthX = tx + kps[3].x * tw, mouthY = ty + kps[3].y * th;
+
+        const eyesMidX = (reX + leX) / 2;
+        const eyesMidY = (reY + leY) / 2;
+        // True face-oval visual center sits between eye line and nose tip
+        const kpCx = eyesMidX * 0.45 + noseX * 0.35 + mouthX * 0.20;
+        const kpCy = eyesMidY * 0.36 + noseY * 0.44 + mouthY * 0.20;
+
+        // Blend safely (clamped inside box so extreme profiles stay centered on head)
+        if (kpCx >= bx && kpCx <= bx + bw && kpCy >= by && kpCy <= by + bh) {
+          cx = cx * 0.25 + kpCx * 0.75;
+          cy = cy * 0.20 + kpCy * 0.80;
+        }
       }
-      if (sum > 0) for (let j = 0; j < 24; j++) vec[j] /= sum;
-      return vec;
+
+      // Slightly prefer higher-res zoomed tile detections during NMS tie-breaks
+      return { cx, cy, w: bw, h: bh, score, rank: score + (isTiled ? 0.08 : 0) };
     }
 
-    function sigDistance(a, b) {
-      if (!a || !b) return 1;
+    function boxIoU(a, b) {
+      const ax1 = a.cx - a.w / 2, ay1 = a.cy - a.h / 2, ax2 = a.cx + a.w / 2, ay2 = a.cy + a.h / 2;
+      const bx1 = b.cx - b.w / 2, by1 = b.cy - b.h / 2, bx2 = b.cx + b.w / 2, by2 = b.cy + b.h / 2;
+      const ix1 = Math.max(ax1, bx1), iy1 = Math.max(ay1, by1);
+      const ix2 = Math.min(ax2, bx2), iy2 = Math.min(ay2, by2);
+      const iw = Math.max(0, ix2 - ix1), ih = Math.max(0, iy2 - iy1);
+      const inter = iw * ih;
+      const union = a.w * a.h + b.w * b.h - inter;
+      return union > 0 ? inter / union : 0;
+    }
+
+    function detectFacesMultiScale() {
+      if (!state.detector || !grabUprightFrame(768)) return [];
+      const uw = uprightCanvas.width, uh = uprightCanvas.height;
+      const raw = [];
+
+      // Pass 1: Full upright frame (catches close/large faces)
+      const fullRes = state.detector.detect(uprightCanvas);
+      for (const d of (fullRes?.detections || [])) {
+        if ((d.categories?.[0]?.score ?? 0) < 0.32) continue;
+        const box = computeBoxFromDetection(d, uw, uh, 0, 0, 1, 1, false);
+        if (box) raw.push(box);
+      }
+
+      // Pass 2: Overlapping zoomed tiles (catches mid-room faces, side glances, & small kids!)
+      if (state.deepScan) {
+        const tiles = [
+          // 2x2 overlapping grid (nearly 2x zoom)
+          [0.00, 0.00, 0.58, 0.58],
+          [0.42, 0.00, 0.58, 0.58],
+          [0.00, 0.42, 0.58, 0.58],
+          [0.42, 0.42, 0.58, 0.58],
+          // High-detail center & lower-center tiles (~2.5x zoom for distant faces & kids)
+          [0.21, 0.14, 0.58, 0.58],
+          [0.12, 0.34, 0.42, 0.42],
+          [0.46, 0.34, 0.42, 0.42]
+        ];
+
+        for (const [tx, ty, tw, th] of tiles) {
+          const sx = Math.round(tx * uw), sy = Math.round(ty * uh);
+          const sw = Math.round(tw * uw), sh = Math.round(th * uh);
+          const ar = sw / sh;
+          const cw = ar >= 1 ? 384 : Math.round(384 * ar);
+          const ch = ar >= 1 ? Math.round(384 / ar) : 384;
+          if (tileCanvas.width !== cw || tileCanvas.height !== ch) {
+            tileCanvas.width = cw; tileCanvas.height = ch;
+          }
+          tileCtx.drawImage(uprightCanvas, sx, sy, sw, sh, 0, 0, cw, ch);
+
+          const res = state.detector.detect(tileCanvas);
+          for (const d of (res?.detections || [])) {
+            if ((d.categories?.[0]?.score ?? 0) < 0.38) continue;
+            // Ignore detections clipped severely against a tile border if they look like half-face artifacts
+            const b = d.boundingBox;
+            if (!b) continue;
+            const edgeClip = (b.originX < 2 && tx > 0) || (b.originY < 2 && ty > 0) ||
+                             (b.originX + b.width > cw - 2 && tx + tw < 0.99) ||
+                             (b.originY + b.height > ch - 2 && ty + th < 0.99);
+            if (edgeClip && (d.categories?.[0]?.score ?? 0) < 0.60) continue;
+
+            const box = computeBoxFromDetection(d, cw, ch, tx, ty, tw, th, true);
+            if (box) raw.push(box);
+          }
+        }
+      }
+
+      // Non-Maximum Suppression (merge duplicates across overlapping tiles)
+      raw.sort((a, b) => b.rank - a.rank);
+      const kept = [];
+      for (const cand of raw) {
+        let dup = false;
+        for (const k of kept) {
+          const iou = boxIoU(cand, k);
+          const dist = Math.hypot(cand.cx - k.cx, cand.cy - k.cy);
+          if (iou > 0.32 || dist < Math.min(cand.w, k.w) * 0.55) { dup = true; break; }
+        }
+        if (!dup) kept.push(cand);
+      }
+      return kept;
+    }
+
+    function captureThumbAndSig(box) {
+      const uw = uprightCanvas.width, uh = uprightCanvas.height;
+      const sx = clamp((box.cx - box.w * 0.7) * uw, 0, uw - 4);
+      const sy = clamp((box.cy - box.h * 0.7) * uh, 0, uh - 4);
+      const sw = clamp(box.w * 1.4 * uw, 4, uw - sx);
+      const sh = clamp(box.h * 1.4 * uh, 4, uh - sy);
+
+      // Thumbnail
+      const tc = document.createElement('canvas');
+      tc.width = 76; tc.height = 76;
+      tc.getContext('2d').drawImage(uprightCanvas, sx, sy, sw, sh, 0, 0, 76, 76);
+      const thumbUrl = tc.toDataURL('image/jpeg', 0.75);
+
+      // Appearance histogram (RGB 8-bin)
+      sigCtx.drawImage(uprightCanvas, sx, sy, sw, sh, 0, 0, 14, 14);
+      const data = sigCtx.getImageData(0, 0, 14, 14).data;
+      const sig = new Float32Array(24);
+      const n = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) {
+        sig[data[i] >> 5] += 1;
+        sig[8 + (data[i + 1] >> 5)] += 1;
+        sig[16 + (data[i + 2] >> 5)] += 1;
+      }
+      for (let j = 0; j < 24; j++) sig[j] /= n;
+      return { thumbUrl, sig };
+    }
+
+    function sigDist(a, b) {
+      if (!a || !b) return 0.5;
       let d = 0;
       for (let i = 0; i < 24; i++) d += Math.abs(a[i] - b[i]);
-      return d / 6; // normalized ~0..1
+      return d / 6;
     }
 
-    function matchesAnySeed(box, sig) {
-      if (!state.selectedSeeds.length) return false;
-      for (const seed of state.selectedSeeds) {
-        const spatial = Math.hypot(box.cx - seed.cx, box.cy - seed.cy);
-        const colorD = sigDistance(sig, seed.sig);
-        if (spatial < 0.14 && colorD < 0.42) return true;
-        if (colorD < 0.24 && spatial < 0.38) return true;
+    // 3. TIMELINE PRE-SCAN (Builds persistent, editable Face Tracks across whole clip)
+    async function runAutoScan() {
+      if (!state.file || state.busy) return;
+      if (!state.aiReady) { showToast('Wait a moment for local Face AI to finish loading.'); return; }
+
+      stopPreview();
+      state.busy = true;
+      state.cancelFlag = false;
+      $('scanBtn').disabled = true;
+      $('exportBtn').disabled = true;
+      $('scanProgress').classList.add('visible');
+      $('scanFill').style.width = '0%';
+
+      // Preserve any existing manual/assisted tracks while refreshing auto face tracks
+      const manualTracks = state.tracks.filter(t => t.kind === 'manual');
+      const autoTracks = [];
+
+      const scanFps = state.duration > 45 ? 4 : 5; // 5 samples/sec = 90 frames for an 18s clip
+      const totalSteps = Math.max(2, Math.ceil(state.duration * scanFps));
+
+      for (let step = 0; step <= totalSteps; step++) {
+        if (state.cancelFlag) break;
+        const t = Math.min(state.duration - 0.01, step / scanFps);
+        await seekVideoTo(video, t);
+
+        const dets = detectFacesMultiScale();
+        const usedTracks = new Set();
+
+        for (const det of dets) {
+          const { thumbUrl, sig } = captureThumbAndSig(det);
+          let bestTrk = null, bestScore = Infinity;
+
+          for (const trk of autoTracks) {
+            if (usedTracks.has(trk.id)) continue;
+            const last = trk.frames[trk.frames.length - 1];
+            const dt = t - last.t;
+            if (dt > 5.0) continue; // too long ago without reappearing
+
+            const spatial = Math.hypot(det.cx - last.cx, det.cy - last.cy);
+            const maxSpatial = 0.16 + Math.min(dt, 2.5) * 0.08;
+            if (spatial > maxSpatial) continue;
+
+            const sizeDiff = Math.abs(det.w - last.w) / Math.max(det.w, last.w);
+            const appDiff = sigDist(sig, trk.sig);
+            const cost = spatial * 1.4 + appDiff * 0.45 + sizeDiff * 0.25;
+
+            if (cost < bestScore && cost < 0.55) {
+              bestScore = cost;
+              bestTrk = trk;
+            }
+          }
+
+          if (bestTrk) {
+            usedTracks.add(bestTrk.id);
+            const last = bestTrk.frames[bestTrk.frames.length - 1];
+            // Light temporal smoothing on auto-detections
+            const sm = (t - last.t) < 0.35 ? 0.65 : 1.0;
+            bestTrk.frames.push({
+              t,
+              cx: last.cx + (det.cx - last.cx) * sm,
+              cy: last.cy + (det.cy - last.cy) * sm,
+              w: last.w + (det.w - last.w) * 0.55,
+              h: last.h + (det.h - last.h) * 0.55
+            });
+            // Keep sharpest/largest face crop as thumbnail
+            if (det.w * det.h > bestTrk.bestArea) {
+              bestTrk.bestArea = det.w * det.h;
+              bestTrk.thumbUrl = thumbUrl;
+            }
+          } else {
+            const newTrk = {
+              id: state.nextTrackId++,
+              name: '',
+              kind: 'face',
+              hidden: true,
+              thumbUrl,
+              sig,
+              bestArea: det.w * det.h,
+              frames: [{ t, cx: det.cx, cy: det.cy, w: det.w, h: det.h }]
+            };
+            autoTracks.push(newTrk);
+            usedTracks.add(newTrk.id);
+          }
+        }
+
+        // Show live scan progress on canvas
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        for (const d of dets) {
+          ctx.strokeStyle = '#FF2E4C';
+          ctx.lineWidth = 3;
+          ctx.strokeRect((d.cx - d.w / 2) * canvas.width, (d.cy - d.h / 2) * canvas.height, d.w * canvas.width, d.h * canvas.height);
+        }
+
+        const pct = Math.round((step / totalSteps) * 100);
+        $('scanFill').style.width = `${pct}%`;
+        $('scanLabel').textContent = `Scanning ${pct}% · ${autoTracks.filter(x => x.frames.length >= 2).length} faces found`;
       }
-      return false;
+
+      // Filter 1-frame ghost glitches (unless clip is super short)
+      const minHits = totalSteps >= 8 ? 2 : 1;
+      const validAuto = autoTracks
+        .filter(t => t.frames.length >= minHits)
+        .sort((a, b) => b.frames.length - a.frames.length);
+
+      validAuto.forEach((t, idx) => { t.name = `Face #${idx + 1}`; });
+
+      state.tracks = [...validAuto, ...manualTracks];
+      state.selectedTrackId = state.tracks[0]?.id ?? null;
+
+      state.busy = false;
+      $('scanBtn').disabled = false;
+      $('exportBtn').disabled = false;
+      $('scanProgress').classList.remove('visible');
+
+      await seekVideoTo(video, state.tracks[0]?.frames[0]?.t ?? 0.05);
+      renderTrackList();
+      renderCurrentPreview();
+      showToast(validAuto.length
+        ? `Found ${validAuto.length} ${validAuto.length === 1 ? 'face' : 'faces'} — toggle or drag any mask to refine!`
+        : 'No faces auto-detected — use "+ Add Assisted Box" to track manually.');
     }
 
-    // 3. FACE DETECTION + SMOOTH TRACKER
-    function detectRawFaces(srcEl) {
-      if (!state.detector || !srcEl.videoWidth) return [];
-      const res = state.detector.detect(srcEl);
-      const vw = srcEl.videoWidth, vh = srcEl.videoHeight;
-      const out = [];
-      for (const det of (res?.detections || [])) {
-        const score = det.categories?.[0]?.score ?? 1;
-        if (score < state.minConf) continue;
-        const b = det.boundingBox;
-        if (!b || b.width < 4 || b.height < 4) continue;
-        out.push({
-          cx: (b.originX + b.width / 2) / vw,
-          cy: (b.originY + b.height / 2) / vh,
-          w: b.width / vw,
-          h: b.height / vh,
-          score
-        });
+    // 4. TRACK INTERPOLATION (Smoothly evaluates any track at timestamp `t`)
+    function getTrackBoxAt(trk, t) {
+      const fs = trk.frames;
+      if (!fs || !fs.length) return null;
+
+      const first = fs[0];
+      const last = fs[fs.length - 1];
+
+      // Slight lead-in / lead-out margin for auto face tracks so masks don't pop late
+      const edgePad = trk.kind === 'face' ? 0.22 : 0.04;
+      if (t < first.t - edgePad || t > last.t + edgePad) return null;
+      if (t <= first.t) return first;
+      if (t >= last.t) return last;
+
+      // Binary search surrounding keyframes
+      let lo = 0, hi = fs.length - 1;
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >> 1;
+        if (fs[mid].t <= t) lo = mid; else hi = mid;
       }
+      const a = fs[lo], b = fs[hi];
+      const gap = b.t - a.t;
+
+      // For auto face tracks: bridge turned-away gaps if enabled (up to 4.5s), else hide after 0.45s gap
+      if (trk.kind === 'face' && !a.manual && !b.manual) {
+        const maxGap = state.bridgeTurns ? 4.5 : 0.45;
+        if (gap > maxGap) {
+          if (t - a.t <= 0.20) return a;
+          if (b.t - t <= 0.20) return b;
+          return null;
+        }
+      }
+
+      const alpha = gap > 0 ? clamp((t - a.t) / gap, 0, 1) : 0;
+      return {
+        cx: a.cx + (b.cx - a.cx) * alpha,
+        cy: a.cy + (b.cy - a.cy) * alpha,
+        w: a.w + (b.w - a.w) * alpha,
+        h: a.h + (b.h - a.h) * alpha
+      };
+    }
+
+    // Pin or update a manual keyframe on a track at timestamp `t`
+    function setTrackKeyframe(trk, t, box) {
+      const idx = trk.frames.findIndex(f => Math.abs(f.t - t) < 0.08);
+      const kf = { t, cx: box.cx, cy: box.cy, w: box.w, h: box.h, manual: true };
+      if (idx >= 0) trk.frames[idx] = kf;
+      else {
+        trk.frames.push(kf);
+        trk.frames.sort((a, b) => a.t - b.t);
+      }
+    }
+
+    // 5. ASSISTED PIXEL PATCH TRACKER (Auto-Follow for Kids, Turned Heads, License Plates, Objects!)
+    function extractGrayPatch(frameData, fw, fh, cx, cy, pw, ph) {
+      const out = new Float32Array(pw * ph);
+      const x0 = Math.round(cx * fw - pw / 2);
+      const y0 = Math.round(cy * fh - ph / 2);
+      let mean = 0;
+      for (let y = 0; y < ph; y++) {
+        const sy = clamp(y0 + y, 0, fh - 1);
+        for (let x = 0; x < pw; x++) {
+          const sx = clamp(x0 + x, 0, fw - 1);
+          const idx = (sy * fw + sx) * 4;
+          const lum = frameData[idx] * 0.299 + frameData[idx + 1] * 0.587 + frameData[idx + 2] * 0.114;
+          out[y * pw + x] = lum;
+          mean += lum;
+        }
+      }
+      mean /= out.length;
+      let norm = 0;
+      for (let i = 0; i < out.length; i++) { out[i] -= mean; norm += out[i] * out[i]; }
+      norm = Math.sqrt(norm) || 1;
+      for (let i = 0; i < out.length; i++) out[i] /= norm;
       return out;
     }
 
-    function updateTracks(trackList, rawDets, srcEl, resetFresh = false) {
-      if (resetFresh) trackList.length = 0;
+    async function autoFollowTrackForward(trk) {
+      if (!state.file || state.busy) return;
+      stopPreview();
 
-      const matchedDet = new Set();
-      const matchedTrk = new Set();
+      const startT = video.currentTime;
+      const startBox = getTrackBoxAt(trk, startT) || trk.frames[trk.frames.length - 1];
+      if (!startBox) { showToast('Jump to where this box is visible first.'); return; }
 
-      // Match existing tracks to nearest detections
-      for (let ti = 0; ti < trackList.length; ti++) {
-        const trk = trackList[ti];
-        const px = trk.cx + trk.vx;
-        const py = trk.cy + trk.vy;
-        let bestDi = -1, bestDist = 0.20;
-        for (let di = 0; di < rawDets.length; di++) {
-          if (matchedDet.has(di)) continue;
-          const d = Math.hypot(rawDets[di].cx - px, rawDets[di].cy - py);
-          if (d < bestDist) { bestDist = d; bestDi = di; }
+      state.busy = true;
+      state.cancelFlag = false;
+      $('scanBtn').disabled = true;
+      $('exportBtn').disabled = true;
+      $('scanProgress').classList.add('visible');
+      $('scanFill').style.width = '0%';
+
+      // Downscaled grayscale tracking grid (fast & smooth)
+      const tw = 260;
+      const th = Math.max(120, Math.round(tw * (video.videoHeight / video.videoWidth)));
+      patchCanvas.width = tw; patchCanvas.height = th;
+
+      await seekVideoTo(video, startT);
+      patchCtx.drawImage(video, 0, 0, tw, th);
+      let curData = patchCtx.getImageData(0, 0, tw, th).data;
+
+      const pw = clamp(Math.round(startBox.w * tw), 14, 52);
+      const ph = clamp(Math.round(startBox.h * th), 14, 52);
+      let tpl = extractGrayPatch(curData, tw, th, startBox.cx, startBox.cy, pw, ph);
+
+      // Clear any old auto frames AFTER startT on this track
+      trk.frames = trk.frames.filter(f => f.t <= startT + 0.02);
+      setTrackKeyframe(trk, startT, startBox);
+
+      let curCx = startBox.cx, curCy = startBox.cy, vx = 0, vy = 0;
+      const stepSec = 0.20; // 5 fps
+      const remaining = Math.max(0.1, state.duration - startT);
+      const steps = Math.floor(remaining / stepSec);
+
+      for (let i = 1; i <= steps; i++) {
+        if (state.cancelFlag) break;
+        const t = Math.min(state.duration - 0.01, startT + i * stepSec);
+        await seekVideoTo(video, t);
+        patchCtx.drawImage(video, 0, 0, tw, th);
+        curData = patchCtx.getImageData(0, 0, tw, th).data;
+
+        // Search window around predicted position
+        const predX = clamp(curCx + vx, 0.03, 0.97);
+        const predY = clamp(curCy + vy, 0.03, 0.97);
+        const searchR = 22; // pixels in 260px space (~8.5% of frame per 0.2s)
+        const basePx = Math.round(predX * tw);
+        const basePy = Math.round(predY * th);
+
+        let bestScore = -2, bestX = basePx, bestY = basePy;
+
+        // Coarse search (step 3px)
+        for (let dy = -searchR; dy <= searchR; dy += 3) {
+          for (let dx = -searchR; dx <= searchR; dx += 3) {
+            const candX = clamp(basePx + dx, 2, tw - 3);
+            const candY = clamp(basePy + dy, 2, th - 3);
+            const cand = extractGrayPatch(curData, tw, th, candX / tw, candY / th, pw, ph);
+            let dot = 0;
+            for (let k = 0; k < tpl.length; k++) dot += tpl[k] * cand[k];
+            if (dot > bestScore) { bestScore = dot; bestX = candX; bestY = candY; }
+          }
         }
-        if (bestDi >= 0) {
-          matchedTrk.add(ti);
-          matchedDet.add(bestDi);
-          const det = rawDets[bestDi];
-          const alphaPos = 0.58;
-          const alphaSize = 0.42;
-          const newCx = trk.cx + (det.cx - trk.cx) * alphaPos;
-          const newCy = trk.cy + (det.cy - trk.cy) * alphaPos;
-          trk.vx = (newCx - trk.cx) * 0.65;
-          trk.vy = (newCy - trk.cy) * 0.65;
-          trk.cx = newCx;
-          trk.cy = newCy;
-          trk.w = trk.w + (det.w - trk.w) * alphaSize;
-          trk.h = trk.h + (det.h - trk.h) * alphaSize;
-          trk.missed = 0;
+        // Fine 1px refine
+        const fx0 = bestX, fy0 = bestY;
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            const candX = clamp(fx0 + dx, 2, tw - 3);
+            const candY = clamp(fy0 + dy, 2, th - 3);
+            const cand = extractGrayPatch(curData, tw, th, candX / tw, candY / th, pw, ph);
+            let dot = 0;
+            for (let k = 0; k < tpl.length; k++) dot += tpl[k] * cand[k];
+            if (dot > bestScore) { bestScore = dot; bestX = candX; bestY = candY; }
+          }
         }
+
+        // Stop gracefully if object left frame / correlation collapsed
+        if (bestScore < 0.42) {
+          showToast(`Auto-Follow stopped at ${fmtTime(t)} (target left view). Drag box & resume if needed.`);
+          break;
+        }
+
+        const newCx = bestX / tw;
+        const newCy = bestY / th;
+        vx = (newCx - curCx) * 0.55;
+        vy = (newCy - curCy) * 0.55;
+        curCx = newCx;
+        curCy = newCy;
+
+        // Gently adapt template to handle slight rotation/lighting shifts
+        const fresh = extractGrayPatch(curData, tw, th, curCx, curCy, pw, ph);
+        if (bestScore > 0.65) {
+          let norm = 0;
+          for (let k = 0; k < tpl.length; k++) { tpl[k] = tpl[k] * 0.85 + fresh[k] * 0.15; norm += tpl[k] * tpl[k]; }
+          norm = Math.sqrt(norm) || 1;
+          for (let k = 0; k < tpl.length; k++) tpl[k] /= norm;
+        }
+
+        trk.frames.push({ t, cx: curCx, cy: curCy, w: startBox.w, h: startBox.h });
+
+        // Live preview feedback
+        renderFrameAt(ctx, video, canvas.width, canvas.height, t, true);
+        const pct = Math.round((i / steps) * 100);
+        $('scanFill').style.width = `${pct}%`;
+        $('scanLabel').textContent = `Auto-Following ${trk.name}... ${pct}%`;
       }
 
-      // Age unmatched tracks (anti-flicker persistence up to 7 frames)
-      const maxMissed = state.antiFlicker ? 7 : 0;
-      for (let ti = trackList.length - 1; ti >= 0; ti--) {
-        if (!matchedTrk.has(ti)) {
-          trackList[ti].missed += 1;
-          trackList[ti].cx += trackList[ti].vx * 0.5;
-          trackList[ti].cy += trackList[ti].vy * 0.5;
-          trackList[ti].vx *= 0.7;
-          trackList[ti].vy *= 0.7;
-          if (trackList[ti].missed > maxMissed) trackList.splice(ti, 1);
-        }
-      }
-
-      // Create new tracks for unmatched detections
-      for (let di = 0; di < rawDets.length; di++) {
-        if (matchedDet.has(di)) continue;
-        const det = rawDets[di];
-        let isSel = false;
-        if (state.targetMode !== 'all' && state.selectedSeeds.length) {
-          const sig = sampleFaceSignature(srcEl, det);
-          isSel = matchesAnySeed(det, sig);
-        }
-        trackList.push({
-          id: state.nextTrackId++,
-          cx: det.cx, cy: det.cy, w: det.w, h: det.h,
-          vx: 0, vy: 0, missed: 0,
-          selected: isSel
-        });
-      }
-
-      return trackList;
+      state.busy = false;
+      $('scanBtn').disabled = false;
+      $('exportBtn').disabled = false;
+      $('scanProgress').classList.remove('visible');
+      renderTrackList();
+      renderCurrentPreview();
     }
 
-    function shouldRedactTrack(trk) {
-      if (state.targetMode === 'all') return true;
-      if (state.targetMode === 'only') return trk.selected;
-      if (state.targetMode === 'except') return !trk.selected;
-      return true;
-    }
-
-    // 4. RENDERING ENGINE (Preview & Export share exact same mask renderer)
+    // 6. MASK & FRAME RENDERER (Identical for Preview & MP4 Export!)
     function clipMaskShape(targetCtx, x, y, w, h, shape) {
       targetCtx.beginPath();
       if (shape === 'oval') {
-        targetCtx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+        targetCtx.ellipse(x + w / 2, y + h / 2, Math.max(1, w / 2), Math.max(1, h / 2), 0, 0, Math.PI * 2);
       } else {
-        const r = Math.min(w, h) * 0.18;
+        const r = Math.min(w, h) * 0.16;
         targetCtx.moveTo(x + r, y);
         targetCtx.arcTo(x + w, y, x + w, y + h, r);
         targetCtx.arcTo(x + w, y + h, x, y + h, r);
@@ -1180,54 +1529,49 @@
       targetCtx.clip();
     }
 
-    function applyFaceMask(targetCtx, srcEl, W, H, trk) {
-      const mw = trk.w * W * state.padding;
-      const mh = trk.h * H * state.padding * 1.12;
-      const mx = trk.cx * W - mw / 2;
-      const my = trk.cy * H - mh / 2;
+    function getMaskPixelBox(box, W, H, kind) {
+      const pad = kind === 'face' ? state.padding : 1.0;
+      const aspectBoost = kind === 'face' ? 1.12 : 1.0;
+      const mw = box.w * W * pad;
+      const mh = box.h * H * pad * aspectBoost;
+      return { mx: box.cx * W - mw / 2, my: box.cy * H - mh / 2, mw, mh };
+    }
+
+    function applyMask(targetCtx, srcEl, W, H, box, kind) {
+      const { mx, my, mw, mh } = getMaskPixelBox(box, W, H, kind);
+      const shape = kind === 'manual' && state.shape === 'oval' && state.style !== 'emoji' && state.style !== 'sticker' ? 'rect' : state.shape;
 
       targetCtx.save();
 
       if (state.style === 'blackout') {
-        clipMaskShape(targetCtx, mx, my, mw, mh, state.shape);
+        clipMaskShape(targetCtx, mx, my, mw, mh, shape);
         targetCtx.fillStyle = '#000000';
         targetCtx.fillRect(mx - 2, my - 2, mw + 4, mh + 4);
       } else if (state.style === 'pixelate') {
-        clipMaskShape(targetCtx, mx, my, mw, mh, state.shape);
-        const block = Math.max(6, Math.round((state.strength / 24) * Math.max(10, Math.min(mw, mh) * 0.11)));
+        clipMaskShape(targetCtx, mx, my, mw, mh, shape);
+        const block = Math.max(6, Math.round((state.strength / 24) * Math.max(10, Math.min(mw, mh) * 0.12)));
         const pw = Math.max(2, Math.round(mw / block));
         const ph = Math.max(2, Math.round(mh / block));
-        fxCanvas.width = pw;
-        fxCanvas.height = ph;
+        fxCanvas.width = pw; fxCanvas.height = ph;
         fxCtx.imageSmoothingEnabled = true;
-        const sx = (mx / W) * srcEl.videoWidth;
-        const sy = (my / H) * srcEl.videoHeight;
-        const sw = (mw / W) * srcEl.videoWidth;
-        const sh = (mh / H) * srcEl.videoHeight;
-        fxCtx.drawImage(srcEl, sx, sy, sw, sh, 0, 0, pw, ph);
+        fxCtx.drawImage(srcEl, (mx / W) * srcEl.videoWidth, (my / H) * srcEl.videoHeight, (mw / W) * srcEl.videoWidth, (mh / H) * srcEl.videoHeight, 0, 0, pw, ph);
         targetCtx.imageSmoothingEnabled = false;
         targetCtx.drawImage(fxCanvas, 0, 0, pw, ph, mx, my, mw, mh);
         targetCtx.imageSmoothingEnabled = true;
       } else if (state.style === 'blur') {
-        clipMaskShape(targetCtx, mx, my, mw, mh, state.shape);
+        clipMaskShape(targetCtx, mx, my, mw, mh, shape);
         if (supportsFilter) {
           const radius = Math.max(4, Math.round(state.strength * (W / 960)));
           targetCtx.filter = `blur(${radius}px)`;
-          const pad = radius * 2.5;
-          const sx = Math.max(0, ((mx - pad) / W) * srcEl.videoWidth);
-          const sy = Math.max(0, ((my - pad) / H) * srcEl.videoHeight);
-          const sx2 = Math.min(srcEl.videoWidth, ((mx + mw + pad) / W) * srcEl.videoWidth);
-          const sy2 = Math.min(srcEl.videoHeight, ((my + mh + pad) / H) * srcEl.videoHeight);
-          const dx = (sx / srcEl.videoWidth) * W;
-          const dy = (sy / srcEl.videoHeight) * H;
-          const dw = ((sx2 - sx) / srcEl.videoWidth) * W;
-          const dh = ((sy2 - sy) / srcEl.videoHeight) * H;
-          targetCtx.drawImage(srcEl, sx, sy, sx2 - sx, sy2 - sy, dx, dy, dw, dh);
+          const padPx = radius * 2.5;
+          const sx = Math.max(0, ((mx - padPx) / W) * srcEl.videoWidth);
+          const sy = Math.max(0, ((my - padPx) / H) * srcEl.videoHeight);
+          const sx2 = Math.min(srcEl.videoWidth, ((mx + mw + padPx) / W) * srcEl.videoWidth);
+          const sy2 = Math.min(srcEl.videoHeight, ((my + mh + padPx) / H) * srcEl.videoHeight);
+          targetCtx.drawImage(srcEl, sx, sy, sx2 - sx, sy2 - sy, (sx / srcEl.videoWidth) * W, (sy / srcEl.videoHeight) * H, ((sx2 - sx) / srcEl.videoWidth) * W, ((sy2 - sy) / srcEl.videoHeight) * H);
         } else {
-          // Safari / fallback smooth multi-downscale blur
-          const factor = Math.max(0.03, 0.16 - (state.strength / 50) * 0.12);
-          const bw = Math.max(4, Math.round(mw * factor));
-          const bh = Math.max(4, Math.round(mh * factor));
+          const factor = Math.max(0.03, 0.15 - (state.strength / 50) * 0.11);
+          const bw = Math.max(4, Math.round(mw * factor)), bh = Math.max(4, Math.round(mh * factor));
           fxCanvas.width = bw; fxCanvas.height = bh;
           fxCtx.imageSmoothingEnabled = true;
           fxCtx.drawImage(srcEl, (mx / W) * srcEl.videoWidth, (my / H) * srcEl.videoHeight, (mw / W) * srcEl.videoWidth, (mh / H) * srcEl.videoHeight, 0, 0, bw, bh);
@@ -1235,116 +1579,346 @@
           targetCtx.drawImage(fxCanvas, 0, 0, bw, bh, mx, my, mw, mh);
         }
       } else if (state.style === 'emoji') {
-        const size = Math.max(mw, mh) * 0.96;
+        const size = Math.max(mw, mh) * 0.98;
         targetCtx.font = `${Math.round(size)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
-        targetCtx.textAlign = 'center';
-        targetCtx.textBaseline = 'middle';
-        targetCtx.fillText(state.emoji, trk.cx * W, trk.cy * H + size * 0.05);
+        targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
+        targetCtx.fillText(state.emoji, box.cx * W, box.cy * H + size * 0.05);
       } else if (state.style === 'sticker') {
         if (state.stickerImg) {
           const img = state.stickerImg;
           const ar = img.naturalWidth / img.naturalHeight;
-          const targetDim = Math.max(mw, mh) * 1.05;
-          let dw = targetDim, dh = targetDim;
-          if (ar > 1) dh = targetDim / ar; else dw = targetDim * ar;
-          targetCtx.drawImage(img, trk.cx * W - dw / 2, trk.cy * H - dh / 2, dw, dh);
+          const dim = Math.max(mw, mh) * 1.05;
+          let dw = dim, dh = dim;
+          if (ar > 1) dh = dim / ar; else dw = dim * ar;
+          targetCtx.drawImage(img, box.cx * W - dw / 2, box.cy * H - dh / 2, dw, dh);
         } else {
-          // Placeholder badge until user uploads a PNG
           clipMaskShape(targetCtx, mx, my, mw, mh, 'oval');
           targetCtx.fillStyle = 'rgba(255, 46, 76, 0.85)';
           targetCtx.fillRect(mx, my, mw, mh);
           targetCtx.fillStyle = '#fff';
           targetCtx.font = `700 ${Math.max(12, Math.round(mw * 0.17))}px "Space Grotesk", sans-serif`;
           targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
-          targetCtx.fillText('UPLOAD PNG', trk.cx * W, trk.cy * H);
+          targetCtx.fillText('UPLOAD PNG', box.cx * W, box.cy * H);
         }
       }
 
       targetCtx.restore();
     }
 
-    function drawFrame(targetCtx, srcEl, W, H, trackList, showGuides = false) {
+    function renderFrameAt(targetCtx, srcEl, W, H, tSec, drawGuides = false) {
       targetCtx.clearRect(0, 0, W, H);
       targetCtx.drawImage(srcEl, 0, 0, W, H);
 
-      for (const trk of trackList) {
-        if (shouldRedactTrack(trk)) {
-          applyFaceMask(targetCtx, srcEl, W, H, trk);
-        }
+      for (const trk of state.tracks) {
+        if (!trk.hidden) continue;
+        const box = getTrackBoxAt(trk, tSec);
+        if (box) applyMask(targetCtx, srcEl, W, H, box, trk.kind);
       }
 
-      // Draw interactive click guides ONLY in preview when user is picking faces
-      if (showGuides && state.targetMode !== 'all') {
-        for (const trk of trackList) {
-          const mw = trk.w * W * state.padding;
-          const mh = trk.h * H * state.padding * 1.12;
-          const mx = trk.cx * W - mw / 2;
-          const my = trk.cy * H - mh / 2;
-          const redacted = shouldRedactTrack(trk);
+      if (drawGuides && state.showGuides) {
+        for (const trk of state.tracks) {
+          const box = getTrackBoxAt(trk, tSec);
+          if (!box) continue;
+          const { mx, my, mw, mh } = getMaskPixelBox(box, W, H, trk.kind);
+          const isSel = trk.id === state.selectedTrackId;
+          const col = trk.hidden ? (isSel ? '#FF2E4C' : 'rgba(255, 46, 76, 0.65)') : '#22C55E';
 
           targetCtx.save();
-          targetCtx.strokeStyle = redacted ? '#FF2E4C' : '#22C55E';
-          targetCtx.lineWidth = Math.max(2.5, W * 0.004);
-          targetCtx.setLineDash(redacted ? [] : [8, 6]);
+          targetCtx.strokeStyle = col;
+          targetCtx.lineWidth = isSel ? Math.max(3, W * 0.0045) : Math.max(2, W * 0.0025);
+          targetCtx.setLineDash(trk.hidden ? [] : [7, 5]);
           targetCtx.strokeRect(mx, my, mw, mh);
 
-          const label = redacted ? 'HIDDEN' : 'VISIBLE';
-          const fs = Math.max(12, Math.round(W * 0.018));
+          // Label tag
+          const fs = Math.max(11, Math.round(W * 0.017));
+          const lbl = `${trk.name}${trk.hidden ? '' : ' (KEPT)'}`;
           targetCtx.font = `700 ${fs}px Inter, sans-serif`;
-          const tw = targetCtx.measureText(label).width + 14;
-          targetCtx.fillStyle = redacted ? '#FF2E4C' : '#22C55E';
-          targetCtx.fillRect(mx, Math.max(0, my - fs - 10), tw, fs + 8);
+          const tw = targetCtx.measureText(lbl).width + 12;
+          targetCtx.fillStyle = col;
+          targetCtx.fillRect(mx, Math.max(0, my - fs - 8), tw, fs + 6);
           targetCtx.fillStyle = '#FFFFFF';
           targetCtx.textBaseline = 'middle';
-          targetCtx.fillText(label, mx + 7, Math.max(fs / 2 + 4, my - fs / 2 - 6));
+          targetCtx.fillText(lbl, mx + 6, Math.max(fs / 2 + 3, my - fs / 2 - 5));
+
+          // Corner resize handles on selected track (when paused)
+          if (isSel && !state.playing) {
+            const hs = Math.max(10, Math.round(W * 0.014));
+            targetCtx.fillStyle = '#FFFFFF';
+            targetCtx.strokeStyle = '#FF2E4C';
+            targetCtx.lineWidth = 2;
+            targetCtx.setLineDash([]);
+            [[mx, my], [mx + mw, my], [mx, my + mh], [mx + mw, my + mh]].forEach(([hx, hy]) => {
+              targetCtx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+              targetCtx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+            });
+          }
           targetCtx.restore();
         }
       }
     }
 
-    // 5. PREVIEW LOOP
-    let rafId = null;
-
-    function detectAndRenderCurrentFrame(resetFresh = false) {
-      if (!video.videoWidth || state.exporting) return;
-      const raw = detectRawFaces(video);
-      updateTracks(state.tracks, raw, video, resetFresh);
-      drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
-      const count = state.tracks.length;
-      const pill = $('faceCountPill');
-      pill.textContent = `${count} ${count === 1 ? 'face' : 'faces'} tracked`;
-      pill.classList.toggle('active', count > 0);
+    function renderCurrentPreview() {
+      if (!video.videoWidth) return;
+      renderFrameAt(ctx, video, canvas.width, canvas.height, video.currentTime, true);
+      const hiddenCnt = state.tracks.filter(t => t.hidden).length;
+      const pill = $('trackSummaryPill');
+      pill.textContent = `${state.tracks.length} ${state.tracks.length === 1 ? 'track' : 'tracks'} · ${hiddenCnt} hidden`;
+      pill.classList.toggle('active', hiddenCnt > 0);
     }
 
-    function previewLoop() {
-      if (!state.playing || state.exporting) return;
-      if (video.ended) {
-        stopPreview();
+    // 7. INTERACTIVE CANVAS: DRAW NEW ASSISTED BOX + DRAG/RESIZE EXISTING MASKS
+    let dragOp = null;
+
+    function getNormPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: clamp((e.clientX - r.left) / r.width, 0, 1),
+        y: clamp((e.clientY - r.top) / r.height, 0, 1)
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (!state.file || state.busy) return;
+      stopPreview();
+      const pt = getNormPt(e);
+      const t = video.currentTime;
+      canvas.setPointerCapture(e.pointerId);
+
+      // Mode A: Drawing a brand-new Assisted Box
+      if (state.drawMode) {
+        dragOp = { type: 'draw', startX: pt.x, startY: pt.y, curX: pt.x, curY: pt.y };
         return;
       }
-      detectAndRenderCurrentFrame(false);
+
+      // Mode B: Check corner resize handles of selected track first
+      const sel = state.tracks.find(tr => tr.id === state.selectedTrackId);
+      if (sel) {
+        const box = getTrackBoxAt(sel, t);
+        if (box) {
+          const pad = sel.kind === 'face' ? state.padding : 1.0;
+          const ab = sel.kind === 'face' ? 1.12 : 1.0;
+          const hw = (box.w * pad) / 2, hh = (box.h * pad * ab) / 2;
+          const corners = [
+            { id: 'tl', x: box.cx - hw, y: box.cy - hh },
+            { id: 'tr', x: box.cx + hw, y: box.cy - hh },
+            { id: 'bl', x: box.cx - hw, y: box.cy + hh },
+            { id: 'br', x: box.cx + hw, y: box.cy + hh }
+          ];
+          for (const c of corners) {
+            if (Math.hypot(pt.x - c.x, pt.y - c.y) < 0.045) {
+              dragOp = { type: 'resize', trk: sel, startBox: { ...box }, startPt: pt, pad, ab };
+              return;
+            }
+          }
+        }
+      }
+
+      // Mode C: Click/Drag any visible track box
+      for (let i = state.tracks.length - 1; i >= 0; i--) {
+        const trk = state.tracks[i];
+        const box = getTrackBoxAt(trk, t);
+        if (!box) continue;
+        const pad = trk.kind === 'face' ? state.padding : 1.0;
+        const ab = trk.kind === 'face' ? 1.12 : 1.0;
+        if (Math.abs(pt.x - box.cx) <= (box.w * pad) / 2 && Math.abs(pt.y - box.cy) <= (box.h * pad * ab) / 2) {
+          state.selectedTrackId = trk.id;
+          dragOp = { type: 'move', trk, offsetX: box.cx - pt.x, offsetY: box.cy - pt.y, box: { ...box } };
+          renderTrackList();
+          renderCurrentPreview();
+          return;
+        }
+      }
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!dragOp) return;
+      const pt = getNormPt(e);
+      const t = video.currentTime;
+
+      if (dragOp.type === 'draw') {
+        dragOp.curX = pt.x; dragOp.curY = pt.y;
+        renderCurrentPreview();
+        const x = Math.min(dragOp.startX, dragOp.curX) * canvas.width;
+        const y = Math.min(dragOp.startY, dragOp.curY) * canvas.height;
+        const w = Math.abs(dragOp.curX - dragOp.startX) * canvas.width;
+        const h = Math.abs(dragOp.curY - dragOp.startY) * canvas.height;
+        ctx.save();
+        ctx.strokeStyle = '#FF2E4C'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]);
+        ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = 'rgba(255, 46, 76, 0.16)';
+        ctx.fillRect(x, y, w, h);
+        ctx.restore();
+      } else if (dragOp.type === 'move') {
+        const box = { ...dragOp.box, cx: clamp(pt.x + dragOp.offsetX, 0.02, 0.98), cy: clamp(pt.y + dragOp.offsetY, 0.02, 0.98) };
+        setTrackKeyframe(dragOp.trk, t, box);
+        renderCurrentPreview();
+      } else if (dragOp.type === 'resize') {
+        const dx = Math.abs(pt.x - dragOp.startBox.cx) * 2 / dragOp.pad;
+        const dy = Math.abs(pt.y - dragOp.startBox.cy) * 2 / (dragOp.pad * dragOp.ab);
+        const box = { ...dragOp.startBox, w: clamp(dx, 0.03, 0.85), h: clamp(dy, 0.03, 0.85) };
+        setTrackKeyframe(dragOp.trk, t, box);
+        renderCurrentPreview();
+      }
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      if (!dragOp) return;
+      const op = dragOp;
+      dragOp = null;
+
+      if (op.type === 'draw') {
+        const w = Math.max(0.06, Math.abs(op.curX - op.startX));
+        const h = Math.max(0.06, Math.abs(op.curY - op.startY));
+        const cx = (op.startX + op.curX) / 2;
+        const cy = (op.startY + op.curY) / 2;
+        const t = video.currentTime;
+
+        grabUprightFrame(768);
+        const { thumbUrl, sig } = captureThumbAndSig({ cx, cy, w, h });
+        const manualNum = state.tracks.filter(x => x.kind === 'manual').length + 1;
+        const trk = {
+          id: state.nextTrackId++,
+          name: `Box #${manualNum}`,
+          kind: 'manual',
+          hidden: true,
+          thumbUrl,
+          sig,
+          frames: [{ t, cx, cy, w, h, manual: true }]
+        };
+        state.tracks.push(trk);
+        state.selectedTrackId = trk.id;
+        setDrawMode(false);
+        renderTrackList();
+        renderCurrentPreview();
+        showToast(`${trk.name} added! Hit "Auto-Follow" on its card or scrub & drag to keyframe.`);
+      } else {
+        renderTrackList();
+      }
+    });
+
+    function setDrawMode(on) {
+      state.drawMode = on;
+      $('drawBanner').classList.toggle('visible', on);
+      $('addBoxBtn').classList.toggle('active-tool', on);
+      canvas.classList.toggle('drawing', on);
+    }
+
+    // 8. TRACK LIST UI
+    function renderTrackList() {
+      const list = $('trackList');
+      if (!state.tracks.length) {
+        list.innerHTML = `<div class="track-empty">Click <strong>Auto-Scan Faces</strong> to detect everyone, or <strong>+ Add Assisted Box</strong> to lock onto any face or object.</div>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      for (const trk of state.tracks) {
+        const isSel = trk.id === state.selectedTrackId;
+        const t0 = trk.frames[0]?.t ?? 0;
+        const t1 = trk.frames[trk.frames.length - 1]?.t ?? t0;
+        const el = document.createElement('div');
+        el.className = 'track-item' + (isSel ? ' selected' : '');
+        el.innerHTML = `
+          <div class="track-row">
+            <img class="track-thumb" src="${trk.thumbUrl}" alt="" />
+            <div class="track-info">
+              <div class="track-name">
+                ${trk.name}
+                <span class="track-kind">${trk.kind === 'face' ? 'AUTO' : 'ASSISTED'}</span>
+              </div>
+              <div class="track-meta">${fmtTime(t0)} – ${fmtTime(t1)} · ${trk.frames.length} pts</div>
+            </div>
+            <button type="button" class="toggle-hide-btn ${trk.hidden ? 'is-hidden' : 'is-visible'}">
+              ${trk.hidden ? 'Hidden' : 'Visible'}
+            </button>
+          </div>
+          ${isSel ? `
+            <div class="track-actions">
+              <button type="button" class="mini-btn accent btn-follow">Auto-Follow &rarr;</button>
+              <button type="button" class="mini-btn btn-jump">Jump</button>
+              <button type="button" class="mini-btn btn-trim-end">End Here</button>
+              <button type="button" class="mini-btn danger btn-del">Delete</button>
+            </div>
+          ` : ''}
+        `;
+
+        const selectAndJump = async () => {
+          state.selectedTrackId = trk.id;
+          renderTrackList();
+          if (!getTrackBoxAt(trk, video.currentTime)) {
+            stopPreview();
+            await seekVideoTo(video, t0);
+            $('scrubber').value = video.currentTime;
+            $('timecode').textContent = `${fmtTime(video.currentTime)} / ${fmtTime(state.duration)}`;
+          }
+          renderCurrentPreview();
+        };
+
+        el.querySelector('.track-thumb').addEventListener('click', selectAndJump);
+        el.querySelector('.track-info').addEventListener('click', selectAndJump);
+        el.querySelector('.toggle-hide-btn').addEventListener('click', () => {
+          trk.hidden = !trk.hidden;
+          renderTrackList();
+          renderCurrentPreview();
+        });
+
+        if (isSel) {
+          el.querySelector('.btn-follow').addEventListener('click', () => autoFollowTrackForward(trk));
+          el.querySelector('.btn-jump').addEventListener('click', async () => {
+            stopPreview();
+            await seekVideoTo(video, t0);
+            $('scrubber').value = video.currentTime;
+            $('timecode').textContent = `${fmtTime(video.currentTime)} / ${fmtTime(state.duration)}`;
+            renderCurrentPreview();
+          });
+          el.querySelector('.btn-trim-end').addEventListener('click', () => {
+            const cutT = video.currentTime;
+            const kept = trk.frames.filter(f => f.t <= cutT + 0.05);
+            if (kept.length) {
+              trk.frames = kept;
+              renderTrackList();
+              renderCurrentPreview();
+              showToast(`${trk.name} now ends at ${fmtTime(cutT)}`);
+            }
+          });
+          el.querySelector('.btn-del').addEventListener('click', () => {
+            state.tracks = state.tracks.filter(x => x.id !== trk.id);
+            state.selectedTrackId = state.tracks[0]?.id ?? null;
+            renderTrackList();
+            renderCurrentPreview();
+          });
+        }
+
+        list.appendChild(el);
+      }
+    }
+
+    // 9. PLAYBACK LOOP (Smooth 60fps reading pre-scanned tracks)
+    let rafId = null;
+
+    function previewTick() {
+      if (!state.playing || state.busy) return;
+      if (video.ended) { stopPreview(); return; }
+      renderCurrentPreview();
       $('scrubber').value = video.currentTime;
       $('timecode').textContent = `${fmtTime(video.currentTime)} / ${fmtTime(state.duration)}`;
-      rafId = requestAnimationFrame(previewLoop);
+      rafId = requestAnimationFrame(previewTick);
     }
 
     function startPreview() {
-      if (!state.file || state.exporting) return;
-      if (video.currentTime >= state.duration - 0.05) {
-        video.currentTime = 0;
-        state.tracks.length = 0;
-      }
+      if (!state.file || state.busy) return;
+      setDrawMode(false);
+      if (video.currentTime >= state.duration - 0.05) video.currentTime = 0;
       video.muted = !state.keepAudio;
       video.play().then(() => {
         state.playing = true;
         $('playBtn').innerHTML = '&#10074;&#10074;';
-        rafId = requestAnimationFrame(previewLoop);
+        rafId = requestAnimationFrame(previewTick);
       }).catch(() => {
-        video.muted = true;
-        video.play();
+        video.muted = true; video.play();
         state.playing = true;
         $('playBtn').innerHTML = '&#10074;&#10074;';
-        rafId = requestAnimationFrame(previewLoop);
+        rafId = requestAnimationFrame(previewTick);
       });
     }
 
@@ -1355,37 +1929,10 @@
       $('playBtn').innerHTML = '&#9654;';
     }
 
-    // Click directly on preview canvas to select/deselect faces
-    canvas.addEventListener('click', e => {
-      if (state.targetMode === 'all' || !state.tracks.length || state.exporting) return;
-      const rect = canvas.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
-
-      let hit = null, bestD = 0.22;
-      for (const trk of state.tracks) {
-        const d = Math.hypot(trk.cx - nx, trk.cy - ny);
-        const inside = Math.abs(nx - trk.cx) <= (trk.w * state.padding) * 0.65 && Math.abs(ny - trk.cy) <= (trk.h * state.padding) * 0.65;
-        if ((inside || d < bestD) && d < bestD) { bestD = d; hit = trk; }
-      }
-      if (!hit) return;
-
-      hit.selected = !hit.selected;
-      if (hit.selected) {
-        const sig = sampleFaceSignature(video, hit);
-        state.selectedSeeds.push({ cx: hit.cx, cy: hit.cy, sig });
-        showToast(state.targetMode === 'only' ? 'Face locked to HIDE' : 'Face locked to KEEP visible');
-      } else {
-        // Remove closest seed
-        state.selectedSeeds = state.selectedSeeds.filter(s => Math.hypot(s.cx - hit.cx, s.cy - hit.cy) > 0.16);
-      }
-      drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
-    });
-
-    // 6. VIDEO LOADING
+    // 10. VIDEO UPLOAD
     function handleVideoFile(file) {
       if (!file || !file.type.startsWith('video/')) {
-        showToast('Please select a valid video file (.mp4, .mov, .webm)');
+        showToast('Please select a valid video (.mp4, .mov, .webm)');
         return;
       }
       stopPreview();
@@ -1393,25 +1940,20 @@
       state.file = file;
       state.fileUrl = URL.createObjectURL(file);
       state.tracks = [];
-      state.selectedSeeds = [];
+      state.selectedTrackId = null;
+      setDrawMode(false);
 
       video.src = state.fileUrl;
       video.load();
-      video.onloadedmetadata = () => {
+      video.onloadedmetadata = async () => {
         state.duration = video.duration || 0;
-        if (state.duration > 120) {
-          showToast('Heads-up: clips over 2 mins may take a while locally.');
-        }
-        // Size preview canvas cleanly
         const maxPrev = 960;
         let pw = video.videoWidth, ph = video.videoHeight;
         if (Math.max(pw, ph) > maxPrev) {
           const s = maxPrev / Math.max(pw, ph);
-          pw = Math.round(pw * s);
-          ph = Math.round(ph * s);
+          pw = Math.round(pw * s); ph = Math.round(ph * s);
         }
-        canvas.width = pw;
-        canvas.height = ph;
+        canvas.width = pw; canvas.height = ph;
 
         $('scrubber').max = state.duration;
         $('scrubber').value = 0;
@@ -1420,42 +1962,22 @@
         $('dropzone').style.display = 'none';
         $('workspace').classList.add('visible');
 
-        video.currentTime = Math.min(0.05, state.duration * 0.05);
+        await seekVideoTo(video, Math.min(0.05, state.duration * 0.05));
+        renderTrackList();
+        renderCurrentPreview();
+        if (state.aiReady) runAutoScan();
       };
       video.onseeked = () => {
-        if (!state.exporting && !state.playing) {
-          detectAndRenderCurrentFrame(true);
-        }
+        if (!state.busy && !state.playing) renderCurrentPreview();
       };
     }
 
-    // 7. TRUE FRAME-BY-FRAME MP4 EXPORT (WebCodecs + mp4-muxer, with MediaRecorder fallback)
-    function seekVideoTo(v, tSec) {
-      return new Promise(resolve => {
-        if (Math.abs(v.currentTime - tSec) < 0.002 && v.readyState >= 2) return resolve();
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          v.removeEventListener('seeked', finish);
-          clearTimeout(timer);
-          resolve();
-        };
-        const timer = setTimeout(finish, 900);
-        v.addEventListener('seeked', finish, { once: true });
-        v.currentTime = Math.min(tSec, Math.max(0, (v.duration || tSec) - 0.001));
-      });
-    }
-
+    // 11. TRUE FRAME-BY-FRAME MP4 EXPORT (100% WYSIWYG from Tracks!)
     async function pickVideoCodecConfig(w, h, fps) {
       const bitrate = Math.min(10_000_000, Math.max(2_500_000, Math.round(w * h * fps * 0.14)));
-      const candidates = ['avc1.64002A', 'avc1.640028', 'avc1.4D4028', 'avc1.42E01F'];
-      for (const codec of candidates) {
+      for (const codec of ['avc1.64002A', 'avc1.640028', 'avc1.4D4028', 'avc1.42E01F']) {
         const cfg = { codec, width: w, height: h, bitrate, framerate: fps };
-        try {
-          const sup = await VideoEncoder.isConfigSupported(cfg);
-          if (sup.supported) return cfg;
-        } catch {}
+        try { const sup = await VideoEncoder.isConfigSupported(cfg); if (sup.supported) return cfg; } catch {}
       }
       return null;
     }
@@ -1464,297 +1986,174 @@
       if (!state.keepAudio || typeof AudioEncoder === 'undefined') return null;
       try {
         const actx = new (window.AudioContext || window.webkitAudioContext)();
-        const buf = await file.arrayBuffer();
-        const decoded = await actx.decodeAudioData(buf);
+        const decoded = await actx.decodeAudioData(await file.arrayBuffer());
         await actx.close();
         const ch = Math.min(2, decoded.numberOfChannels);
-        const sr = decoded.sampleRate;
-        const cfg = { codec: 'mp4a.40.2', numberOfChannels: ch, sampleRate: sr, bitrate: 128000 };
+        const cfg = { codec: 'mp4a.40.2', numberOfChannels: ch, sampleRate: decoded.sampleRate, bitrate: 128000 };
         const sup = await AudioEncoder.isConfigSupported(cfg);
-        if (!sup.supported) return null;
-        return { buffer: decoded, config: cfg };
-      } catch {
-        return null; // Silent video or unsupported audio codec -> export clean video-only MP4
-      }
+        return sup.supported ? { buffer: decoded, config: cfg } : null;
+      } catch { return null; }
     }
 
-    async function exportWithWebCodecs() {
-      const fps = state.exportFps;
-      let outW = video.videoWidth, outH = video.videoHeight;
-      const maxShort = 1080;
-      if (Math.min(outW, outH) > maxShort) {
-        const sc = maxShort / Math.min(outW, outH);
-        outW = Math.round(outW * sc);
-        outH = Math.round(outH * sc);
+    async function exportMP4() {
+      if (!state.file || state.busy) return;
+      if (!state.tracks.some(t => t.hidden)) {
+        showToast('No hidden tracks yet — run Auto-Scan Faces or add an Assisted Box first.');
+        return;
       }
-      outW = Math.max(2, outW - (outW % 2));
-      outH = Math.max(2, outH - (outH % 2));
-
-      const vCfg = await pickVideoCodecConfig(outW, outH, fps);
-      if (!vCfg) return false;
-
-      const exportCanvas = document.createElement('canvas');
-      exportCanvas.width = outW;
-      exportCanvas.height = outH;
-      const ectx = exportCanvas.getContext('2d');
-
-      $('exportLabel').textContent = 'Reading audio track...';
-      const audioInfo = await decodeSourceAudio(state.file);
-
-      const muxerOpts = {
-        target: new ArrayBufferTarget(),
-        video: { codec: 'avc', width: outW, height: outH },
-        fastStart: 'in-memory',
-        firstTimestampBehavior: 'offset'
-      };
-      if (audioInfo) {
-        muxerOpts.audio = {
-          codec: 'aac',
-          numberOfChannels: audioInfo.config.numberOfChannels,
-          sampleRate: audioInfo.config.sampleRate
-        };
-      }
-      const muxer = new Muxer(muxerOpts);
-
-      let encodeError = null;
-      const videoEncoder = new VideoEncoder({
-        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
-        error: e => { encodeError = e; }
-      });
-      videoEncoder.configure(vCfg);
-
-      let audioEncoder = null;
-      if (audioInfo) {
-        audioEncoder = new AudioEncoder({
-          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
-          error: e => { console.warn('AudioEncoder warning:', e); }
-        });
-        audioEncoder.configure(audioInfo.config);
-      }
-
-      const totalFrames = Math.max(1, Math.floor(state.duration * fps));
-      const frameDurUs = Math.round(1_000_000 / fps);
-      const exportTracks = [];
-
-      // Step cleanly frame-by-frame (zero dropped frames, exact timestamps!)
-      for (let i = 0; i < totalFrames; i++) {
-        if (state.cancelExport || encodeError) break;
-
-        const tSec = i / fps;
-        await seekVideoTo(video, tSec);
-
-        const raw = detectRawFaces(video);
-        updateTracks(exportTracks, raw, video, i === 0);
-        drawFrame(ectx, video, outW, outH, exportTracks, false);
-
-        // Mirror progress to preview canvas every 4 frames so user sees it working live
-        if (i % 4 === 0) {
-          ctx.drawImage(exportCanvas, 0, 0, canvas.width, canvas.height);
-        }
-
-        while (videoEncoder.encodeQueueSize > 8) {
-          await new Promise(r => setTimeout(r, 12));
-        }
-
-        const frame = new VideoFrame(exportCanvas, {
-          timestamp: i * frameDurUs,
-          duration: frameDurUs
-        });
-        videoEncoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
-        frame.close();
-
-        const pct = Math.round(((i + 1) / totalFrames) * (audioInfo ? 88 : 96));
-        $('exportFill').style.width = `${pct}%`;
-        $('exportLabel').textContent = `Redacting frame ${i + 1} / ${totalFrames} (${pct}%)`;
-      }
-
-      if (state.cancelExport || encodeError) {
-        try { videoEncoder.close(); } catch {}
-        try { if (audioEncoder) audioEncoder.close(); } catch {}
-        if (encodeError) throw encodeError;
-        return true;
-      }
-
-      // Encode original audio track into MP4
-      if (audioInfo && audioEncoder) {
-        $('exportLabel').textContent = 'Muxing audio track...';
-        const ab = audioInfo.buffer;
-        const ch = audioInfo.config.numberOfChannels;
-        const sr = audioInfo.config.sampleRate;
-        const maxSamples = Math.min(ab.length, Math.ceil(state.duration * sr));
-        const chunkLen = 2048;
-
-        for (let offset = 0; offset < maxSamples; offset += chunkLen) {
-          if (state.cancelExport) break;
-          const count = Math.min(chunkLen, maxSamples - offset);
-          const planar = new Float32Array(count * ch);
-          for (let c = 0; c < ch; c++) {
-            const chanData = ab.getChannelData(Math.min(c, ab.numberOfChannels - 1));
-            planar.set(chanData.subarray(offset, offset + count), c * count);
-          }
-          const ad = new AudioData({
-            format: 'f32-planar',
-            sampleRate: sr,
-            numberOfFrames: count,
-            numberOfChannels: ch,
-            timestamp: Math.round((offset / sr) * 1_000_000),
-            data: planar
-          });
-          audioEncoder.encode(ad);
-          ad.close();
-        }
-        await audioEncoder.flush();
-        audioEncoder.close();
-      }
-
-      $('exportLabel').textContent = 'Finalizing clean MP4...';
-      $('exportFill').style.width = '98%';
-      await videoEncoder.flush();
-      videoEncoder.close();
-      muxer.finalize();
-
-      const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
-      const dlUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const baseName = (state.file.name || 'video').replace(/\.[^.]+$/, '').replace(/[^a-z0-9-_]+/gi, '-');
-      a.href = dlUrl;
-      a.download = `${baseName}-redacted.mp4`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(dlUrl), 8000);
-
-      $('exportFill').style.width = '100%';
-      showToast('Clean MP4 downloaded!');
-      return true;
-    }
-
-    // Fallback for browsers without WebCodecs VideoEncoder (e.g. older Firefox)
-    async function exportWithMediaRecorderFallback() {
-      $('exportLabel').textContent = 'Recording video (fallback mode)...';
-      const stream = canvas.captureStream(state.exportFps);
-      const mime = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
-      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-      const rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 6000000 });
-      const chunks = [];
-      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-
-      const doneP = new Promise(res => { rec.onstop = res; });
-      await seekVideoTo(video, 0);
-      state.tracks.length = 0;
-      rec.start();
-      video.muted = true;
-      await video.play();
-
-      while (!video.ended && !state.cancelExport) {
-        const raw = detectRawFaces(video);
-        updateTracks(state.tracks, raw, video, false);
-        drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, false);
-        const pct = Math.min(99, Math.round((video.currentTime / Math.max(0.1, state.duration)) * 100));
-        $('exportFill').style.width = `${pct}%`;
-        $('exportLabel').textContent = `Recording ${pct}%...`;
-        await new Promise(r => requestAnimationFrame(r));
-      }
-      video.pause();
-      rec.stop();
-      await doneP;
-      stream.getTracks().forEach(t => t.stop());
-
-      if (!state.cancelExport) {
-        const url = URL.createObjectURL(new Blob(chunks, { type: mime || 'video/webm' }));
-        const a = document.createElement('a');
-        a.href = url; a.download = `video-redacted.${ext}`; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-        showToast(`Redacted .${ext} downloaded!`);
-      }
-    }
-
-    async function startExport() {
-      if (!state.file || state.exporting) return;
-      if (!state.aiReady) { showToast('Wait a moment for Face AI to finish loading.'); return; }
       if (state.style === 'sticker' && !state.stickerImg) {
         showToast('Upload a PNG sticker first (or pick Blur / Pixelate / Emoji).');
         return;
       }
 
       stopPreview();
-      state.exporting = true;
-      state.cancelExport = false;
+      setDrawMode(false);
+      state.busy = true;
+      state.cancelFlag = false;
       $('exportBtn').disabled = true;
-      $('exportBtn').textContent = 'Exporting...';
-      $('exportStatus').classList.add('visible');
+      $('scanBtn').disabled = true;
+      $('exportProgress').classList.add('visible');
       $('exportFill').style.width = '0%';
 
       try {
-        let ok = false;
-        if (typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined') {
-          ok = await exportWithWebCodecs();
+        const fps = state.exportFps;
+        let outW = video.videoWidth, outH = video.videoHeight;
+        if (Math.min(outW, outH) > 1080) {
+          const sc = 1080 / Math.min(outW, outH);
+          outW = Math.round(outW * sc); outH = Math.round(outH * sc);
         }
-        if (!ok && !state.cancelExport) {
-          await exportWithMediaRecorderFallback();
+        outW = Math.max(2, outW - (outW % 2));
+        outH = Math.max(2, outH - (outH % 2));
+
+        const vCfg = (typeof VideoEncoder !== 'undefined') ? await pickVideoCodecConfig(outW, outH, fps) : null;
+        if (!vCfg) throw new Error('WebCodecs unavailable');
+
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = outW; exportCanvas.height = outH;
+        const ectx = exportCanvas.getContext('2d');
+
+        $('exportLabel').textContent = 'Reading audio track...';
+        const audioInfo = await decodeSourceAudio(state.file);
+
+        const muxerOpts = {
+          target: new ArrayBufferTarget(),
+          video: { codec: 'avc', width: outW, height: outH },
+          fastStart: 'in-memory',
+          firstTimestampBehavior: 'offset'
+        };
+        if (audioInfo) {
+          muxerOpts.audio = { codec: 'aac', numberOfChannels: audioInfo.config.numberOfChannels, sampleRate: audioInfo.config.sampleRate };
+        }
+        const muxer = new Muxer(muxerOpts);
+
+        let encodeErr = null;
+        const vEnc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { encodeErr = e; } });
+        vEnc.configure(vCfg);
+
+        let aEnc = null;
+        if (audioInfo) {
+          aEnc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => console.warn(e) });
+          aEnc.configure(audioInfo.config);
+        }
+
+        const totalFrames = Math.max(1, Math.floor(state.duration * fps));
+        const frameDurUs = Math.round(1_000_000 / fps);
+
+        for (let i = 0; i < totalFrames; i++) {
+          if (state.cancelFlag || encodeErr) break;
+          const tSec = i / fps;
+          await seekVideoTo(video, tSec);
+          renderFrameAt(ectx, video, outW, outH, tSec, false);
+
+          if (i % 4 === 0) ctx.drawImage(exportCanvas, 0, 0, canvas.width, canvas.height);
+          while (vEnc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 12));
+
+          const frame = new VideoFrame(exportCanvas, { timestamp: i * frameDurUs, duration: frameDurUs });
+          vEnc.encode(frame, { keyFrame: i % (fps * 2) === 0 });
+          frame.close();
+
+          const pct = Math.round(((i + 1) / totalFrames) * (audioInfo ? 88 : 96));
+          $('exportFill').style.width = `${pct}%`;
+          $('exportLabel').textContent = `Encoding ${i + 1} / ${totalFrames} (${pct}%)`;
+        }
+
+        if (state.cancelFlag || encodeErr) {
+          try { vEnc.close(); } catch {}
+          try { if (aEnc) aEnc.close(); } catch {}
+          if (encodeErr) throw encodeErr;
+        } else {
+          if (audioInfo && aEnc) {
+            $('exportLabel').textContent = 'Muxing audio...';
+            const ab = audioInfo.buffer, ch = audioInfo.config.numberOfChannels, sr = audioInfo.config.sampleRate;
+            const maxSamples = Math.min(ab.length, Math.ceil(state.duration * sr));
+            for (let off = 0; off < maxSamples; off += 2048) {
+              if (state.cancelFlag) break;
+              const count = Math.min(2048, maxSamples - off);
+              const planar = new Float32Array(count * ch);
+              for (let c = 0; c < ch; c++) planar.set(ab.getChannelData(Math.min(c, ab.numberOfChannels - 1)).subarray(off, off + count), c * count);
+              const ad = new AudioData({ format: 'f32-planar', sampleRate: sr, numberOfFrames: count, numberOfChannels: ch, timestamp: Math.round((off / sr) * 1_000_000), data: planar });
+              aEnc.encode(ad); ad.close();
+            }
+            await aEnc.flush(); aEnc.close();
+          }
+
+          $('exportLabel').textContent = 'Finalizing MP4...';
+          $('exportFill').style.width = '98%';
+          await vEnc.flush(); vEnc.close();
+          muxer.finalize();
+
+          const url = URL.createObjectURL(new Blob([muxer.target.buffer], { type: 'video/mp4' }));
+          const a = document.createElement('a');
+          const base = (state.file.name || 'video').replace(/\.[^.]+$/, '').replace(/[^a-z0-9-_]+/gi, '-');
+          a.href = url; a.download = `${base}-redacted.mp4`; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 8000);
+          $('exportFill').style.width = '100%';
+          showToast('Clean MP4 downloaded!');
         }
       } catch (err) {
         console.error(err);
-        showToast('Export error — try 24 FPS or a shorter clip.');
+        showToast('Export failed on this browser — try Chrome/Edge or 24 FPS.');
       } finally {
-        state.exporting = false;
+        state.busy = false;
         $('exportBtn').disabled = false;
-        $('exportBtn').textContent = 'Export Redacted MP4';
-        $('exportStatus').classList.remove('visible');
+        $('scanBtn').disabled = false;
+        $('exportProgress').classList.remove('visible');
         await seekVideoTo(video, 0.05);
-        detectAndRenderCurrentFrame(true);
+        renderCurrentPreview();
       }
     }
 
-    // 8. WIRE UI CONTROLS
+    // 12. WIRE CONTROLS
     const dz = $('dropzone');
-    $('videoInput').addEventListener('change', e => {
-      if (e.target.files[0]) handleVideoFile(e.target.files[0]);
-      e.target.value = '';
-    });
+    $('videoInput').addEventListener('change', e => { if (e.target.files[0]) handleVideoFile(e.target.files[0]); e.target.value = ''; });
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
-    dz.addEventListener('drop', e => {
-      e.preventDefault(); dz.classList.remove('dragover');
-      if (e.dataTransfer.files[0]) handleVideoFile(e.dataTransfer.files[0]);
-    });
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleVideoFile(e.dataTransfer.files[0]); });
 
-    $('changeVideoBtn').addEventListener('click', () => {
-      stopPreview();
-      $('videoInput').click();
-    });
-
+    $('changeVideoBtn').addEventListener('click', () => { stopPreview(); $('videoInput').click(); });
     $('playBtn').addEventListener('click', () => state.playing ? stopPreview() : startPreview());
-
     $('scrubber').addEventListener('input', e => {
-      if (state.exporting) return;
+      if (state.busy) return;
       stopPreview();
       const t = parseFloat(e.target.value);
       video.currentTime = t;
       $('timecode').textContent = `${fmtTime(t)} / ${fmtTime(state.duration)}`;
     });
 
-    // Target Mode buttons
-    document.querySelectorAll('[data-target]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.targetMode = btn.dataset.target;
-        document.querySelectorAll('[data-target]').forEach(b => b.classList.toggle('active', b === btn));
-        const showHint = state.targetMode !== 'all';
-        $('selectHint').classList.toggle('visible', showHint);
-        canvas.classList.toggle('selectable', showHint);
-        $('selectHintText').textContent = state.targetMode === 'only'
-          ? 'Tap face(s) on the video to HIDE only them.'
-          : 'Tap your face on the video to KEEP visible (hides everyone else).';
-        drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
-      });
-    });
+    $('scanBtn').addEventListener('click', runAutoScan);
+    $('cancelScanBtn').addEventListener('click', () => { state.cancelFlag = true; });
+    $('cancelExportBtn').addEventListener('click', () => { state.cancelFlag = true; });
+    $('addBoxBtn').addEventListener('click', () => { stopPreview(); setDrawMode(!state.drawMode); });
+    $('cancelDrawBtn').addEventListener('click', () => setDrawMode(false));
 
-    $('clearTargetsBtn').addEventListener('click', () => {
-      state.selectedSeeds = [];
-      state.tracks.forEach(t => { t.selected = false; });
-      drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
-      showToast('Cleared selected faces');
-    });
+    $('hideAllBtn').addEventListener('click', () => { state.tracks.forEach(t => { t.hidden = true; }); renderTrackList(); renderCurrentPreview(); });
+    $('showAllBtn').addEventListener('click', () => { state.tracks.forEach(t => { t.hidden = false; }); renderTrackList(); renderCurrentPreview(); });
 
-    // Style buttons
+    $('deepScanToggle').addEventListener('change', e => { state.deepScan = e.target.checked; });
+    $('bridgeToggle').addEventListener('change', e => { state.bridgeTurns = e.target.checked; renderCurrentPreview(); });
+    $('guidesToggle').addEventListener('change', e => { state.showGuides = e.target.checked; renderCurrentPreview(); });
+    $('audioToggle').addEventListener('change', e => { state.keepAudio = e.target.checked; video.muted = !state.keepAudio; });
+
     document.querySelectorAll('[data-style]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.style = btn.dataset.style;
@@ -1765,7 +2164,7 @@
         $('strengthRow').style.display = (state.style === 'blur' || state.style === 'pixelate') ? 'flex' : 'none';
         $('strengthTitle').textContent = state.style === 'pixelate' ? 'Pixel Block Size' : 'Blur Strength';
         $('strengthVal').textContent = state.style === 'pixelate' ? `${state.strength}` : `${state.strength}px`;
-        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+        renderCurrentPreview();
       });
     });
 
@@ -1773,7 +2172,7 @@
       btn.addEventListener('click', () => {
         state.emoji = btn.dataset.emoji;
         document.querySelectorAll('[data-emoji]').forEach(b => b.classList.toggle('active', b === btn));
-        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+        renderCurrentPreview();
       });
     });
 
@@ -1783,10 +2182,9 @@
       const img = new Image();
       img.onload = () => {
         state.stickerImg = img;
-        $('stickerThumb').src = url;
-        $('stickerThumb').classList.add('show');
+        $('stickerThumb').src = url; $('stickerThumb').classList.add('show');
         $('stickerLabel').textContent = f.name.slice(0, 22);
-        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+        renderCurrentPreview();
       };
       img.src = url;
     });
@@ -1795,33 +2193,20 @@
       btn.addEventListener('click', () => {
         state.shape = btn.dataset.shape;
         document.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('active', b === btn));
-        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+        renderCurrentPreview();
       });
     });
 
     $('padSlider').addEventListener('input', e => {
       state.padding = parseFloat(e.target.value);
       $('padVal').textContent = `${state.padding.toFixed(2)}x`;
-      if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      renderCurrentPreview();
     });
 
     $('strengthSlider').addEventListener('input', e => {
       state.strength = parseInt(e.target.value, 10);
       $('strengthVal').textContent = state.style === 'pixelate' ? `${state.strength}` : `${state.strength}px`;
-      if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
-    });
-
-    $('confSlider').addEventListener('input', e => {
-      state.minConf = parseFloat(e.target.value);
-      const lbl = state.minConf <= 0.3 ? 'Max' : state.minConf <= 0.45 ? 'High' : 'Strict';
-      $('confVal').textContent = lbl;
-      if (state.file && !state.playing) detectAndRenderCurrentFrame(true);
-    });
-
-    $('flickerToggle').addEventListener('change', e => { state.antiFlicker = e.target.checked; });
-    $('audioToggle').addEventListener('change', e => {
-      state.keepAudio = e.target.checked;
-      video.muted = !state.keepAudio;
+      renderCurrentPreview();
     });
 
     document.querySelectorAll('[data-fps]').forEach(btn => {
@@ -1831,13 +2216,8 @@
       });
     });
 
-    $('exportBtn').addEventListener('click', startExport);
-    $('cancelExportBtn').addEventListener('click', () => {
-      state.cancelExport = true;
-      showToast('Export cancelled');
-    });
+    $('exportBtn').addEventListener('click', exportMP4);
 
-    // Boot Face AI immediately on page load
     initFaceAI();
   </script>
 </body>
