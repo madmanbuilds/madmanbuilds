@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safe Video Redactor — Free Auto Face Blur &amp; Custom Sticker Tracker | Madman Builds</title>
+  <meta name="description" content="Automatically track and blur, pixelate, black out, or put custom stickers over faces in any video—100% locally in your browser. Zero uploads, zero watermarks, zero signups." />
+  <link rel="canonical" href="https://madmanbuilds.com/redact-video/" />
+
+  <!-- Open Graph & X Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Madman Builds" />
+  <meta property="og:title" content="Safe Video Redactor — Auto Face Blur &amp; Custom Stickers (100% Local)" />
+  <meta property="og:description" content="Automatically track and redact faces in videos with blur, pixelation, blackout, emojis, or custom PNG stickers. Zero uploads, zero watermarks." />
+  <meta property="og:url" content="https://madmanbuilds.com/redact-video/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@madmanbuilds" />
+  <meta name="twitter:title" content="Safe Video Redactor — Free Browser Face Tracker" />
+  <meta name="twitter:description" content="Blur, pixelate, black out, or sticker-track faces in videos locally in your browser. Zero uploads, zero watermarks, real MP4 export." />
+
+  <!-- Google Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Safe Video Redactor — Local Auto Face Blur & Sticker Tracker",
+        "url": "https://madmanbuilds.com/redact-video/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and modern browser (Chrome, Edge, Safari)",
+        "description": "Free browser-based video face redaction tool. Automatically detects and tracks faces to apply blur, pixelation, solid blackout, emojis, or custom PNG stickers with MP4 export and zero server uploads.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my video ever get uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Both the AI face detection model and the MP4 video encoder run 100% locally inside your browser tab. Your footage never leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I blur everyone else while keeping my own face visible?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Switch Target Mode to 'Keep Selected', pause near the start of your clip, and click your own face. The tracker will leave your face clear and redact every other face automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my own logo or transparent PNG sticker over faces?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pick 'Sticker' under Mask Style and upload any PNG, WebP, or JPG image. It automatically scales and follows each face across frames."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What video length works best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because encoding happens locally in browser memory, short social clips under 60–90 seconds export fastest and most reliably on both laptops and phones."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Dark Tech Crimson Favicon (White M + Crimson Eyes) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23FF2E4C' stroke-width='2.5' stroke-opacity='0.8'/%3E%3Cg transform='translate(32,32.5) scale(0.072)'%3E%3Cpath d='M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z' fill='%23F4F4F8'/%3E%3Cpath d='M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z' fill='%23FF2E4C'/%3E%3Cpath d='M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z' fill='%23FF2E4C'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #13131b;
+      --surface-hover: #1b1b26;
+      --border: #252534;
+      --border-hover: rgba(255, 46, 76, 0.55);
+      --text: #f4f4f8;
+      --muted: #9898aa;
+      --accent: #ff2e4c;
+      --accent-soft: rgba(255, 46, 76, 0.14);
+      --accent-glow: #ff6b81;
+      --green: #22c55e;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 46, 76, 0.16), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header — Exact OG Match */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 24px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.025em;
+    }
+    .logo svg { width: 32px; height: 30px; display: block; }
+    .logo .sub-accent { color: var(--accent); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .nav-btn {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(19, 19, 27, 0.78);
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover { color: var(--text); border-color: var(--border-hover); background: var(--surface-hover); }
+
+    /* Hero */
+    .hero { padding: 14px 0 22px; }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.38);
+      color: #ffb3bf;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(19, 19, 27, 0.85);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .ai-pill.ready { color: #4ade80; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.08); }
+    .ai-pill.err { color: var(--accent-glow); border-color: rgba(255, 46, 76, 0.45); }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+
+    .cross-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-glow);
+    }
+    .cross-link:hover { text-decoration: underline; }
+
+    /* Cards & Dropzone */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 52px 24px;
+      text-align: center;
+      cursor: pointer;
+      background: #0e0e15;
+      transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(255, 46, 76, 0.06);
+    }
+    .dropzone input { display: none; }
+    .drop-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 46, 76, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--accent-glow);
+    }
+    .dropzone h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .dropzone p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .drop-meta {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .drop-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #c8c8d8;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Workspace Layout */
+    .workspace {
+      display: none;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .workspace.visible { display: grid; }
+
+    /* Stage */
+    .stage-card {
+      background: #0e0e15;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    .face-count-pill {
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .face-count-pill.active {
+      background: var(--accent-soft);
+      border-color: rgba(255, 46, 76, 0.45);
+      color: #ffb3bf;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #060609;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    canvas#preview {
+      max-width: 100%;
+      max-height: 540px;
+      width: auto;
+      height: auto;
+      display: block;
+      cursor: default;
+    }
+    canvas#preview.selectable { cursor: pointer; }
+
+    .select-hint {
+      display: none;
+      font-size: 0.78rem;
+      color: #ffb3bf;
+      background: rgba(255, 46, 76, 0.12);
+      border: 1px solid rgba(255, 46, 76, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .select-hint.visible { display: flex; }
+
+    /* Transport */
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .play-btn:hover { border-color: var(--accent); color: var(--accent-glow); }
+
+    .scrubber {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .timecode {
+      font-family: 'Space Grotesk', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-width: 88px;
+      text-align: right;
+    }
+
+    /* Controls Sidebar */
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ctrl-box {
+      background: #0e0e15;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Phase Tabs (Face Tracking live + Object Tracking queued cleanly) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #09090e;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+    }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mode-tab.active { background: var(--accent); color: #fff; }
+    .mode-tab.soon { opacity: 0.55; cursor: not-allowed; }
+
+    /* Segmented Pills */
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .seg-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .seg-5 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+    .pill-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Emoji & Sticker Picker */
+    .emoji-row {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .emoji-row.visible { display: grid; }
+    .emoji-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .emoji-btn:hover { border-color: var(--border-hover); }
+    .emoji-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    .sticker-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sticker-box.visible { display: flex; }
+
+    .sticker-upload {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .sticker-upload:hover { border-color: var(--accent); color: var(--text); }
+    .sticker-upload input { display: none; }
+    .sticker-thumb {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: none;
+    }
+    .sticker-thumb.show { display: block; }
+
+    /* Sliders */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .slider-label strong { color: var(--text); font-family: 'Space Grotesk', monospace; }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #d2d2e0;
+      cursor: pointer;
+    }
+    .check-row input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), #d91c38);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(255, 46, 76, 0.65); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+
+    /* Export Progress */
+    .export-status {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #0b0b10;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+    .export-status.visible { display: flex; }
+    .export-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #d2d2e0;
+    }
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #1c1c29;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+      transition: width 0.08s linear;
+    }
+
+    /* FAQ */
+    .faq { margin: 28px 0 42px; }
+    .faq h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq details {
+      background: rgba(19, 19, 27, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .faq details[open] { border-color: var(--border-hover); }
+    .faq summary {
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent); font-size: 1.15rem; font-weight: 700; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin-top: 9px; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* Footer — Exact OG Match */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-hover);
+      border: 1px solid rgba(255, 46, 76, 0.55);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      header { padding: 20px 0; }
+      .workspace.visible { grid-template-columns: 1fr; }
+      canvas#preview { max-height: 440px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header — Exact OG Match -->
+    <header>
+      <a href="/" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" aria-hidden="true">
+          <g transform="translate(300, 280)">
+            <path d="M -285 -264.75 L -267 -264.75 L 0 -105.25 L 267 -264.75 L 285 -264.75 L 285 264.75 L 173 264.75 L 173 10.75 L 0 114.75 L -173 10.75 L -173 264.75 L -285 264.75 Z" fill="#F4F4F8"/>
+            <path d="M -135.25 114.73 L -39.06 180.42 A 59.52 59.52 0 0 1 -135.25 114.73 Z" fill="#FF2E4C"/>
+            <path d="M 135.25 114.73 L 39.06 180.42 A 59.52 59.52 0 0 0 135.25 114.73 Z" fill="#FF2E4C"/>
+          </g>
+        </svg>
+        <span>madman<span class="sub-accent">builds</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/redact/" class="nav-btn">Screenshot Redactor</a>
+        <a href="/" class="nav-btn">All Tools</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-top">
+          <div class="status-pill"><span class="pulse-dot"></span> Tool #03 · Auto Face Tracking · Zero Uploads</div>
+          <div id="aiPill" class="ai-pill">Loading local face AI...</div>
+        </div>
+        <h1>Safe Video Redactor</h1>
+        <p class="subtitle">Automatically track and blur, pixelate, black out, or cover faces with custom PNG stickers—100% inside your browser. Zero watermarks, zero uploads, clean MP4 export.</p>
+        <a href="/redact/" class="cross-link">Need to redact a static screenshot instead? Launch /redact &rarr;</a>
+      </section>
+
+      <section class="card">
+        <!-- Upload Dropzone -->
+        <label id="dropzone" class="dropzone">
+          <input id="videoInput" type="file" accept="video/*" />
+          <div class="drop-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <h2>Drop a video clip or click to browse</h2>
+          <p>MP4, MOV, or WebM · Processed completely offline in your browser</p>
+          <div class="drop-meta">
+            <span class="drop-tag">Auto Face Tracking</span>
+            <span class="drop-tag">Custom PNG Stickers</span>
+            <span class="drop-tag">Best under 90s</span>
+            <span class="drop-tag">Zero Watermark</span>
+          </div>
+        </label>
+
+        <!-- Editor Workspace -->
+        <div id="workspace" class="workspace">
+          <!-- Left: Video Canvas Stage -->
+          <div class="stage-card">
+            <div class="stage-top">
+              <span id="faceCountPill" class="face-count-pill">0 faces detected</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span id="clipMeta" style="color:var(--muted);font-size:0.76rem;">--</span>
+                <button id="changeVideoBtn" class="btn-secondary" type="button">Change Video</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="preview"></canvas>
+            </div>
+
+            <div id="selectHint" class="select-hint">
+              <span id="selectHintText">Click any face box on the video to target it.</span>
+              <button id="clearTargetsBtn" class="btn-secondary" type="button">Clear Selected</button>
+            </div>
+
+            <div class="transport">
+              <button id="playBtn" class="play-btn" type="button" aria-label="Play or pause">&#9654;</button>
+              <input id="scrubber" class="scrubber" type="range" min="0" max="10" step="0.03" value="0" />
+              <span id="timecode" class="timecode">0:00 / 0:00</span>
+            </div>
+          </div>
+
+          <!-- Right: Controls -->
+          <div class="controls-col">
+            <!-- Mode Tabs -->
+            <div class="mode-tabs" role="tablist">
+              <button class="mode-tab active" type="button">Auto Face Track</button>
+              <button class="mode-tab soon" type="button" title="Coming in Phase 2">Object Box (Next)</button>
+            </div>
+
+            <!-- Target Mode -->
+            <div class="ctrl-box">
+              <div class="ctrl-head"><span>1. Who to Redact</span></div>
+              <div class="seg-3">
+                <button class="pill-btn active" type="button" data-target="all">All Faces</button>
+                <button class="pill-btn" type="button" data-target="only">Only Clicked</button>
+                <button class="pill-btn" type="button" data-target="except">Keep Clicked</button>
+              </div>
+            </div>
+
+            <!-- Mask Style -->
+            <div class="ctrl-box">
+              <div class="ctrl-head"><span>2. Redaction Style</span></div>
+              <div class="seg-5">
+                <button class="pill-btn active" type="button" data-style="blur">Blur</button>
+                <button class="pill-btn" type="button" data-style="pixelate">Pixelate</button>
+                <button class="pill-btn" type="button" data-style="blackout">Blackout</button>
+                <button class="pill-btn" type="button" data-style="emoji">Emoji</button>
+                <button class="pill-btn" type="button" data-style="sticker">Custom PNG</button>
+              </div>
+
+              <!-- Emoji picker -->
+              <div id="emojiRow" class="emoji-row">
+                <button class="emoji-btn active" type="button" data-emoji="😎">😎</button>
+                <button class="emoji-btn" type="button" data-emoji="🤡">🤡</button>
+                <button class="emoji-btn" type="button" data-emoji="👽">👽</button>
+                <button class="emoji-btn" type="button" data-emoji="🫥">🫥</button>
+                <button class="emoji-btn" type="button" data-emoji="🕶️">🕶️</button>
+                <button class="emoji-btn" type="button" data-emoji="🔥">🔥</button>
+                <button class="emoji-btn" type="button" data-emoji="🐱">🐱</button>
+                <button class="emoji-btn" type="button" data-emoji="🤫">🤫</button>
+              </div>
+
+              <!-- Custom sticker uploader -->
+              <div id="stickerBox" class="sticker-box">
+                <label class="sticker-upload">
+                  <input id="stickerInput" type="file" accept="image/*" />
+                  <img id="stickerThumb" class="sticker-thumb" alt="Custom sticker preview" />
+                  <span id="stickerLabel">+ Upload PNG Sticker or Logo</span>
+                </label>
+              </div>
+
+              <!-- Shape (for blur/pixelate/blackout) -->
+              <div id="shapeRow" class="seg-2">
+                <button class="pill-btn active" type="button" data-shape="oval">Oval Mask</button>
+                <button class="pill-btn" type="button" data-shape="rect">Rounded Box</button>
+              </div>
+
+              <!-- Sliders -->
+              <div class="slider-row">
+                <div class="slider-label"><span>Mask Size / Padding</span><strong id="padVal">1.35x</strong></div>
+                <input id="padSlider" type="range" min="0.95" max="2.1" step="0.05" value="1.35" />
+              </div>
+
+              <div id="strengthRow" class="slider-row">
+                <div class="slider-label"><span id="strengthTitle">Blur Strength</span><strong id="strengthVal">24px</strong></div>
+                <input id="strengthSlider" type="range" min="8" max="50" step="2" value="24" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label"><span>Detection Sensitivity</span><strong id="confVal">High</strong></div>
+                <input id="confSlider" type="range" min="0.2" max="0.7" step="0.05" value="0.4" />
+              </div>
+
+              <label class="check-row">
+                <span>Anti-flicker hold (smooth side turns)</span>
+                <input id="flickerToggle" type="checkbox" checked />
+              </label>
+            </div>
+
+            <!-- Export Box -->
+            <div class="ctrl-box">
+              <div class="ctrl-head"><span>3. Export Clean MP4</span></div>
+              <label class="check-row">
+                <span>Keep original audio (uncheck to mute)</span>
+                <input id="audioToggle" type="checkbox" checked />
+              </label>
+              <div class="seg-2">
+                <button class="pill-btn active" type="button" data-fps="30">30 FPS (Standard)</button>
+                <button class="pill-btn" type="button" data-fps="24">24 FPS (Faster)</button>
+              </div>
+
+              <div id="exportStatus" class="export-status">
+                <div class="export-top">
+                  <span id="exportLabel">Preparing export...</span>
+                  <button id="cancelExportBtn" class="btn-secondary" type="button" style="padding:3px 9px;font-size:0.72rem;">Cancel</button>
+                </div>
+                <div class="progress-track"><div id="exportFill" class="progress-fill"></div></div>
+              </div>
+
+              <button id="exportBtn" class="btn-primary" type="button">Export Redacted MP4</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq" aria-label="Frequently asked questions">
+        <h2>Quick Answers</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Does my video ever leave my phone or computer?</summary>
+            <p>Never. The face detection AI and MP4 encoder run 100% locally inside your browser tab. Your private footage is never uploaded to any server.</p>
+          </details>
+          <details>
+            <summary>How do I blur everyone else while keeping my own face clear?</summary>
+            <p>Choose <strong>Keep Clicked</strong> under "Who to Redact", pause near the start of your clip, and tap your own face on the preview. The tracker locks onto you and automatically hides every other face in the video.</p>
+          </details>
+          <details>
+            <summary>Can I put my own logo or transparent PNG over faces?</summary>
+            <p>Yes—pick <strong>Custom PNG</strong> under Redaction Style and upload any PNG, WebP, or JPG. Use the Mask Size slider to adjust how big the sticker sits over each head.</p>
+          </details>
+          <details>
+            <summary>What if I need to redact a license plate, text, or screen notification?</summary>
+            <p>Auto Face Tracking is live right now in Phase 1. Manual &amp; auto-follow Object Boxes with keyframes are shipping next in Phase 2—and for static screenshots, you can use <a href="/redact/" style="color:var(--accent-glow);text-decoration:underline;">/redact</a> right now.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer — Exact OG Match -->
+    <footer>
+      <div>Built by <a href="/" style="color:var(--text);font-weight:600;">@madmanbuilds</a> · Tool #03</div>
+      <div class="footer-links">
+        <a href="/">More Tools</a>
+        <a href="/redact/">Screenshot Redactor</a>
+        <a href="/when/">What Time Is That?</a>
+        <a href="https://x.com/madmanbuilds" target="_blank" rel="noopener">X</a>
+        <a href="https://instagram.com/madman.builds" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@madman.builds" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@madman.builds" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://ko-fi.com/madmanbuilds" target="_blank" rel="noopener" style="color:var(--accent-glow);font-weight:600;">Keep this free · Ko-fi &hearts;</a>
+      </div>
+    </footer>
+  </div>
+
+  <video id="srcVideo" playsinline muted crossorigin="anonymous" style="display:none;"></video>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { FilesetResolver, FaceDetector } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+    import { Muxer, ArrayBufferTarget } from "https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.mjs";
+
+    const $ = id => document.getElementById(id);
+    const video = $('srcVideo');
+    const canvas = $('preview');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    // Offscreen work canvases for blur/pixelation & color signatures
+    const fxCanvas = document.createElement('canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    const sigCanvas = document.createElement('canvas');
+    sigCanvas.width = 12; sigCanvas.height = 12;
+    const sigCtx = sigCanvas.getContext('2d', { willReadFrequently: true });
+
+    const supportsFilter = typeof ctx.filter === 'string';
+
+    const state = {
+      detector: null,
+      aiReady: false,
+      file: null,
+      fileUrl: null,
+      duration: 0,
+      targetMode: 'all',     // 'all' | 'only' | 'except'
+      style: 'blur',         // 'blur' | 'pixelate' | 'blackout' | 'emoji' | 'sticker'
+      shape: 'oval',         // 'oval' | 'rect'
+      emoji: '😎',
+      stickerImg: null,
+      padding: 1.35,
+      strength: 24,
+      minConf: 0.40,
+      antiFlicker: true,
+      keepAudio: true,
+      exportFps: 30,
+      playing: false,
+      exporting: false,
+      cancelExport: false,
+      // Active face tracks for preview
+      tracks: [],
+      nextTrackId: 1,
+      // User-clicked face seeds (persisted across scrubs & export reset)
+      selectedSeeds: []      // { cx, cy, sig: Float32Array }
+    };
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    // 1. INITIALIZE LOCAL MEDIAPIPE FACE AI
+    async function initFaceAI() {
+      const pill = $('aiPill');
+      try {
+        const vision = await FilesetResolver.forVisionTasks(
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+        );
+        const modelUrl = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+        try {
+          state.detector = await FaceDetector.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: modelUrl, delegate: "GPU" },
+            runningMode: "IMAGE",
+            minDetectionConfidence: 0.2
+          });
+        } catch {
+          state.detector = await FaceDetector.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: modelUrl, delegate: "CPU" },
+            runningMode: "IMAGE",
+            minDetectionConfidence: 0.2
+          });
+        }
+        state.aiReady = true;
+        pill.textContent = "Local Face AI Ready";
+        pill.classList.add('ready');
+        if (state.file) detectAndRenderCurrentFrame(true);
+      } catch (err) {
+        console.error(err);
+        pill.textContent = "AI failed to load (refresh)";
+        pill.classList.add('err');
+      }
+    }
+
+    // 2. FACE COLOR SIGNATURE (for re-identifying clicked person during export)
+    function sampleFaceSignature(srcEl, box) {
+      const vw = srcEl.videoWidth || srcEl.width;
+      const vh = srcEl.videoHeight || srcEl.height;
+      const sx = Math.max(0, (box.cx - box.w * 0.5) * vw);
+      const sy = Math.max(0, (box.cy - box.h * 0.4) * vh);
+      const sw = Math.max(4, Math.min(vw - sx, box.w * vw));
+      const sh = Math.max(4, Math.min(vh - sy, box.h * vh * 1.45));
+      sigCtx.clearRect(0, 0, 12, 12);
+      sigCtx.drawImage(srcEl, sx, sy, sw, sh, 0, 0, 12, 12);
+      const data = sigCtx.getImageData(0, 0, 12, 12).data;
+      const vec = new Float32Array(24); // 8 bins per R,G,B
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        vec[data[i] >> 5] += 1;
+        vec[8 + (data[i + 1] >> 5)] += 1;
+        vec[16 + (data[i + 2] >> 5)] += 1;
+        sum += 1;
+      }
+      if (sum > 0) for (let j = 0; j < 24; j++) vec[j] /= sum;
+      return vec;
+    }
+
+    function sigDistance(a, b) {
+      if (!a || !b) return 1;
+      let d = 0;
+      for (let i = 0; i < 24; i++) d += Math.abs(a[i] - b[i]);
+      return d / 6; // normalized ~0..1
+    }
+
+    function matchesAnySeed(box, sig) {
+      if (!state.selectedSeeds.length) return false;
+      for (const seed of state.selectedSeeds) {
+        const spatial = Math.hypot(box.cx - seed.cx, box.cy - seed.cy);
+        const colorD = sigDistance(sig, seed.sig);
+        if (spatial < 0.14 && colorD < 0.42) return true;
+        if (colorD < 0.24 && spatial < 0.38) return true;
+      }
+      return false;
+    }
+
+    // 3. FACE DETECTION + SMOOTH TRACKER
+    function detectRawFaces(srcEl) {
+      if (!state.detector || !srcEl.videoWidth) return [];
+      const res = state.detector.detect(srcEl);
+      const vw = srcEl.videoWidth, vh = srcEl.videoHeight;
+      const out = [];
+      for (const det of (res?.detections || [])) {
+        const score = det.categories?.[0]?.score ?? 1;
+        if (score < state.minConf) continue;
+        const b = det.boundingBox;
+        if (!b || b.width < 4 || b.height < 4) continue;
+        out.push({
+          cx: (b.originX + b.width / 2) / vw,
+          cy: (b.originY + b.height / 2) / vh,
+          w: b.width / vw,
+          h: b.height / vh,
+          score
+        });
+      }
+      return out;
+    }
+
+    function updateTracks(trackList, rawDets, srcEl, resetFresh = false) {
+      if (resetFresh) trackList.length = 0;
+
+      const matchedDet = new Set();
+      const matchedTrk = new Set();
+
+      // Match existing tracks to nearest detections
+      for (let ti = 0; ti < trackList.length; ti++) {
+        const trk = trackList[ti];
+        const px = trk.cx + trk.vx;
+        const py = trk.cy + trk.vy;
+        let bestDi = -1, bestDist = 0.20;
+        for (let di = 0; di < rawDets.length; di++) {
+          if (matchedDet.has(di)) continue;
+          const d = Math.hypot(rawDets[di].cx - px, rawDets[di].cy - py);
+          if (d < bestDist) { bestDist = d; bestDi = di; }
+        }
+        if (bestDi >= 0) {
+          matchedTrk.add(ti);
+          matchedDet.add(bestDi);
+          const det = rawDets[bestDi];
+          const alphaPos = 0.58;
+          const alphaSize = 0.42;
+          const newCx = trk.cx + (det.cx - trk.cx) * alphaPos;
+          const newCy = trk.cy + (det.cy - trk.cy) * alphaPos;
+          trk.vx = (newCx - trk.cx) * 0.65;
+          trk.vy = (newCy - trk.cy) * 0.65;
+          trk.cx = newCx;
+          trk.cy = newCy;
+          trk.w = trk.w + (det.w - trk.w) * alphaSize;
+          trk.h = trk.h + (det.h - trk.h) * alphaSize;
+          trk.missed = 0;
+        }
+      }
+
+      // Age unmatched tracks (anti-flicker persistence up to 7 frames)
+      const maxMissed = state.antiFlicker ? 7 : 0;
+      for (let ti = trackList.length - 1; ti >= 0; ti--) {
+        if (!matchedTrk.has(ti)) {
+          trackList[ti].missed += 1;
+          trackList[ti].cx += trackList[ti].vx * 0.5;
+          trackList[ti].cy += trackList[ti].vy * 0.5;
+          trackList[ti].vx *= 0.7;
+          trackList[ti].vy *= 0.7;
+          if (trackList[ti].missed > maxMissed) trackList.splice(ti, 1);
+        }
+      }
+
+      // Create new tracks for unmatched detections
+      for (let di = 0; di < rawDets.length; di++) {
+        if (matchedDet.has(di)) continue;
+        const det = rawDets[di];
+        let isSel = false;
+        if (state.targetMode !== 'all' && state.selectedSeeds.length) {
+          const sig = sampleFaceSignature(srcEl, det);
+          isSel = matchesAnySeed(det, sig);
+        }
+        trackList.push({
+          id: state.nextTrackId++,
+          cx: det.cx, cy: det.cy, w: det.w, h: det.h,
+          vx: 0, vy: 0, missed: 0,
+          selected: isSel
+        });
+      }
+
+      return trackList;
+    }
+
+    function shouldRedactTrack(trk) {
+      if (state.targetMode === 'all') return true;
+      if (state.targetMode === 'only') return trk.selected;
+      if (state.targetMode === 'except') return !trk.selected;
+      return true;
+    }
+
+    // 4. RENDERING ENGINE (Preview & Export share exact same mask renderer)
+    function clipMaskShape(targetCtx, x, y, w, h, shape) {
+      targetCtx.beginPath();
+      if (shape === 'oval') {
+        targetCtx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+      } else {
+        const r = Math.min(w, h) * 0.18;
+        targetCtx.moveTo(x + r, y);
+        targetCtx.arcTo(x + w, y, x + w, y + h, r);
+        targetCtx.arcTo(x + w, y + h, x, y + h, r);
+        targetCtx.arcTo(x, y + h, x, y, r);
+        targetCtx.arcTo(x, y, x + w, y, r);
+      }
+      targetCtx.closePath();
+      targetCtx.clip();
+    }
+
+    function applyFaceMask(targetCtx, srcEl, W, H, trk) {
+      const mw = trk.w * W * state.padding;
+      const mh = trk.h * H * state.padding * 1.12;
+      const mx = trk.cx * W - mw / 2;
+      const my = trk.cy * H - mh / 2;
+
+      targetCtx.save();
+
+      if (state.style === 'blackout') {
+        clipMaskShape(targetCtx, mx, my, mw, mh, state.shape);
+        targetCtx.fillStyle = '#000000';
+        targetCtx.fillRect(mx - 2, my - 2, mw + 4, mh + 4);
+      } else if (state.style === 'pixelate') {
+        clipMaskShape(targetCtx, mx, my, mw, mh, state.shape);
+        const block = Math.max(6, Math.round((state.strength / 24) * Math.max(10, Math.min(mw, mh) * 0.11)));
+        const pw = Math.max(2, Math.round(mw / block));
+        const ph = Math.max(2, Math.round(mh / block));
+        fxCanvas.width = pw;
+        fxCanvas.height = ph;
+        fxCtx.imageSmoothingEnabled = true;
+        const sx = (mx / W) * srcEl.videoWidth;
+        const sy = (my / H) * srcEl.videoHeight;
+        const sw = (mw / W) * srcEl.videoWidth;
+        const sh = (mh / H) * srcEl.videoHeight;
+        fxCtx.drawImage(srcEl, sx, sy, sw, sh, 0, 0, pw, ph);
+        targetCtx.imageSmoothingEnabled = false;
+        targetCtx.drawImage(fxCanvas, 0, 0, pw, ph, mx, my, mw, mh);
+        targetCtx.imageSmoothingEnabled = true;
+      } else if (state.style === 'blur') {
+        clipMaskShape(targetCtx, mx, my, mw, mh, state.shape);
+        if (supportsFilter) {
+          const radius = Math.max(4, Math.round(state.strength * (W / 960)));
+          targetCtx.filter = `blur(${radius}px)`;
+          const pad = radius * 2.5;
+          const sx = Math.max(0, ((mx - pad) / W) * srcEl.videoWidth);
+          const sy = Math.max(0, ((my - pad) / H) * srcEl.videoHeight);
+          const sx2 = Math.min(srcEl.videoWidth, ((mx + mw + pad) / W) * srcEl.videoWidth);
+          const sy2 = Math.min(srcEl.videoHeight, ((my + mh + pad) / H) * srcEl.videoHeight);
+          const dx = (sx / srcEl.videoWidth) * W;
+          const dy = (sy / srcEl.videoHeight) * H;
+          const dw = ((sx2 - sx) / srcEl.videoWidth) * W;
+          const dh = ((sy2 - sy) / srcEl.videoHeight) * H;
+          targetCtx.drawImage(srcEl, sx, sy, sx2 - sx, sy2 - sy, dx, dy, dw, dh);
+        } else {
+          // Safari / fallback smooth multi-downscale blur
+          const factor = Math.max(0.03, 0.16 - (state.strength / 50) * 0.12);
+          const bw = Math.max(4, Math.round(mw * factor));
+          const bh = Math.max(4, Math.round(mh * factor));
+          fxCanvas.width = bw; fxCanvas.height = bh;
+          fxCtx.imageSmoothingEnabled = true;
+          fxCtx.drawImage(srcEl, (mx / W) * srcEl.videoWidth, (my / H) * srcEl.videoHeight, (mw / W) * srcEl.videoWidth, (mh / H) * srcEl.videoHeight, 0, 0, bw, bh);
+          targetCtx.imageSmoothingEnabled = true;
+          targetCtx.drawImage(fxCanvas, 0, 0, bw, bh, mx, my, mw, mh);
+        }
+      } else if (state.style === 'emoji') {
+        const size = Math.max(mw, mh) * 0.96;
+        targetCtx.font = `${Math.round(size)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'middle';
+        targetCtx.fillText(state.emoji, trk.cx * W, trk.cy * H + size * 0.05);
+      } else if (state.style === 'sticker') {
+        if (state.stickerImg) {
+          const img = state.stickerImg;
+          const ar = img.naturalWidth / img.naturalHeight;
+          const targetDim = Math.max(mw, mh) * 1.05;
+          let dw = targetDim, dh = targetDim;
+          if (ar > 1) dh = targetDim / ar; else dw = targetDim * ar;
+          targetCtx.drawImage(img, trk.cx * W - dw / 2, trk.cy * H - dh / 2, dw, dh);
+        } else {
+          // Placeholder badge until user uploads a PNG
+          clipMaskShape(targetCtx, mx, my, mw, mh, 'oval');
+          targetCtx.fillStyle = 'rgba(255, 46, 76, 0.85)';
+          targetCtx.fillRect(mx, my, mw, mh);
+          targetCtx.fillStyle = '#fff';
+          targetCtx.font = `700 ${Math.max(12, Math.round(mw * 0.17))}px "Space Grotesk", sans-serif`;
+          targetCtx.textAlign = 'center'; targetCtx.textBaseline = 'middle';
+          targetCtx.fillText('UPLOAD PNG', trk.cx * W, trk.cy * H);
+        }
+      }
+
+      targetCtx.restore();
+    }
+
+    function drawFrame(targetCtx, srcEl, W, H, trackList, showGuides = false) {
+      targetCtx.clearRect(0, 0, W, H);
+      targetCtx.drawImage(srcEl, 0, 0, W, H);
+
+      for (const trk of trackList) {
+        if (shouldRedactTrack(trk)) {
+          applyFaceMask(targetCtx, srcEl, W, H, trk);
+        }
+      }
+
+      // Draw interactive click guides ONLY in preview when user is picking faces
+      if (showGuides && state.targetMode !== 'all') {
+        for (const trk of trackList) {
+          const mw = trk.w * W * state.padding;
+          const mh = trk.h * H * state.padding * 1.12;
+          const mx = trk.cx * W - mw / 2;
+          const my = trk.cy * H - mh / 2;
+          const redacted = shouldRedactTrack(trk);
+
+          targetCtx.save();
+          targetCtx.strokeStyle = redacted ? '#FF2E4C' : '#22C55E';
+          targetCtx.lineWidth = Math.max(2.5, W * 0.004);
+          targetCtx.setLineDash(redacted ? [] : [8, 6]);
+          targetCtx.strokeRect(mx, my, mw, mh);
+
+          const label = redacted ? 'HIDDEN' : 'VISIBLE';
+          const fs = Math.max(12, Math.round(W * 0.018));
+          targetCtx.font = `700 ${fs}px Inter, sans-serif`;
+          const tw = targetCtx.measureText(label).width + 14;
+          targetCtx.fillStyle = redacted ? '#FF2E4C' : '#22C55E';
+          targetCtx.fillRect(mx, Math.max(0, my - fs - 10), tw, fs + 8);
+          targetCtx.fillStyle = '#FFFFFF';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.fillText(label, mx + 7, Math.max(fs / 2 + 4, my - fs / 2 - 6));
+          targetCtx.restore();
+        }
+      }
+    }
+
+    // 5. PREVIEW LOOP
+    let rafId = null;
+
+    function detectAndRenderCurrentFrame(resetFresh = false) {
+      if (!video.videoWidth || state.exporting) return;
+      const raw = detectRawFaces(video);
+      updateTracks(state.tracks, raw, video, resetFresh);
+      drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      const count = state.tracks.length;
+      const pill = $('faceCountPill');
+      pill.textContent = `${count} ${count === 1 ? 'face' : 'faces'} tracked`;
+      pill.classList.toggle('active', count > 0);
+    }
+
+    function previewLoop() {
+      if (!state.playing || state.exporting) return;
+      if (video.ended) {
+        stopPreview();
+        return;
+      }
+      detectAndRenderCurrentFrame(false);
+      $('scrubber').value = video.currentTime;
+      $('timecode').textContent = `${fmtTime(video.currentTime)} / ${fmtTime(state.duration)}`;
+      rafId = requestAnimationFrame(previewLoop);
+    }
+
+    function startPreview() {
+      if (!state.file || state.exporting) return;
+      if (video.currentTime >= state.duration - 0.05) {
+        video.currentTime = 0;
+        state.tracks.length = 0;
+      }
+      video.muted = !state.keepAudio;
+      video.play().then(() => {
+        state.playing = true;
+        $('playBtn').innerHTML = '&#10074;&#10074;';
+        rafId = requestAnimationFrame(previewLoop);
+      }).catch(() => {
+        video.muted = true;
+        video.play();
+        state.playing = true;
+        $('playBtn').innerHTML = '&#10074;&#10074;';
+        rafId = requestAnimationFrame(previewLoop);
+      });
+    }
+
+    function stopPreview() {
+      state.playing = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      video.pause();
+      $('playBtn').innerHTML = '&#9654;';
+    }
+
+    // Click directly on preview canvas to select/deselect faces
+    canvas.addEventListener('click', e => {
+      if (state.targetMode === 'all' || !state.tracks.length || state.exporting) return;
+      const rect = canvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+
+      let hit = null, bestD = 0.22;
+      for (const trk of state.tracks) {
+        const d = Math.hypot(trk.cx - nx, trk.cy - ny);
+        const inside = Math.abs(nx - trk.cx) <= (trk.w * state.padding) * 0.65 && Math.abs(ny - trk.cy) <= (trk.h * state.padding) * 0.65;
+        if ((inside || d < bestD) && d < bestD) { bestD = d; hit = trk; }
+      }
+      if (!hit) return;
+
+      hit.selected = !hit.selected;
+      if (hit.selected) {
+        const sig = sampleFaceSignature(video, hit);
+        state.selectedSeeds.push({ cx: hit.cx, cy: hit.cy, sig });
+        showToast(state.targetMode === 'only' ? 'Face locked to HIDE' : 'Face locked to KEEP visible');
+      } else {
+        // Remove closest seed
+        state.selectedSeeds = state.selectedSeeds.filter(s => Math.hypot(s.cx - hit.cx, s.cy - hit.cy) > 0.16);
+      }
+      drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+    });
+
+    // 6. VIDEO LOADING
+    function handleVideoFile(file) {
+      if (!file || !file.type.startsWith('video/')) {
+        showToast('Please select a valid video file (.mp4, .mov, .webm)');
+        return;
+      }
+      stopPreview();
+      if (state.fileUrl) URL.revokeObjectURL(state.fileUrl);
+      state.file = file;
+      state.fileUrl = URL.createObjectURL(file);
+      state.tracks = [];
+      state.selectedSeeds = [];
+
+      video.src = state.fileUrl;
+      video.load();
+      video.onloadedmetadata = () => {
+        state.duration = video.duration || 0;
+        if (state.duration > 120) {
+          showToast('Heads-up: clips over 2 mins may take a while locally.');
+        }
+        // Size preview canvas cleanly
+        const maxPrev = 960;
+        let pw = video.videoWidth, ph = video.videoHeight;
+        if (Math.max(pw, ph) > maxPrev) {
+          const s = maxPrev / Math.max(pw, ph);
+          pw = Math.round(pw * s);
+          ph = Math.round(ph * s);
+        }
+        canvas.width = pw;
+        canvas.height = ph;
+
+        $('scrubber').max = state.duration;
+        $('scrubber').value = 0;
+        $('timecode').textContent = `0:00 / ${fmtTime(state.duration)}`;
+        $('clipMeta').textContent = `${video.videoWidth}×${video.videoHeight} · ${fmtTime(state.duration)}`;
+        $('dropzone').style.display = 'none';
+        $('workspace').classList.add('visible');
+
+        video.currentTime = Math.min(0.05, state.duration * 0.05);
+      };
+      video.onseeked = () => {
+        if (!state.exporting && !state.playing) {
+          detectAndRenderCurrentFrame(true);
+        }
+      };
+    }
+
+    // 7. TRUE FRAME-BY-FRAME MP4 EXPORT (WebCodecs + mp4-muxer, with MediaRecorder fallback)
+    function seekVideoTo(v, tSec) {
+      return new Promise(resolve => {
+        if (Math.abs(v.currentTime - tSec) < 0.002 && v.readyState >= 2) return resolve();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          v.removeEventListener('seeked', finish);
+          clearTimeout(timer);
+          resolve();
+        };
+        const timer = setTimeout(finish, 900);
+        v.addEventListener('seeked', finish, { once: true });
+        v.currentTime = Math.min(tSec, Math.max(0, (v.duration || tSec) - 0.001));
+      });
+    }
+
+    async function pickVideoCodecConfig(w, h, fps) {
+      const bitrate = Math.min(10_000_000, Math.max(2_500_000, Math.round(w * h * fps * 0.14)));
+      const candidates = ['avc1.64002A', 'avc1.640028', 'avc1.4D4028', 'avc1.42E01F'];
+      for (const codec of candidates) {
+        const cfg = { codec, width: w, height: h, bitrate, framerate: fps };
+        try {
+          const sup = await VideoEncoder.isConfigSupported(cfg);
+          if (sup.supported) return cfg;
+        } catch {}
+      }
+      return null;
+    }
+
+    async function decodeSourceAudio(file) {
+      if (!state.keepAudio || typeof AudioEncoder === 'undefined') return null;
+      try {
+        const actx = new (window.AudioContext || window.webkitAudioContext)();
+        const buf = await file.arrayBuffer();
+        const decoded = await actx.decodeAudioData(buf);
+        await actx.close();
+        const ch = Math.min(2, decoded.numberOfChannels);
+        const sr = decoded.sampleRate;
+        const cfg = { codec: 'mp4a.40.2', numberOfChannels: ch, sampleRate: sr, bitrate: 128000 };
+        const sup = await AudioEncoder.isConfigSupported(cfg);
+        if (!sup.supported) return null;
+        return { buffer: decoded, config: cfg };
+      } catch {
+        return null; // Silent video or unsupported audio codec -> export clean video-only MP4
+      }
+    }
+
+    async function exportWithWebCodecs() {
+      const fps = state.exportFps;
+      let outW = video.videoWidth, outH = video.videoHeight;
+      const maxShort = 1080;
+      if (Math.min(outW, outH) > maxShort) {
+        const sc = maxShort / Math.min(outW, outH);
+        outW = Math.round(outW * sc);
+        outH = Math.round(outH * sc);
+      }
+      outW = Math.max(2, outW - (outW % 2));
+      outH = Math.max(2, outH - (outH % 2));
+
+      const vCfg = await pickVideoCodecConfig(outW, outH, fps);
+      if (!vCfg) return false;
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = outW;
+      exportCanvas.height = outH;
+      const ectx = exportCanvas.getContext('2d');
+
+      $('exportLabel').textContent = 'Reading audio track...';
+      const audioInfo = await decodeSourceAudio(state.file);
+
+      const muxerOpts = {
+        target: new ArrayBufferTarget(),
+        video: { codec: 'avc', width: outW, height: outH },
+        fastStart: 'in-memory',
+        firstTimestampBehavior: 'offset'
+      };
+      if (audioInfo) {
+        muxerOpts.audio = {
+          codec: 'aac',
+          numberOfChannels: audioInfo.config.numberOfChannels,
+          sampleRate: audioInfo.config.sampleRate
+        };
+      }
+      const muxer = new Muxer(muxerOpts);
+
+      let encodeError = null;
+      const videoEncoder = new VideoEncoder({
+        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+        error: e => { encodeError = e; }
+      });
+      videoEncoder.configure(vCfg);
+
+      let audioEncoder = null;
+      if (audioInfo) {
+        audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: e => { console.warn('AudioEncoder warning:', e); }
+        });
+        audioEncoder.configure(audioInfo.config);
+      }
+
+      const totalFrames = Math.max(1, Math.floor(state.duration * fps));
+      const frameDurUs = Math.round(1_000_000 / fps);
+      const exportTracks = [];
+
+      // Step cleanly frame-by-frame (zero dropped frames, exact timestamps!)
+      for (let i = 0; i < totalFrames; i++) {
+        if (state.cancelExport || encodeError) break;
+
+        const tSec = i / fps;
+        await seekVideoTo(video, tSec);
+
+        const raw = detectRawFaces(video);
+        updateTracks(exportTracks, raw, video, i === 0);
+        drawFrame(ectx, video, outW, outH, exportTracks, false);
+
+        // Mirror progress to preview canvas every 4 frames so user sees it working live
+        if (i % 4 === 0) {
+          ctx.drawImage(exportCanvas, 0, 0, canvas.width, canvas.height);
+        }
+
+        while (videoEncoder.encodeQueueSize > 8) {
+          await new Promise(r => setTimeout(r, 12));
+        }
+
+        const frame = new VideoFrame(exportCanvas, {
+          timestamp: i * frameDurUs,
+          duration: frameDurUs
+        });
+        videoEncoder.encode(frame, { keyFrame: i % (fps * 2) === 0 });
+        frame.close();
+
+        const pct = Math.round(((i + 1) / totalFrames) * (audioInfo ? 88 : 96));
+        $('exportFill').style.width = `${pct}%`;
+        $('exportLabel').textContent = `Redacting frame ${i + 1} / ${totalFrames} (${pct}%)`;
+      }
+
+      if (state.cancelExport || encodeError) {
+        try { videoEncoder.close(); } catch {}
+        try { if (audioEncoder) audioEncoder.close(); } catch {}
+        if (encodeError) throw encodeError;
+        return true;
+      }
+
+      // Encode original audio track into MP4
+      if (audioInfo && audioEncoder) {
+        $('exportLabel').textContent = 'Muxing audio track...';
+        const ab = audioInfo.buffer;
+        const ch = audioInfo.config.numberOfChannels;
+        const sr = audioInfo.config.sampleRate;
+        const maxSamples = Math.min(ab.length, Math.ceil(state.duration * sr));
+        const chunkLen = 2048;
+
+        for (let offset = 0; offset < maxSamples; offset += chunkLen) {
+          if (state.cancelExport) break;
+          const count = Math.min(chunkLen, maxSamples - offset);
+          const planar = new Float32Array(count * ch);
+          for (let c = 0; c < ch; c++) {
+            const chanData = ab.getChannelData(Math.min(c, ab.numberOfChannels - 1));
+            planar.set(chanData.subarray(offset, offset + count), c * count);
+          }
+          const ad = new AudioData({
+            format: 'f32-planar',
+            sampleRate: sr,
+            numberOfFrames: count,
+            numberOfChannels: ch,
+            timestamp: Math.round((offset / sr) * 1_000_000),
+            data: planar
+          });
+          audioEncoder.encode(ad);
+          ad.close();
+        }
+        await audioEncoder.flush();
+        audioEncoder.close();
+      }
+
+      $('exportLabel').textContent = 'Finalizing clean MP4...';
+      $('exportFill').style.width = '98%';
+      await videoEncoder.flush();
+      videoEncoder.close();
+      muxer.finalize();
+
+      const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const baseName = (state.file.name || 'video').replace(/\.[^.]+$/, '').replace(/[^a-z0-9-_]+/gi, '-');
+      a.href = dlUrl;
+      a.download = `${baseName}-redacted.mp4`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 8000);
+
+      $('exportFill').style.width = '100%';
+      showToast('Clean MP4 downloaded!');
+      return true;
+    }
+
+    // Fallback for browsers without WebCodecs VideoEncoder (e.g. older Firefox)
+    async function exportWithMediaRecorderFallback() {
+      $('exportLabel').textContent = 'Recording video (fallback mode)...';
+      const stream = canvas.captureStream(state.exportFps);
+      const mime = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+
+      const doneP = new Promise(res => { rec.onstop = res; });
+      await seekVideoTo(video, 0);
+      state.tracks.length = 0;
+      rec.start();
+      video.muted = true;
+      await video.play();
+
+      while (!video.ended && !state.cancelExport) {
+        const raw = detectRawFaces(video);
+        updateTracks(state.tracks, raw, video, false);
+        drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, false);
+        const pct = Math.min(99, Math.round((video.currentTime / Math.max(0.1, state.duration)) * 100));
+        $('exportFill').style.width = `${pct}%`;
+        $('exportLabel').textContent = `Recording ${pct}%...`;
+        await new Promise(r => requestAnimationFrame(r));
+      }
+      video.pause();
+      rec.stop();
+      await doneP;
+      stream.getTracks().forEach(t => t.stop());
+
+      if (!state.cancelExport) {
+        const url = URL.createObjectURL(new Blob(chunks, { type: mime || 'video/webm' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = `video-redacted.${ext}`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast(`Redacted .${ext} downloaded!`);
+      }
+    }
+
+    async function startExport() {
+      if (!state.file || state.exporting) return;
+      if (!state.aiReady) { showToast('Wait a moment for Face AI to finish loading.'); return; }
+      if (state.style === 'sticker' && !state.stickerImg) {
+        showToast('Upload a PNG sticker first (or pick Blur / Pixelate / Emoji).');
+        return;
+      }
+
+      stopPreview();
+      state.exporting = true;
+      state.cancelExport = false;
+      $('exportBtn').disabled = true;
+      $('exportBtn').textContent = 'Exporting...';
+      $('exportStatus').classList.add('visible');
+      $('exportFill').style.width = '0%';
+
+      try {
+        let ok = false;
+        if (typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined') {
+          ok = await exportWithWebCodecs();
+        }
+        if (!ok && !state.cancelExport) {
+          await exportWithMediaRecorderFallback();
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Export error — try 24 FPS or a shorter clip.');
+      } finally {
+        state.exporting = false;
+        $('exportBtn').disabled = false;
+        $('exportBtn').textContent = 'Export Redacted MP4';
+        $('exportStatus').classList.remove('visible');
+        await seekVideoTo(video, 0.05);
+        detectAndRenderCurrentFrame(true);
+      }
+    }
+
+    // 8. WIRE UI CONTROLS
+    const dz = $('dropzone');
+    $('videoInput').addEventListener('change', e => {
+      if (e.target.files[0]) handleVideoFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault(); dz.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handleVideoFile(e.dataTransfer.files[0]);
+    });
+
+    $('changeVideoBtn').addEventListener('click', () => {
+      stopPreview();
+      $('videoInput').click();
+    });
+
+    $('playBtn').addEventListener('click', () => state.playing ? stopPreview() : startPreview());
+
+    $('scrubber').addEventListener('input', e => {
+      if (state.exporting) return;
+      stopPreview();
+      const t = parseFloat(e.target.value);
+      video.currentTime = t;
+      $('timecode').textContent = `${fmtTime(t)} / ${fmtTime(state.duration)}`;
+    });
+
+    // Target Mode buttons
+    document.querySelectorAll('[data-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.targetMode = btn.dataset.target;
+        document.querySelectorAll('[data-target]').forEach(b => b.classList.toggle('active', b === btn));
+        const showHint = state.targetMode !== 'all';
+        $('selectHint').classList.toggle('visible', showHint);
+        canvas.classList.toggle('selectable', showHint);
+        $('selectHintText').textContent = state.targetMode === 'only'
+          ? 'Tap face(s) on the video to HIDE only them.'
+          : 'Tap your face on the video to KEEP visible (hides everyone else).';
+        drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      });
+    });
+
+    $('clearTargetsBtn').addEventListener('click', () => {
+      state.selectedSeeds = [];
+      state.tracks.forEach(t => { t.selected = false; });
+      drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      showToast('Cleared selected faces');
+    });
+
+    // Style buttons
+    document.querySelectorAll('[data-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.style = btn.dataset.style;
+        document.querySelectorAll('[data-style]').forEach(b => b.classList.toggle('active', b === btn));
+        $('emojiRow').classList.toggle('visible', state.style === 'emoji');
+        $('stickerBox').classList.toggle('visible', state.style === 'sticker');
+        $('shapeRow').style.display = (state.style === 'emoji' || state.style === 'sticker') ? 'none' : 'grid';
+        $('strengthRow').style.display = (state.style === 'blur' || state.style === 'pixelate') ? 'flex' : 'none';
+        $('strengthTitle').textContent = state.style === 'pixelate' ? 'Pixel Block Size' : 'Blur Strength';
+        $('strengthVal').textContent = state.style === 'pixelate' ? `${state.strength}` : `${state.strength}px`;
+        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      });
+    });
+
+    document.querySelectorAll('[data-emoji]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.emoji = btn.dataset.emoji;
+        document.querySelectorAll('[data-emoji]').forEach(b => b.classList.toggle('active', b === btn));
+        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      });
+    });
+
+    $('stickerInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => {
+        state.stickerImg = img;
+        $('stickerThumb').src = url;
+        $('stickerThumb').classList.add('show');
+        $('stickerLabel').textContent = f.name.slice(0, 22);
+        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      };
+      img.src = url;
+    });
+
+    document.querySelectorAll('[data-shape]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shape = btn.dataset.shape;
+        document.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('active', b === btn));
+        if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+      });
+    });
+
+    $('padSlider').addEventListener('input', e => {
+      state.padding = parseFloat(e.target.value);
+      $('padVal').textContent = `${state.padding.toFixed(2)}x`;
+      if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+    });
+
+    $('strengthSlider').addEventListener('input', e => {
+      state.strength = parseInt(e.target.value, 10);
+      $('strengthVal').textContent = state.style === 'pixelate' ? `${state.strength}` : `${state.strength}px`;
+      if (state.file && !state.playing) drawFrame(ctx, video, canvas.width, canvas.height, state.tracks, true);
+    });
+
+    $('confSlider').addEventListener('input', e => {
+      state.minConf = parseFloat(e.target.value);
+      const lbl = state.minConf <= 0.3 ? 'Max' : state.minConf <= 0.45 ? 'High' : 'Strict';
+      $('confVal').textContent = lbl;
+      if (state.file && !state.playing) detectAndRenderCurrentFrame(true);
+    });
+
+    $('flickerToggle').addEventListener('change', e => { state.antiFlicker = e.target.checked; });
+    $('audioToggle').addEventListener('change', e => {
+      state.keepAudio = e.target.checked;
+      video.muted = !state.keepAudio;
+    });
+
+    document.querySelectorAll('[data-fps]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.exportFps = parseInt(btn.dataset.fps, 10);
+        document.querySelectorAll('[data-fps]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    $('exportBtn').addEventListener('click', startExport);
+    $('cancelExportBtn').addEventListener('click', () => {
+      state.cancelExport = true;
+      showToast('Export cancelled');
+    });
+
+    // Boot Face AI immediately on page load
+    initFaceAI();
+  </script>
+</body>
+</html>
